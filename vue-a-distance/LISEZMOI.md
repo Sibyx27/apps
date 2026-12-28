@@ -21,7 +21,7 @@ Relancer la commande crée un nouveau code et bloque l'ancien (téléphone perdu
 
 1. Dans l'ancienne appli, faire la « Sauvegarde du jour ». Garder le fichier et son mot de passe.
 2. Ouvrir la nouvelle adresse **dans le même navigateur** que l'ancienne appli. Les ventes, dépenses, clients, visites et rendez-vous arrivent tout seuls.
-3. Toucher « Gérant » : taper l'ancien code, puis choisir un nouveau code à 4 chiffres.
+3. Toucher « Gérant » : taper l'ancien code, puis choisir un nouveau code à 6 chiffres.
 4. Comparer avec l'ancienne appli : le chiffre du jour et deux ou trois clients.
 5. Dans « Équipe et pointage », changer les codes provisoires des coiffeurs.
 

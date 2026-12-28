@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-6HWxu91ELYVaYsD37Ajg4YwwPK2YMPcKFLMUzxUgF48=' 'sha256-lPBR3byA6s+ZaMB3lqbRoRiNRjvvRDtUjeYmQ8nikb4=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://*.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icone-192.png">
 <link rel="apple-touch-icon" href="./icone-192.png">
 <meta name="robots" content="noindex">
 <title>Gestion Thiam Barber</title>
 <meta name="claude:search" content="Application de gestion pour salon de coiffure ou barbier, avec compte à rebours avant la nouvelle année. Chaque employé se connecte avec son code pour pointer son arrivée et son départ, noter ses prestations et ses dépenses. Le gérant a son propre code et voit tout : caisse, entrées, sorties, pointage, journal, sauvegarde. Les couleurs et le logo s'adaptent à l'identité de chaque salon.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f2ee;--bg2:#ebe8e2;--panel:#e0dcd4;--line:rgba(20,20,20,.14);--ink:#161616;--mut:#5c5852;--acc:#161616;--accInk:#ffffff;--ok:#1f7a4a;--okBg:#d8efe1;--bad:#b3261e;--badBg:#f7dcd9;--r:18px}
 *{box-sizing:border-box;min-width:0}
@@ -170,7 +171,7 @@ let S=null, cur=null, tab='jour', day=ymd(Date.now()), idle=null;
 /* ---------- Code secret : jamais stocké en clair ---------- */
 async function hash(pin,salt){
   const txt=salt+':'+pin;
-  try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  try{const k0=await crypto.subtle.importKey('raw',new TextEncoder().encode(txt),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:150000},k0,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
   catch(e){let h=0;for(const c of txt)h=(h*31+c.charCodeAt(0))|0;return 'f'+h}
 }
 
@@ -300,7 +301,7 @@ function renderLock(){
   $('logoBox').innerHTML=t.logo?`<img class="logo" src="${esc(t.logo)}" alt="Logo ${esc(S.name)}">`:`<div class="mono">${esc((S.name||'S')[0])}</div>`;
   $('count').innerHTML=countdown();lastDay=dateTZ();
   $('salonName').textContent=S.name;
-  $('who').innerHTML=S.staff.filter(s=>s.on).map(s=>{const p=presence(s.id,ymd(Date.now()));return `<button data-u="${s.id}"><span class="av">${esc(s.n[0])}</span><span>${esc(s.n)}</span><span class="tag ${p.here?'on':''}">${p.here?'Présent':'Absent'}</span></button>`}).join('')+
+  $('who').innerHTML=S.staff.filter(s=>s.on).map(s=>{const p=presence(s.id,ymd(Date.now()));return `<button data-u="${esc(s.id)}"><span class="av">${esc(s.n[0])}</span><span>${esc(s.n)}</span><span class="tag ${p.here?'on':''}">${p.here?'Présent':'Absent'}</span></button>`}).join('')+
     `<button class="g" data-u="G"><span class="av">G</span><span>Gérant</span><span class="tag">Accès complet</span></button>`;
   $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Code gérant : 0000. Codes employés : 1111, 2222, 3333.<br>Quand tout est prêt, le gérant va dans « Réglages » pour tout remettre à zéro.</div>`:'';
 }
@@ -309,17 +310,19 @@ function tick(){if(lastDay&&dateTZ()!==lastDay)$('count').innerHTML=countdown(),
 setInterval(tick,15000);
 
 function pin(u){
-  let v='', tries=0;
+  let v='', busyP=false;const L=u==='G'?(S.gL||4):4;
   const name=u==='G'?'Gérant':S.staff.find(s=>s.id===u).n;
-  dlg(`<h3 style="text-align:center">${esc(name)}</h3><p class="mut" style="text-align:center;margin:6px 0 0">Tape ton code à 4 chiffres</p><div class="dots" id="pd">${'<span></span>'.repeat(4)}</div><div class="err" id="pe"></div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('')}</div><div style="text-align:center;margin-top:14px"><button class="ghost" id="pc">Annuler</button></div>`);
+  dlg(`<h3 style="text-align:center">${esc(name)}</h3><p class="mut" style="text-align:center;margin:6px 0 0">Tape ton code à ${L} chiffres</p><div class="dots" id="pd">${'<span></span>'.repeat(L)}</div><div class="err" id="pe">${essReste(u)?essTexte(u):''}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('')}</div><div style="text-align:center;margin-top:14px"><button class="ghost" id="pc">Annuler</button></div>`);
   const dots=()=>[...$('pd').children].forEach((s,i)=>s.classList.toggle('f',i<v.length));
   const go=async()=>{
-    const h=await hash(v,S.salt);
-    const ok=u==='G'?h===S.gPin:S.staff.find(s=>s.id===u).pin===h;
-    if(ok){close();cur=u==='G'?{role:'G'}:{role:'E',id:u};applyTheme();bump();u==='G'?(tab='jour',day=ymd(Date.now()),renderG(),show('ger')):(renderE(),show('emp'))}
-    else{tries++;v='';dots();$('pe').textContent=tries>=5?'Trop d\'essais. Attends 30 secondes.':'Code incorrect';if(tries>=5){$('dlgIn').querySelectorAll('.pad button').forEach(b=>b.disabled=true);setTimeout(()=>{tries=0;$('pe').textContent='';$('dlgIn').querySelectorAll('.pad button').forEach(b=>b.disabled=false)},30000)}}
+    busyP=true;const h=await hash(v,S.salt), ok=h===(u==='G'?S.gPin:S.staff.find(s=>s.id===u).pin);busyP=false;
+    if(!$('pd'))return;
+    if(!ok){essRate(u);v='';dots();$('pe').textContent=essTexte(u);return}
+    essOk(u);close();
+    if(u==='G')!S.demo&&!S.gL?forcerCodeG():ouvrirG();
+    else{cur={role:'E',id:u};applyTheme();bump();renderE();show('emp')}
   };
-  $('dlgIn').querySelector('.pad').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k==null)return;if(k==='⌫')v=v.slice(0,-1);else if(v.length<4)v+=k;dots();if(v.length===4)go()};
+  $('dlgIn').querySelector('.pad').onclick=e=>{const k=e.target.closest('[data-k]')?.dataset.k;if(k==null||busyP)return;if(essReste(u)){$('pe').textContent=essTexte(u);return}if(k==='⌫')v=v.slice(0,-1);else if(v.length<L)v+=k;dots();if(v.length===L)go()};
   $('pc').onclick=close;
 }
 
@@ -333,7 +336,7 @@ function renderE(){
   const nb=ev.filter(e=>e.type==='presta'&&!e.cx).length;
   $('eCount').textContent=nb+' prestation'+(nb>1?'s':'');
   $('eTable').innerHTML='<thead><tr><th>Heure</th><th>Quoi</th><th class="n">Montant</th><th>État</th></tr></thead><tbody>'+
-    (ev.length?ev.map(e=>`<tr data-e="${e.id}" class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${label(e)}</td><td class="n">${e.m!=null?F(e.m):''}</td><td>${e.cx?'Annulé':(e.flag?'<span class="tag warn">Signalé</span>':'')}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Rien pour l\'instant.</td></tr>')+'</tbody>';
+    (ev.length?ev.map(e=>`<tr data-e="${esc(e.id)}" class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${label(e)}</td><td class="n">${e.m!=null?F(e.m):''}</td><td>${e.cx?'Annulé':(e.flag?'<span class="tag warn">Signalé</span>':'')}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Rien pour l\'instant.</td></tr>')+'</tbody>';
 }
 function label(e){
   const L={in:'Arrivée',out:'Départ',presta:'Prestation · '+esc(e.s),depense:'Dépense · '+esc(e.o),entree:'Entrée · '+esc(e.o),sortie:'Sortie · '+esc(e.o),caisse_ouv:'Ouverture de caisse',caisse_clo:'Clôture de caisse'};
@@ -348,7 +351,7 @@ $('eTable').addEventListener('click',e=>{const r=e.target.closest('[data-e]');if
 $('bPresta').onclick=()=>prestaForm();
 function prestaForm(){
   let sel=null,pay=PAY[0];
-  dlg(`<h3>Nouvelle prestation</h3><label>Service</label><div class="chips" id="ps">${S.services.map(s=>`<button data-s="${s.id}">${esc(s.n)}${s.p?' · '+F(s.p):''}</button>`).join('')}</div>
+  dlg(`<h3>Nouvelle prestation</h3><label>Service</label><div class="chips" id="ps">${S.services.map(s=>`<button data-s="${esc(s.id)}">${esc(s.n)}${s.p?' · '+F(s.p):''}</button>`).join('')}</div>
   <label for="pm">Montant payé (F CFA)</label><input id="pm" inputmode="numeric" pattern="[0-9]*" placeholder="Ex. 2500">
   <label>Payé en</label><div class="chips" id="pp">${PAY.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div>
   <label for="pc2">Client (facultatif)</label><input id="pc2" placeholder="Nom ou téléphone"><div id="pcf"></div>
@@ -394,7 +397,7 @@ function gJour(){
   const r=stats(day), flags=dayEv(day).filter(e=>e.flag&&!e.cx);
   const per=S.staff.map(s=>{const ev=dayEv(day).filter(e=>!e.cx&&e.by===s.id&&e.type==='presta');return {s,nb:ev.length,m:ev.reduce((a,e)=>a+e.m,0),p:presence(s.id,day)}});
   const max=Math.max(1,...per.map(x=>x.m));
-  return dayPick()+`
+  return dayPick()+rappelSauv()+`
   ${flags.length?`<div class="card" style="border-color:var(--bad);margin-bottom:12px"><b>${flags.length} erreur${flags.length>1?'s':''} signalée${flags.length>1?'s':''}</b> par l'équipe. <button class="ghost" data-go="journal" style="min-height:40px;margin-left:8px">Voir le journal</button></div>`:''}
   <div class="kpi">
     <div class="card lead"><div class="mut small">Chiffre du jour</div><div class="big">${F(r.ca)}</div><div class="small">${r.nb} prestation${r.nb>1?'s':''}</div></div>
@@ -419,19 +422,19 @@ function gCaisse(){
 function gJournal(){
   const ev=dayEv(day).sort((a,b)=>b.t-a.t);
   return dayPick()+`<p class="mut small">Rien ne s'efface : une ligne annulée reste visible, barrée, avec le motif. C'est ce qui protège le gérant.</p><div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Heure</th><th>Qui</th><th>Quoi</th><th class="n">Montant</th><th></th></tr></thead><tbody>${
-   ev.length?ev.map(e=>`<tr class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${esc(who(e.by))}</td><td>${label(e)}${e.flag?`<br><span class="tag warn">Signalé : ${esc(e.flag)}</span>`:''}${e.cx?`<br><span class="small">Annulé : ${esc(S.ev.find(a=>a.type==='annul'&&a.ref===e.id)?.o)}</span>`:''}</td><td class="n">${e.m!=null?F(e.m):''}</td><td>${e.cx?'':`<button class="ghost" data-cx="${e.id}" style="min-height:40px">Annuler</button>`}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">Aucune opération ce jour-là.</td></tr>'}</tbody></table></div></div>`;
+   ev.length?ev.map(e=>`<tr class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${esc(who(e.by))}</td><td>${label(e)}${e.flag?`<br><span class="tag warn">Signalé : ${esc(e.flag)}</span>`:''}${e.cx?`<br><span class="small">Annulé : ${esc(S.ev.find(a=>a.type==='annul'&&a.ref===e.id)?.o)}</span>`:''}</td><td class="n">${e.m!=null?F(e.m):''}</td><td>${e.cx?'':`<button class="ghost" data-cx="${esc(e.id)}" style="min-height:40px">Annuler</button>`}</td></tr>`).join(''):'<tr><td colspan="5" class="mut">Aucune opération ce jour-là.</td></tr>'}</tbody></table></div></div>`;
 }
 function gEquipe(){
   const days=[...Array(7)].map((_,i)=>{const d=new Date(day+'T12:00');d.setDate(d.getDate()-i);return ymd(d)});
   return dayPick()+`<div class="card"><h3>Pointage des 7 derniers jours</h3><p class="mut small">Heure d'arrivée → départ et temps passé. Ouverture prévue : ${esc(S.open)}.</p><div class="scroll"><table class="stack"><thead><tr><th>Employé</th>${days.map(d=>`<th>${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'})}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>${
     S.staff.map(s=>{let tot=0;const cells=days.map(d=>{const p=presence(s.id,d);tot+=p.ms;return `<td>${p.first?`${hm(p.first)}${late(p.first)?' ⚠':''} → ${p.last&&!p.here?hm(p.last):'…'}<br><span class="mut small">${dur(p.ms)}</span>`:'<span class="mut">—</span>'}</td>`}).join('');return `<tr><td><b>${esc(s.n)}</b>${s.on?'':' <span class="tag">Inactif</span>'}</td>${cells}<td class="n">${dur(tot)}</td></tr>`}).join('')}</tbody></table></div><p class="mut small">⚠ = arrivé plus de 10 minutes après l'ouverture.</p></div>
   <div class="card" style="margin-top:12px"><h3>L'équipe</h3>${Object.keys(S.codes||{}).length?`<p class="demo">Codes provisoires à changer : ${S.staff.filter(s=>S.codes[s.id]).map(s=>esc(s.n)+' '+S.codes[s.id]).join(' · ')}</p>`:''}<p class="mut small">Part coiffeur = pourcentage du chiffre de ses prestations (laisse 0 si tu ne paies pas comme ça).</p>
-  <table class="stack"><thead><tr><th>Nom</th><th>Part</th><th class="n">Chiffre 7 j</th><th class="n">Part 7 j</th><th></th></tr></thead><tbody>${S.staff.map(s=>{const m=S.ev.filter(e=>e.type==='presta'&&e.by===s.id&&days.includes(ymd(e.t))&&!cancelled().has(e.id)).reduce((a,e)=>a+e.m,0);return `<tr><td>${esc(s.n)}</td><td>${s.c||0} %</td><td class="n">${F(m)}</td><td class="n">${F(m*(s.c||0)/100)}</td><td><button class="ghost" data-st="${s.id}" style="min-height:40px">Modifier</button></td></tr>`}).join('')}</tbody></table>
+  <table class="stack"><thead><tr><th>Nom</th><th>Part</th><th class="n">Chiffre 7 j</th><th class="n">Part 7 j</th><th></th></tr></thead><tbody>${S.staff.map(s=>{const m=S.ev.filter(e=>e.type==='presta'&&e.by===s.id&&days.includes(ymd(e.t))&&!cancelled().has(e.id)).reduce((a,e)=>a+e.m,0);return `<tr><td>${esc(s.n)}</td><td>${+s.c||0} %</td><td class="n">${F(m)}</td><td class="n">${F(m*(s.c||0)/100)}</td><td><button class="ghost" data-st="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`}).join('')}</tbody></table>
   <button class="pri" id="stAdd" style="margin-top:12px">+ Ajouter un employé</button></div>`;
 }
 function gTarifs(){
   return `<h2 style="margin:6px 0 14px">Services et prix</h2><div class="card"><p class="mut small">Ces prix s'affichent quand un employé note une prestation. Il peut changer le montant si le client a payé autre chose : tu le verras dans le journal.</p>
-  <table><tbody>${S.services.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${s.p?F(s.p):'<span class="mut">libre</span>'}</td><td class="n"><button class="ghost" data-sv="${s.id}" style="min-height:40px">Modifier</button></td></tr>`).join('')}</tbody></table>
+  <table><tbody>${S.services.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${s.p?F(s.p):'<span class="mut">libre</span>'}</td><td class="n"><button class="ghost" data-sv="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`).join('')}</tbody></table>
   <button class="pri" id="svAdd" style="margin-top:12px">+ Ajouter un service</button></div>`;
 }
 
@@ -474,8 +477,8 @@ function gSauve(){
   const n=Object.keys(localStorage).filter(x=>x.startsWith(BAK)).sort().reverse();
   return `<h2 style="margin:6px 0 14px">Sauvegarde</h2><div class="grid">
   <div class="card"><h3>1. Sauvegarde automatique</h3><p>L'appli garde une copie par jour sur cet appareil (les 7 derniers jours).</p><p class="mut small">${n.map(k=>k.slice(BAK.length)).join(' · ')||'Aucune encore'}</p></div>
-  <div class="card"><h3>2. Sauvegarde hors de l'appareil</h3><p>Une fois par semaine : télécharge le fichier et envoie-le sur ton WhatsApp ou ton e-mail. Si la tablette se casse ou se met à jour, tu ne perds rien.</p><div class="row"><button class="pri" id="bkDl">Télécharger le fichier</button><button id="bkCp">Copier le texte</button></div></div>
-  <div class="card"><h3>3. Restaurer</h3><p>Choisis un fichier de sauvegarde. L'appli garde d'abord une copie de ce qu'il y a maintenant.</p><input type="file" id="bkFile" accept=".json,application/json,text/plain"><label for="bkTxt">Ou colle le texte copié</label><textarea id="bkTxt" rows="3"></textarea><button id="bkGo" style="margin-top:10px">Restaurer</button></div>${repriseCard()}</div>`;
+  <div class="card"><h3>2. Sauvegarde hors de l'appareil</h3><p>Une fois par semaine : fais la sauvegarde et envoie-la sur ton WhatsApp ou ton e-mail. Si la tablette se casse ou se met à jour, tu ne perds rien.</p><div class="row"><button class="pri" id="bkDl">Faire la sauvegarde</button></div></div>
+  <div class="card"><h3>3. Restaurer</h3><p>Choisis un fichier de sauvegarde. L'appli garde d'abord une copie de ce qu'il y a maintenant.</p><input type="file" id="bkFile" accept=".json,application/json,text/plain"><label for="bkMdp">Mot de passe du fichier</label><input type="password" id="bkMdp" autocomplete="off"><button id="bkGo" style="margin-top:10px">Restaurer</button></div>${repriseCard()}</div>`;
 }
 function gRegl(){
   const t=S.theme||{};
@@ -486,7 +489,7 @@ function gRegl(){
   <div class="sw" style="margin-top:12px"><label>Fond<input type="color" id="tBg" value="${esc(t.bg||'#f4f2ee')}"></label><label>Texte<input type="color" id="tInk" value="${esc(t.ink||readable(t.bg||'#f4f2ee'))}"></label><label>Boutons<input type="color" id="tAcc" value="${esc(t.acc||t.ink||'#161616')}"></label></div>
   <div class="row" style="margin-top:12px"><button class="pri" id="tSave">Appliquer</button>${t.logo?'<button id="tAuto">Couleurs du logo</button>':''}</div></div>
   <div class="card"><label for="rName">Nom du salon</label><input id="rName" value="${esc(S.name)}"><label for="rOpen">Heure d'ouverture (pour les retards)</label><input id="rOpen" type="time" value="${esc(S.open)}"><button class="pri" id="rSave" style="margin-top:12px">Enregistrer</button></div>
-  <div class="card"><h3>Code gérant</h3><label for="rPin">Nouveau code (4 chiffres)</label><input id="rPin" inputmode="numeric" maxlength="4" pattern="[0-9]*"><button id="rPinGo" style="margin-top:12px">Changer le code</button><p class="mut small">Personne d'autre que toi ne doit le connaître. SIBYX ne le connaît pas.</p></div>
+  <div class="card"><h3>Code gérant</h3><label for="rPin">Nouveau code (6 chiffres)</label><input id="rPin" type="password" autocomplete="off" inputmode="numeric" maxlength="6" pattern="[0-9]*"><button id="rPinGo" style="margin-top:12px">Changer le code</button><p class="mut small">Personne d'autre que toi ne doit le connaître. SIBYX ne le connaît pas.</p></div>
   ${syCard()}
   <div class="card"><h3>Démarrer pour de vrai</h3><p class="mut">Efface tout (exemples compris) et garde seulement ton code gérant. Fais une sauvegarde avant si besoin.</p><button class="dang" id="rReset">Tout remettre à zéro</button></div></div>`;
 }
@@ -510,21 +513,20 @@ function bindG(){
   on('cOuv',()=>{dlg(`<h3>Ouvrir la caisse</h3><label for="cf">Argent dans la caisse ce matin (F CFA)</label><input id="cf" inputmode="numeric"><div class="row" style="margin-top:14px"><button class="pri" id="cfo">Ouvrir</button><button class="ghost" id="cfn">Annuler</button></div>`);$('cfn').onclick=close;$('cfo').onclick=()=>{const m=parseInt($('cf').value.replace(/\D/g,''),10)||0;add('caisse_ouv',{m});close();renderG()}});
   on('cClo',()=>{const r=stats(day);dlg(`<h3>Clôturer la caisse</h3><p class="mut">Compte les billets et les pièces. N'écris pas le chiffre attendu : écris ce que tu comptes vraiment.</p><label for="cc">Argent compté (F CFA)</label><input id="cc" inputmode="numeric"><div class="row" style="margin-top:14px"><button class="pri" id="cco">Valider</button><button class="ghost" id="ccn">Annuler</button></div>`);$('ccn').onclick=close;$('cco').onclick=()=>{const m=parseInt($('cc').value.replace(/\D/g,''),10);if(!(m>=0))return;add('caisse_clo',{m,att:r.attendu});close();renderG();const ec=m-r.attendu;toast(ec===0?'Caisse juste !':'Écart : '+F(ec))}});
   $('gBody').querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const e=S.ev.find(x=>x.id===b.dataset.cx);dlg(`<h3>Annuler cette ligne ?</h3><p class="mut">${hm(e.t)} · ${esc(who(e.by))} · ${label(e)}</p><label for="cxo">Motif (obligatoire)</label><input id="cxo" placeholder="Ex. erreur de montant, client parti"><div class="err" id="cxe"></div><div class="row"><button class="dang" id="cxk">Annuler la ligne</button><button class="ghost" id="cxn">Retour</button></div>`);$('cxn').onclick=close;$('cxk').onclick=()=>{const o=$('cxo').value.trim();if(!o){$('cxe').textContent='Écris le motif';return}add('annul',{ref:e.id,o});close();renderG();toast('Ligne annulée (elle reste visible)')}});
-  const stForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un employé</h3><label for="sn">Prénom</label><input id="sn" value="${esc(s?.n||'')}"><label for="sp">${s?'Nouveau code (laisser vide pour garder)':'Code à 4 chiffres'}</label><input id="sp" inputmode="numeric" maxlength="4"><label for="sc">Part coiffeur (%)</label><input id="sc" inputmode="numeric" value="${s?.c??0}">${s?`<label><input type="checkbox" id="so" ${s.on?'checked':''} style="width:auto;min-height:0"> Actif (apparaît sur l'accueil)</label>`:''}<div class="err" id="se"></div><div class="row"><button class="pri" id="sok">Enregistrer</button><button class="ghost" id="sno">Annuler</button></div>`);$('sno').onclick=close;
+  const stForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un employé</h3><label for="sn">Prénom</label><input id="sn" value="${esc(s?.n||'')}"><label for="sp">${s?'Nouveau code (laisser vide pour garder)':'Code à 4 chiffres'}</label><input id="sp" inputmode="numeric" maxlength="4"><label for="sc">Part coiffeur (%)</label><input id="sc" inputmode="numeric" value="${+(s?.c)||0}">${s?`<label><input type="checkbox" id="so" ${s.on?'checked':''} style="width:auto;min-height:0"> Actif (apparaît sur l'accueil)</label>`:''}<div class="err" id="se"></div><div class="row"><button class="pri" id="sok">Enregistrer</button><button class="ghost" id="sno">Annuler</button></div>`);$('sno').onclick=close;
     $('sok').onclick=async()=>{const n=$('sn').value.trim().slice(0,30),p=$('sp').value.trim(),c=Math.min(100,parseInt($('sc').value,10)||0);if(!n){$('se').textContent='Écris le prénom';return}if((!s||p)&&!/^\d{4}$/.test(p)){$('se').textContent='Le code doit avoir 4 chiffres';return}
       const h=p?await hash(p,S.salt):null;if(h&&(h===S.gPin||S.staff.some(x=>x!==s&&x.pin===h))){$('se').textContent='Ce code est déjà pris';return}
       if(s){s.n=n;s.c=c;s.on=$('so').checked;if(h){s.pin=h;if(S.codes)delete S.codes[s.id]}}else S.staff.push({id:rid(),n,pin:h,c,on:true});save();close();renderG();toast('Équipe mise à jour')}};
   on('stAdd',()=>stForm(null));
   $('gBody').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>stForm(S.staff.find(s=>s.id===b.dataset.st)));
-  const svForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un service</h3><label for="vn">Nom</label><input id="vn" value="${esc(s?.n||'')}"><label for="vp">Prix (F CFA, 0 = prix libre)</label><input id="vp" inputmode="numeric" value="${s?.p??''}"><div class="row" style="margin-top:14px"><button class="pri" id="vok">Enregistrer</button>${s?'<button class="dang" id="vdel">Retirer</button>':''}<button class="ghost" id="vno">Annuler</button></div>`);$('vno').onclick=close;
+  const svForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un service</h3><label for="vn">Nom</label><input id="vn" value="${esc(s?.n||'')}"><label for="vp">Prix (F CFA, 0 = prix libre)</label><input id="vp" inputmode="numeric" value="${esc(s?.p??'')}"><div class="row" style="margin-top:14px"><button class="pri" id="vok">Enregistrer</button>${s?'<button class="dang" id="vdel">Retirer</button>':''}<button class="ghost" id="vno">Annuler</button></div>`);$('vno').onclick=close;
     $('vok').onclick=()=>{const n=$('vn').value.trim().slice(0,40),p=parseInt($('vp').value.replace(/\D/g,''),10)||0;if(!n)return;if(s){s.n=n;s.p=p}else S.services.push({id:rid(),n,p});save();close();renderG()};
     if(s)$('vdel').onclick=()=>{S.services=S.services.filter(x=>x!==s);save();close();renderG()}};
   on('svAdd',()=>svForm(null));
   $('gBody').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>svForm(S.services.find(s=>s.id===b.dataset.sv)));
-  on('bkDl',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='sauvegarde-'+S.name.replace(/[^\w-]+/g,'-')+'-'+ymd(Date.now())+'.json';document.body.appendChild(a);a.click();a.remove();toast('Fichier téléchargé')}catch(e){copy(JSON.stringify(S))}});
-  on('bkCp',()=>copy(JSON.stringify(S)));
-  on('bkGo',async()=>{let txt=$('bkTxt').value.trim();const f=$('bkFile').files[0];if(f)txt=await f.text();let d;try{d=JSON.parse(txt)}catch(e){toast('Fichier illisible');return}if(!d||!Array.isArray(d.ev)||!Array.isArray(d.staff)||!d.gPin){toast('Ce n\'est pas une sauvegarde valide');return}
-    ask(`Restaurer cette sauvegarde ? (${d.ev.length} opérations)`,()=>{try{localStorage.setItem(BAK+'avant-restauration',JSON.stringify(S))}catch(e){}S=d;save();if(SY.on){SY.all=true;saveSY()}toast('Sauvegarde restaurée');lock()},'Restaurer')});
+  on('bkDl',sauverFichier);
+  on('bkGo',async()=>{const f=$('bkFile').files[0];if(!f){toast('Choisis le fichier');return}let o;try{o=await ouvrirFichier(await f.text(),$('bkMdp').value)}catch(e){toast(e.message);return}
+    ask(`Restaurer cette sauvegarde ? (${o.S.ev.length} opérations)`,()=>{try{localStorage.setItem(BAK+'avant-restauration',JSON.stringify(S))}catch(e){}S=o.S;S.cfgU=Date.now();save();phPose(o.photos);if(SY.on){SY.all=true;saveSY();sync()}toast('Sauvegarde restaurée');lock()},'Restaurer')});
   const tl=$('tLogo');if(tl)tl.onchange=()=>{const f=tl.files[0];if(!f)return;if(f.size>1.5e6){toast('Image trop lourde (max 1,5 Mo)');return}
     const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas'),k=Math.min(1,400/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
       const src=c.toDataURL('image/png');S.theme={...(S.theme||{}),logo:src};const cols=await logoColors(src);
@@ -536,7 +538,7 @@ function bindG(){
     if(Math.abs(lum(S.theme.bg)-lum(S.theme.ink))<.35){S.theme.ink=readable(S.theme.bg);toast('Texte peu lisible : corrigé automatiquement')}else toast('Identité appliquée');save();applyTheme();renderG()});
   bindSY(on);bindReprise(on);
   on('rSave',()=>{S.name=$('rName').value.trim()||S.name;S.open=$('rOpen').value||S.open;save();toast('Enregistré');renderG()});
-  on('rPinGo',async()=>{const p=$('rPin').value.trim();if(!/^\d{4}$/.test(p)){toast('4 chiffres');return}const h=await hash(p,S.salt);if(S.staff.some(s=>s.pin===h)){toast('Code déjà pris par un employé');return}S.gPin=h;save();$('rPin').value='';toast('Code gérant changé')});
+  on('rPinGo',async()=>{const p=$('rPin').value.trim(),er=erreurCodeG(p);if(er){toast(er);return}await poserCodeG(p);$('rPin').value='';toast('Code gérant changé')});
   on('rReset',()=>{if(SY.on){toast('Déconnecte d\'abord la vue à distance');return}ask('Tout effacer et repartir à zéro ?',()=>{try{localStorage.setItem(BAK+'avant-remise-a-zero',JSON.stringify(S))}catch(e){}S.ev=[];S.staff=[];for(const k of ['cli','rdvs','stock','old','codes'])delete S[k];S.demo=false;S.name=PRESET.name||'Mon salon';save();lock();toast('Prêt. Ajoute ton équipe dans « Équipe ».')},'Tout effacer')});
 }
 
@@ -551,7 +553,8 @@ const SYK=K+'-distance';
 let SY={on:false}, KEY=null, busy=false;
 try{SY=JSON.parse(localStorage.getItem(SYK))||{on:false}}catch(e){}
 const saveSY=()=>{try{localStorage.setItem(SYK,JSON.stringify(SY))}catch(e){}};
-function dirty(id){if(!SY.on)return;SY.d=SY.d||[];if(!SY.d.includes(id))SY.d.push(id);saveSY();clearTimeout(dirty._t);dirty._t=setTimeout(sync,800)}
+const redit=new Set();
+function dirty(id){if(!SY.on)return;redit.add(id);SY.d=SY.d||[];if(!SY.d.includes(id))SY.d.push(id);saveSY();clearTimeout(dirty._t);dirty._t=setTimeout(sync,800)}
 const b64=u=>{let s='';u=new Uint8Array(u);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 async function deriveKey(pass,salon){
@@ -561,7 +564,7 @@ async function deriveKey(pass,salon){
 async function keyLoad(){if(KEY||!SY.k)return KEY;KEY=await crypto.subtle.importKey('raw',unb64(SY.k),'AES-GCM',false,['encrypt','decrypt']);return KEY}
 async function seal(obj,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj)));return b64(iv)+'.'+b64(ct)}
 async function unseal(str,k){const [a,b]=str.split('.');const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(a)},k,unb64(b));return JSON.parse(new TextDecoder().decode(pt))}
-const cfgOf=x=>({name:x.name,open:x.open,theme:x.theme,services:x.services,staff:x.staff,gPin:x.gPin,salt:x.salt,demo:!!x.demo,cli:x.cli,fid:x.fid,rdvs:x.rdvs,stock:x.stock,old:x.old,codes:x.codes});
+const cfgOf=x=>({name:x.name,open:x.open,theme:x.theme,services:x.services,staff:x.staff,gPin:x.gPin,gL:x.gL,salt:x.salt,demo:!!x.demo,cli:x.cli,fid:x.fid,rdvs:x.rdvs,stock:x.stock,old:x.old,codes:x.codes});
 function parseCode(c){try{const o=JSON.parse(atob(c.trim().replace(/-/g,'+').replace(/_/g,'/')));if(o.u&&o.s&&o.j)return o}catch(e){}return null}
 async function call(code,body){
   const r=await fetch(code.u.replace(/\/$/,'')+'/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({salon:code.s,jeton:code.j,...body})});
@@ -582,7 +585,7 @@ function merge(items){
 }
 async function sync(){
   if(!SY.on||busy)return;if(navigator.onLine===false){SY.err='Pas d\'internet';syShow();return}
-  busy=true;
+  busy=true;redit.clear();
   try{
     const k=await keyLoad(), code=SY.code;
     // 1. Ce qui part
@@ -594,7 +597,7 @@ async function sync(){
     for(const id of ids){const e=map.get(id);if(e)out.push({id:e.id,b:await seal(e,k)})}
     if(SY.mode==='tablette'&&(out.length||!SY.hb||Date.now()-SY.hb>300000)){out.push({id:'hb',b:await seal({t:Date.now(),w:(SY.d||[]).length},k)});SY.hb=Date.now()}
     for(let i=0;i<out.length;i+=250){await call(code,{envoi:out.slice(i,i+250),depuis:Number.MAX_SAFE_INTEGER})}
-    SY.cs=cs;SY.d=(SY.d||[]).filter(x=>!ids.includes(x));SY.all=false;
+    SY.cs=cs;SY.d=(SY.d||[]).filter(x=>redit.has(x)||!ids.includes(x));SY.all=false;
     // 2. Ce qui arrive
     const {rows,cur}=await pullAll(code,SY.cur||0);
     const items=[];for(const r of rows){try{items.push({id:r.id,v:await unseal(r.b,k)})}catch(e){}}
@@ -659,6 +662,58 @@ function bindSY(on){
 }
 
 /* =========================================================
+   PROTECTION DES DONNÉES
+   ========================================================= */
+// Blocage après trop d'essais : il reste actif même si on ferme et rouvre l'appli.
+const ESS=K+'-essais', essLire=()=>{try{return JSON.parse(localStorage.getItem(ESS))||{}}catch(e){return {}}};
+const essReste=u=>Math.max(0,(essLire()[u]?.f||0)-Date.now());
+function essRate(u){const e=essLire(),x=e[u]||{n:0};x.n++;if(x.n%5===0)x.f=Date.now()+(x.n>=15?9e5:x.n>=10?3e5:3e4);e[u]=x;try{localStorage.setItem(ESS,JSON.stringify(e))}catch(_){}}
+function essOk(u){const e=essLire();delete e[u];try{localStorage.setItem(ESS,JSON.stringify(e))}catch(_){}}
+const essTexte=u=>{const s=Math.ceil(essReste(u)/1000);return s?`Trop d'essais. Réessaie dans ${s>90?Math.ceil(s/60)+' min':s+' s'}.`:'Code incorrect'};
+const codeFaible=v=>/^(\d)\1+$/.test(v)||'01234567890'.includes(v)||'09876543210'.includes(v);
+const codeHasard=()=>{for(;;){const v=String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000);if(!codeFaible(v))return v}};
+const erreurCodeG=v=>!/^\d{6}$/.test(v)?'Le code gérant doit avoir 6 chiffres':codeFaible(v)?'Code trop facile à deviner':'';
+async function poserCodeG(v){S.gPin=await hash(v,S.salt);S.gL=6;S.gDef=false;save()}
+function forcerCodeG(){
+  dlg(`<h3>Choisis ton code gérant</h3><p class="mut">Le code de départ est connu de tous. Choisis 6 chiffres que toi seul connais, et note-les en lieu sûr.</p><label for="fc1">Nouveau code (6 chiffres)</label><input id="fc1" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><label for="fc2">Encore une fois</label><input id="fc2" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="err" id="fce"></div><button class="pri" id="fco">Enregistrer</button>`);
+  $('fco').onclick=async()=>{const a=$('fc1').value,er=erreurCodeG(a)||(a!==$('fc2').value?'Les deux codes sont différents':'');if(er){$('fce').textContent=er;return}await poserCodeG(a);close();ouvrirG();toast('Code gérant enregistré')};
+}
+function ouvrirG(){cur={role:'G'};applyTheme();bump();tab='jour';day=ymd(Date.now());renderG();show('ger')}
+
+// Fichier de sauvegarde fermé à clé : illisible sans le mot de passe.
+async function cleFichier(mdp,sel){const b=await crypto.subtle.importKey('raw',new TextEncoder().encode(mdp),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sel,iterations:210000},b,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function phTout(){try{const db=await phOld();return await new Promise(ok=>{const r=db.transaction('p').objectStore('p').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok([])})}catch(e){return []}}
+async function phPose(l){try{const db=await phOld(),st=db.transaction('p','readwrite').objectStore('p');for(const p of l||[])if(p&&p.id&&String(p.data).startsWith('data:image/jpeg;base64,'))st.put(p)}catch(e){}}
+async function fermer(mdp){const sel=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await cleFichier(mdp,sel);
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({S,photos:OLD?await phTout():[]})));
+  return JSON.stringify({app:'sibyx-2027',salon:PRESET.slug||'',v:1,date:Date.now(),sel:b64(sel),iv:b64(iv),donnees:b64(c)})}
+async function ouvrirFichier(txt,mdp){
+  let o;try{o=JSON.parse(txt)}catch(e){throw new Error('Fichier illisible')}
+  if(o.app==='sibyx-2027'){
+    if(o.salon!==(PRESET.slug||''))throw new Error('Ce fichier vient d\'un autre salon');
+    try{o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(o.iv)},await cleFichier(mdp,unb64(o.sel)),unb64(o.donnees))))}catch(e){throw new Error('Mot de passe incorrect')}
+  }else o={S:o,photos:[]};
+  const d=o.S;if(!d||!Array.isArray(d.ev)||!Array.isArray(d.staff)||!Array.isArray(d.services)||!d.gPin||!d.salt)throw new Error('Ce n\'est pas une sauvegarde de cette appli');
+  return o;
+}
+function sauverFichier(){
+  dlg(`<h3>Sauvegarde fermée à clé</h3><p class="mut">Choisis un mot de passe. Sans lui, personne ne peut ouvrir le fichier, même pas SIBYX. Note-le sur papier.</p><label for="bp1">Mot de passe (8 caractères minimum)</label><input id="bp1" type="password" autocomplete="new-password"><label for="bp2">Encore une fois</label><input id="bp2" type="password" autocomplete="new-password"><div class="err" id="bpe"></div><div class="row"><button class="pri" id="bpo">Créer le fichier</button><button class="ghost" id="bpn">Annuler</button></div>`);
+  $('bpn').onclick=close;$('bpo').onclick=async()=>{const p=$('bp1').value;if(p.length<8){$('bpe').textContent='8 caractères minimum';return}if(p!==$('bp2').value){$('bpe').textContent='Les deux mots de passe sont différents';return}
+    $('bpo').disabled=true;const t=await fermer(p), nom='sauvegarde-'+(PRESET.slug||'salon')+'-'+ymd(Date.now())+'.json', f=new File([t],nom,{type:'application/json'});
+    const fini=()=>{S.bk=Date.now();save();close();renderG();toast('Sauvegarde faite')};
+    const tel=()=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);fini()};
+    dlg(`<h3>Le fichier est prêt</h3><p class="mut">Garde-le ailleurs que sur cette tablette : ton WhatsApp ou ton e-mail.</p><div class="row"><button class="pri" id="bfT">Télécharger</button>${navigator.canShare&&navigator.canShare({files:[f]})?'<button id="bfP">Envoyer (WhatsApp, e-mail…)</button>':''}</div>`);
+    $('bfT').onclick=tel;if($('bfP'))$('bfP').onclick=()=>navigator.share({files:[f]}).then(fini,()=>{});
+  };
+}
+const rappelSauv=()=>!S.demo&&SY.mode!=='voir'&&Date.now()-(S.bk||0)>7*864e5?`<div class="demo" style="margin:0 0 12px"><b>${S.bk?'Dernière sauvegarde il y a plus de 7 jours.':'Aucune sauvegarde hors de la tablette.'}</b> Si la tablette se perd, les données aussi. <button data-go="sauve">Sauvegarder</button></div>`:'';
+// Deux onglets ouverts : chacun suit l'autre, aucune vente n'est écrasée.
+addEventListener('storage',e=>{
+  if(e.key===K&&e.newValue){try{S=JSON.parse(e.newValue);refresh()}catch(_){}}
+  if(e.key===SYK){try{SY=JSON.parse(e.newValue)||{on:false};KEY=null;syShow()}catch(_){}}
+});
+
+/* =========================================================
    REPRISE DE L'ANCIENNE APPLI
    On LIT les anciennes données, on n'y touche jamais.
    Relancer la reprise n'ajoute que ce qui manque (pas de doublon).
@@ -677,8 +732,8 @@ async function repriseData(d){
   if(fresh){S.ev=[];S.staff=[];S.services=[];S.demo=false;
     if(c.codeH&&c.codeS)S.gOld={h:c.codeH,s:c.codeS};else if(c.code!=null)S.gOld={c:String(c.code)}}
   // Équipe : mêmes personnes, même part. Codes provisoires affichés au gérant.
-  const used=new Set(S.staff.map(s=>s.pin));let n=0;S.codes=S.codes||{};
-  const addStaff=async(id,name,pct,on)=>{if(S.staff.some(s=>s.id===id))return;let p,h;do{n++;p=n<10?String(n).repeat(4):String(1000+n*37).slice(-4);h=await hash(p,S.salt)}while(used.has(h)||h===S.gPin);
+  const used=new Set(S.staff.map(s=>s.pin));S.codes=S.codes||{};
+  const addStaff=async(id,name,pct,on)=>{if(S.staff.some(s=>s.id===id))return;let p,h;do{p=codeHasard();h=await hash(p,S.salt)}while(used.has(h)||h===S.gPin);
     used.add(h);S.staff.push({id,n:name,pin:h,c:pct||0,on});if(on)S.codes[id]=p};
   let i=0;for(const x of c.coiffeurs){i++;await addStaff(x.id,!x.n||x.n==='?'?'Coiffeur '+i:String(x.n),x.pct,!x.off)}
   if(first){
@@ -739,16 +794,14 @@ const repriseMsg=r=>dlg(`<h3>Anciennes données reprises</h3><p>${r.ev} ligne${r
 async function oldCodeOk(v){const g=S.gOld;if(g.c!=null)return v===g.c;
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']);
   return b64(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:unb64(g.s),iterations:150000},k,256))===g.h}
-let oTry=0,oWait=0;
 function oldCode(){
-  dlg(`<h3>Ton code gérant</h3><p class="mut">Une seule fois : tape le code de l'ancienne appli, puis choisis ton nouveau code à 4 chiffres.</p><label for="oc">Ancien code</label><input id="oc" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><label for="nc">Nouveau code (4 chiffres)</label><input id="nc" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><div class="err" id="oe"></div><div class="row"><button class="pri" id="ok1">Valider</button><button class="ghost" id="ok0">Annuler</button></div>`);
+  dlg(`<h3>Ton code gérant</h3><p class="mut">Une seule fois : tape le code de l'ancienne appli, puis choisis ton nouveau code à 6 chiffres.</p><label for="oc">Ancien code</label><input id="oc" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><label for="nc">Nouveau code (6 chiffres)</label><input id="nc" type="password" inputmode="numeric" maxlength="6" autocomplete="off"><div class="err" id="oe"></div><div class="row"><button class="pri" id="ok1">Valider</button><button class="ghost" id="ok0">Annuler</button></div>`);
   $('ok0').onclick=close;$('ok1').onclick=async()=>{
     const o=$('oc').value.trim(),v=$('nc').value.trim(),e=$('oe');
-    if(Date.now()<oWait){e.textContent='Trop d\'essais. Attends 30 secondes.';return}
-    if(!/^\d{4}$/.test(v)||v==='0000'||v==='1234'){e.textContent='Choisis un nouveau code de 4 chiffres (pas 0000 ni 1234)';return}
-    if(!await oldCodeOk(o)){if(++oTry>=5){oTry=0;oWait=Date.now()+30000}e.textContent='Ancien code incorrect';return}
-    const h=await hash(v,S.salt);if(S.staff.some(s=>s.pin===h)){e.textContent='Ce code est déjà pris par un employé';return}
-    S.gPin=h;delete S.gOld;save();close();cur={role:'G'};bump();tab='jour';day=ymd(Date.now());renderG();show('ger');toast('Nouveau code enregistré');
+    if(essReste('G')){e.textContent=essTexte('G');return}
+    const er=erreurCodeG(v);if(er){e.textContent=er;return}
+    if(!await oldCodeOk(o)){essRate('G');e.textContent=essReste('G')?essTexte('G'):'Ancien code incorrect';return}essOk('G');
+    delete S.gOld;await poserCodeG(v);close();ouvrirG();toast('Nouveau code enregistré');
   }
 }
 
