@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-6HWxu91ELYVaYsD37Ajg4YwwPK2YMPcKFLMUzxUgF48=' 'sha256-XKL4jrv45eYSK9g63xiOK0ZZ7ol7dQAxt1HEX9zYixk=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-6HWxu91ELYVaYsD37Ajg4YwwPK2YMPcKFLMUzxUgF48=' 'sha256-F+SXJE1pL0e4GVGDqQu4k/6TWavR4jnLkcaweZbdqaI=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -193,15 +193,19 @@ async function hash(pin,salt){
 }
 
 /* ---------- Stockage + sauvegarde auto ---------- */
+// Le coffre : grande mémoire de l'appareil (IndexedDB), en plus de la petite. L'état le plus récent gagne au démarrage.
+let CO=null,copieA=0,plein=false,COP=[];
+const coDB=()=>CO||(CO=new Promise((ok,ko)=>{const r=indexedDB.open(K+'-coffre',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>{CO=null;ko(r.error)}}));
+const co=(mode,f)=>coDB().then(db=>new Promise((ok,ko)=>{const t=db.transaction('k',mode),q=f(t.objectStore('k'));let v;if(q)q.onsuccess=()=>v=q.result;t.oncomplete=()=>ok(v);t.onerror=t.onabort=()=>ko(t.error)}));
+const canal='BroadcastChannel' in window?new BroadcastChannel(K):null;
+if(canal)canal.onmessage=()=>co('readonly',s=>s.get('etat')).then(b=>{if(b&&S&&b.sv>(S.sv||0)){S=b;VER++;refresh()}}).catch(()=>{});
+const listeCop=()=>co('readonly',s=>s.getAllKeys()).then(l=>{COP=l.filter(k=>String(k).startsWith('copie-')).map(k=>k.slice(6)).sort().reverse()}).catch(()=>{});
 function save(){
-  const ecris=(k,v)=>{for(;;){try{localStorage.setItem(k,v);return}catch(e){const o=Object.keys(localStorage).filter(x=>x.startsWith(BAK)&&x!==k).sort()[0];if(!o)throw e;localStorage.removeItem(o)}}};
-  try{
-    ecris(K,JSON.stringify(S));
-    const k=BAK+ymd(Date.now());
-    ecris(k,JSON.stringify(S));
-    const old=Object.keys(localStorage).filter(x=>x.startsWith(BAK)).sort();
-    while(old.length>7)localStorage.removeItem(old.shift());
-  }catch(e){toast('Attention : mémoire pleine ou bloquée. Fais une sauvegarde.')}
+  S.sv=Math.max(Date.now(),(S.sv||0)+1);VER++;const txt=JSON.stringify(S),jour=ymd(Date.now());
+  for(;;){try{localStorage.setItem(K,txt);plein=false;break}catch(e){const o=Object.keys(localStorage).filter(x=>x.startsWith(BAK)).sort()[0];if(!o){plein=true;break}localStorage.removeItem(o)}}
+  co('readwrite',s=>s.put(S,'etat')).then(()=>{if(plein&&canal)canal.postMessage(1)},()=>{if(plein)toast('Attention : mémoire pleine ou bloquée. Fais une sauvegarde tout de suite.')});
+  if(Date.now()-copieA>3e5||!COP.includes(jour)){copieA=Date.now();
+    co('readwrite',s=>{s.put(S,'copie-'+jour)}).then(listeCop).then(()=>{for(const k of Object.keys(localStorage))if(k.startsWith(BAK)&&/^\d{4}-/.test(k.slice(BAK.length)))localStorage.removeItem(k);const v=COP.slice(14);if(v.length)return co('readwrite',s=>{v.forEach(d=>s.delete('copie-'+d))}).then(listeCop)}).catch(()=>{try{localStorage.setItem(BAK+jour,txt)}catch(e){}})}
 }
 function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
 
@@ -239,7 +243,11 @@ async function seed(){
 
 /* ---------- Calculs ---------- */
 const cancelled=()=>new Set(S.ev.filter(e=>e.type==='annul').map(e=>e.ref));
-function dayEv(d){const x=cancelled();return S.ev.filter(e=>ymd(e.t)===d&&e.type!=='annul').map(e=>({...e,cx:x.has(e.id)}))}
+let IX=null,VER=0;
+function dayEv(d){
+  if(!IX||IX.ev!==S.ev||IX.n!==S.ev.length||IX.v!==VER){const x=cancelled(),m=new Map();for(const e of S.ev){if(e.type==='annul')continue;const k=ymd(e.t);let a=m.get(k);if(!a)m.set(k,a=[]);a.push({...e,cx:x.has(e.id)})}IX={ev:S.ev,n:S.ev.length,v:VER,m}}
+  return (IX.m.get(d)||[]).slice();
+}
 const who=id=>id==='G'?'Gérant':(S.staff.find(s=>s.id===id)?.n||'?');
 function stats(d){
   const ev=dayEv(d).filter(e=>!e.cx);
@@ -521,9 +529,9 @@ function gBilan(){
   </div>${semaine()}<p class="mut small">Bénéfice sur les produits : <b>${F(ev.filter(e=>/^Produit : /.test(e.o||'')).reduce((a,e)=>a+e.m-(+e.c||0),0))}</b></p>`;
 }
 function gSauve(){
-  const n=Object.keys(localStorage).filter(x=>x.startsWith(BAK)).sort().reverse();
+  
   return `<h2 style="margin:6px 0 14px">Sauvegarde</h2><div class="grid">
-  <div class="card"><h3>1. Sauvegarde automatique</h3><p>L'appli garde une copie par jour sur cet appareil (les 7 derniers jours).</p><p class="mut small">${n.map(k=>k.slice(BAK.length)).join(' · ')||'Aucune encore'}</p></div>
+  <div class="card"><h3>1. Sauvegarde automatique</h3><p>L'appli garde une copie par jour sur cet appareil (les 14 derniers jours). Touche une date pour y revenir.</p><div class="chips">${COP.map(d=>`<button data-x="copie:${d}">${new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})}</button>`).join('')||'<span class="mut">Aucune encore</span>'}</div></div>
   <div class="card"><h3>2. Sauvegarde hors de l'appareil</h3><p>Chaque jour : fais la sauvegarde et envoie-la sur ton WhatsApp ou ton e-mail. Si la tablette se casse ou se met à jour, tu ne perds rien.</p><div class="row"><button class="pri" id="bkDl">Faire la sauvegarde</button></div>${localStorage.getItem(MDPK)?`<details class="mt"><summary class="small">Mot de passe de sauvegarde</summary><p><b>${esc(localStorage.getItem(MDPK))}</b></p><p class="mut small">Note-le sur papier, chez toi : sans lui, le fichier ne s'ouvre pas.</p><button class="ghost" data-x="sauvmdp">Changer le mot de passe</button></details>`:""}</div>
   <div class="card"><h3>3. Restaurer</h3><p>Choisis un fichier de sauvegarde. L'appli garde d'abord une copie de ce qu'il y a maintenant.</p><input type="file" id="bkFile" accept=".json,application/json,text/plain"><label for="bkMdp">Mot de passe du fichier</label><input type="password" id="bkMdp" autocomplete="off"><button id="bkGo" style="margin-top:10px">Restaurer</button></div>${repriseCard()}</div>`;
 }
@@ -1172,6 +1180,7 @@ const X={
   achat(){const p=S.stock[+$('kP').value],q=num('kQ'),m=num('kM');if(!(q>0)||!(m>=0)){toast('Écris la quantité et le prix');return}p.id=pidOf(p);if(p.q==null){p.q=0;p.at=Date.now()-1}p.achat=Math.round(m/q);add('depense',{o:`Produits (stock) : ${q} × ${p.n}`,m,p:$('kE').checked?'Espèces':'Hors caisse',pid:p.id,aq:q});rr();toast('Stock mis à jour')},
   avance:avForm,
   salok(){const t=$('gT').value.trim();if(t&&!tel8(t)){toast('Le numéro doit avoir 8 chiffres');return}Object.assign(S,{tel:tel8(t),ferm:$('gF').value,duree:+$('gD').value,fid:+$('gN').value,par:+$('gP').value,simple:$('gS').checked});save();applySimple();rr();toast('Enregistré')},
+  copie(d){co('readonly',s=>s.get('copie-'+d)).then(b=>{if(!b)return;ask(`Revenir à la copie du ${dL(d)} ? (${b.ev.length} opérations). Une copie de maintenant est gardée.`,()=>co('readwrite',s=>{s.put(S,'copie-'+today())}).then(()=>{b.sv=(S.sv||0)+1;S=b;S.cfgU=Date.now();migre();copieA=Date.now();save();if(SY.on){SY.all=true;saveSY();sync()}lock();toast('Copie remise en place')}),'Revenir')})},
   sauv(){sauverFichier()}, sauvmdp(){localStorage.removeItem(MDPK);sauverFichier()},
   ecran(k){vueE=k;renderE();window.scrollTo(0,0)}
 };
@@ -1214,7 +1223,8 @@ function reprisePlus(d){
 /* ---------- Démarrage ---------- */
 (async()=>{
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  S=load();if(!S||!Array.isArray(S.ev)){S=await seed();save()}
+  S=load();try{const b=await co('readonly',s=>s.get('etat'));if(b&&Array.isArray(b.ev)&&(b.sv||0)>(S?.sv||0))S=b}catch(e){}await listeCop();
+  if(!S||!Array.isArray(S.ev)){S=await seed();save()}
   if(PRESET.theme&&!(S.theme&&S.theme.bg)){S.theme={...PRESET.theme,...(S.theme||{})};save()}
   tick();renderLock();syStart();
   // Premier démarrage sur la tablette du salon : les anciennes données arrivent toutes seules

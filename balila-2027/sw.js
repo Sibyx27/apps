@@ -1,6 +1,6 @@
 // Balila Barber Street · Gestion 2027 — mode hors connexion. Changer le numéro à chaque mise à jour.
 const PREFIXE = "balila-2027-";
-const RESERVE = PREFIXE + "v7";
+const RESERVE = PREFIXE + "v8";
 const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png",
   "./polices/instrument-serif-latin-400-normal.woff2", "./polices/instrument-serif-latin-400-italic.woff2", "./polices/manrope-latin-wght-normal.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(RESERVE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
