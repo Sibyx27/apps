@@ -1,0 +1,18 @@
+// Thiam Barber · Gestion 2027 — mode hors connexion. Changer le numéro à chaque mise à jour.
+const PREFIXE = "thiam-2027-";
+const RESERVE = PREFIXE + "v2";
+const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png"];
+self.addEventListener("install", e => e.waitUntil(caches.open(RESERVE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));
+self.addEventListener("activate", e => e.waitUntil(caches.keys()
+  // On ne supprime que les anciennes copies de CETTE appli, jamais celles des autres salons.
+  .then(k => Promise.all(k.filter(x => x.startsWith(PREFIXE) && x !== RESERVE).map(x => caches.delete(x))))
+  .then(() => self.clients.claim())));
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET") return; // la vue à distance (POST) passe toujours en direct
+  e.respondWith(fetch(r).then(rep => {
+    if (rep && (rep.ok || rep.type === "opaque")) { const c = rep.clone(); caches.open(RESERVE).then(x => x.put(r, c)); }
+    return rep;
+  }).catch(() => caches.open(RESERVE).then(c => c.match(r, { ignoreSearch: true }).then(m =>
+    m || (r.mode === "navigate" ? c.match("./index.html") : Response.error())))));
+});
