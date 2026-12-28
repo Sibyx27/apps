@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-zMC+gXf2Eflt11HZ3miTr3qOXK0EWmzItk1JomxrSFo=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-wsyNsPjosfSGNrjxfeWLtO4IbitpLVgz4G3/InPkDsM=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -104,6 +104,19 @@ td.n,th.n{text-align:right;white-space:nowrap}
 
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.mt{margin-top:12px}.grid2{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.li>span:first-child{flex:1 1 180px}
+.lk{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:14px;font-weight:700;text-decoration:none;background:var(--panel);color:var(--ink);font-size:16px}.wa{background:#0f7a41;color:#fff}
+.ck{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:16px}.ck input{width:24px;min-height:24px;flex:none}
+.stp{display:inline-flex;gap:3px;vertical-align:middle}.stp i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink)}.stp i.on{background:var(--ink)}
+.nav4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}.nav4 button{border:1px solid var(--line);background:var(--bg2)}
+.nb{display:inline-block;min-width:24px;padding:1px 7px;border-radius:99px;background:var(--acc);color:var(--accInk);font-size:14px}
+.his{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;text-align:center}.his i{display:block;background:var(--ink);border-radius:6px 6px 0 0}
+.colle{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));background:var(--bg2);margin:0 -18px;padding:4px 18px 18px;z-index:2}.colle .err{margin:0;min-height:0}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+.simple .chips button{min-height:68px;font-size:20px;padding:12px 20px}.simple .acts button{font-size:24px}
+</style>
 </head>
 <body>
 
@@ -125,15 +138,19 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="top"><span class="brand bn"></span><button class="ghost" id="eOut">Fermer</button></div>
   <h2 id="eHello" style="margin-top:14px"></h2>
   <p id="eState" class="mut"></p>
+  <div id="eNav"></div>
+  <div id="eVue" class="hide"></div>
+  <div id="eHome">
   <div class="acts">
     <button class="pri" id="bClock"></button>
-    <button id="bPresta">+ Prestation<small>Coupe, barbe, tresse…</small></button>
+    <button id="bPresta">Encaisser<small>Coupe, barbe, tresse…</small></button>
     <button id="bProd">+ Produit vendu<small>Gel, crème, peigne…</small></button><button id="bDep">+ Dépense<small>Achat pour le salon</small></button>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3>Ma journée</h3><span class="tag" id="eCount"></span></div>
     <div class="scroll"><table class="stack" id="eTable"></table></div>
-    <p class="mut small">Une erreur ? Touche la ligne puis « Signaler ». Seul le gérant peut corriger.</p>
+    <p class="mut small">Une erreur ? Touche la ligne puis « Signaler ». Tu peux aussi ajouter le client oublié.</p>
+  </div>
   </div>
 </section>
 
@@ -210,6 +227,13 @@ async function seed(){
   E(130,'presta',c.id,{s:sv[4].n,m:5000,p:PAY[0],cl:''});
   E(150,'presta',a.id,{s:sv[2].n,m:1000,p:PAY[0],cl:''});
   E(160,'sortie','G',{m:2000,o:'Crédit téléphone salon'});
+  s.fid=10;s.par=500;s.stock=[{n:'Gel',p:1000,achat:750,q:6,seuil:2,at:at(0)},{n:'Peigne',p:250,achat:100,q:2,seuil:2,at:at(0)}];
+  const am=new Date(Date.now()+2*864e5),D=(id,v)=>s.doc[id]={...v,u:1};s.doc={};
+  D('c-76000001',{k:'cli',t:'76000001',nom:'Moussa (exemple)',v:9,dep:21000,der:at(-1500),ok:true,anniv:String(am.getMonth()+1).padStart(2,'0')+'-'+String(am.getDate()).padStart(2,'0')});
+  D('c-70000005',{k:'cli',t:'70000005',nom:'Oumar (exemple)',v:6,dep:14000,der:at(-60000),ok:true,note:'Toujours un dégradé bas'});
+  D('r-ex1',{k:'rdv',date:ymd(Date.now()),h:'17:00',nom:'Bakary (exemple)',tel:'65000004',sid:sv[1].id,coif:a.id,st:'prevu'});
+  D('q-ex1',{k:'att',nom:'Seydou (exemple)',tel:'',coif:'',t:Date.now()-6e5,st:'att'});
+  D('p-ex1',{k:'promo',titre:'Mardi-Jeudi (exemple)',gros:'−500 F',sous:'En semaine seulement',remise:500,jours:[],debut:'',fin:'',objN:20,actif:true});
   return s;
 }
 
@@ -254,7 +278,7 @@ function add(type,x){const e={id:rid(),t:Date.now(),type,by:cur.role==='G'?'G':c
 function show(id){for(const s of ['lock','emp','ger'])$(s).classList.toggle('hide',s!==id);window.scrollTo(0,0)}
 function bump(){clearTimeout(idle);if(cur)idle=setTimeout(()=>{lock();toast('Fermé automatiquement')},cur.role==='G'?300000:90000)}
 ['pointerdown','keydown'].forEach(x=>addEventListener(x,bump,true));
-function lock(){cur=null;close();renderLock();show('lock')}
+function lock(){vueE='';cur=null;close();renderLock();show('lock')}
 
 /* ---------- Identité visuelle du salon ---------- */
 const hex2=h=>{h=(h||'#000000').replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)||0)};
@@ -332,6 +356,7 @@ function pin(u){
 
 /* ---------- Espace employé ---------- */
 function renderE(){
+  if(navE())return;
   const me=S.staff.find(s=>s.id===cur.id), d=ymd(Date.now()), p=presence(me.id,d);
   $('eHello').textContent='Bonjour '+me.n;
   $('eState').textContent=p.first?(p.here?`Arrivé à ${hm(p.first)} · ${dur(p.ms)} aujourd'hui`:`Parti à ${hm(p.last)} · ${dur(p.ms)} aujourd'hui`):'Tu n\'as pas encore pointé ton arrivée.';
@@ -348,48 +373,31 @@ function label(e){
 }
 $('bClock').onclick=()=>{const p=presence(cur.id,ymd(Date.now()));add(p.here?'out':'in',{});toast(p.here?'Départ enregistré. Bonne soirée !':'Arrivée enregistrée à '+hm(Date.now()));renderE()};
 $('eOut').onclick=lock;$('gOut').onclick=lock;
-$('eTable').addEventListener('click',e=>{const r=e.target.closest('[data-e]');if(!r)return;const ev=S.ev.find(x=>x.id===r.dataset.e);if(!ev||ev.flag)return;
-  dlg(`<h3>Signaler une erreur</h3><p class="mut">${hm(ev.t)} · ${label(ev)}</p><label for="fr">Qu'est-ce qui ne va pas ?</label><input id="fr" placeholder="Ex. c'était 2 000, pas 2 500"><div class="row" style="margin-top:16px"><button class="pri" id="fo">Envoyer au gérant</button><button class="ghost" id="fn">Annuler</button></div>`);
-  $('fo').onclick=()=>{ev.flag=$('fr').value.trim()||'Erreur signalée';ev.u=Date.now();save();dirty(ev.id);close();renderE();toast('Signalé au gérant')};$('fn').onclick=close});
+$('eTable').addEventListener('click',e=>{const r=e.target.closest('[data-e]');if(!r)return;const ev=S.ev.find(x=>x.id===r.dataset.e);if(!ev||cancelled().has(ev.id))return;
+  const vente=ev.type==='presta'||ev.type==='entree',tot=vente&&!ev.id.startsWith('o-')&&Date.now()-ev.t<120000;
+  dlg(`<h3>Que veux-tu faire ?</h3><p class="mut">${hm(ev.t)} · ${label(ev)}</p>${vente&&!ev.tel?`<button id="fl" style="width:100%">+ Ajouter le client</button>`:''}${tot?`<button class="dang mt" id="fz" style="width:100%">Annuler ce passage (moins de 2 min)</button>`:''}${ev.flag?'<p class="mut">Déjà signalé au gérant.</p>':`<label for="fr">Signaler une erreur au gérant</label><input id="fr" placeholder="Ex. c'était 2 000, pas 2 500"><button class="pri mt" id="fo">Envoyer au gérant</button>`}<div class="mt"><button class="ghost" id="fn">Fermer</button></div>`);
+  if($('fl'))$('fl').onclick=()=>lierForm(ev.id);if($('fz'))$('fz').onclick=()=>{if(Date.now()-ev.t>150000){toast('Trop tard : demande au gérant');return}annulTk(ev,'Annulé par '+who(cur.id)+' (moins de 2 min)');close();renderE();toast('Passage annulé')};
+  if($('fo'))$('fo').onclick=()=>{ev.flag=$('fr').value.trim()||'Erreur signalée';ev.u=Date.now();save();dirty(ev.id);close();renderE();toast('Signalé au gérant')};$('fn').onclick=close});
 
 $('bPresta').onclick=()=>prestaForm();
-function prestaForm(){
-  let sel=null,pay=PAY[0];
-  dlg(`<h3>Nouvelle prestation</h3><label>Service</label><div class="chips" id="ps">${S.services.map(s=>`<button data-s="${esc(s.id)}">${esc(s.n)}${s.p?' · '+F(s.p):''}</button>`).join('')}</div>
-  <label for="pm">Montant payé (F CFA)</label><input id="pm" inputmode="numeric" pattern="[0-9]*" placeholder="Ex. 2500">
-  <label>Payé en</label><div class="chips" id="pp">${PAY.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div>
-  <label for="pc2">Client (facultatif)</label><input id="pc2" placeholder="Nom ou téléphone"><div id="pcf"></div>
-  <div class="err" id="perr"></div><div class="row"><button class="pri" id="pok">Enregistrer</button><button class="ghost" id="pno">Annuler</button></div>`);
-  $('ps').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;sel=S.services.find(s=>s.id===b.dataset.s);[...$('ps').children].forEach(x=>x.classList.toggle('sel',x===b));if(sel.p)$('pm').value=sel.p;$('pm').focus()};
-  $('pp').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pay=b.dataset.p;[...$('pp').children].forEach(x=>x.classList.toggle('sel',x===b))};
-  let enf='';const base=clients();
-  $('pc2').oninput=()=>{const c=base[tel8($('pc2').value)];enf='';if(!c){$('pcf').innerHTML='';return}
-    const L=[['',c.nom||'Client',c.v],...c.enf.map(e=>[e.id,e.nom,+e.v||0])];
-    const draw=()=>{const v=L.find(x=>x[0]===enf)[2];$('pcf').innerHTML=`${L.length>1?`<div class="chips" style="margin-top:8px">${L.map(x=>`<button data-en="${esc(x[0])}" class="${x[0]===enf?'sel':''}">${esc(x[1])}</button>`).join('')}</div>`:''}<p>${L.length>1?'':`<b>${esc(L[0][1])}</b> · `}${v} visite${v>1?'s':''}${offert(v)?' · <b>Cette visite est offerte</b> : mets 0 si le client ne paie rien.':''}</p>`};draw();
-    $('pcf').onclick=e=>{const b=e.target.closest('[data-en]');if(b){enf=b.dataset.en;draw()}}};
-  $('pno').onclick=close;
-  $('pok').onclick=()=>{const m=parseInt($('pm').value.replace(/\D/g,''),10);if(!sel){$('perr').textContent='Choisis un service';return}const te=tel8($('pc2').value),kc=base[te],kv=kc?(enf?+kc.enf.find(e=>e.id===enf).v||0:kc.v):0;
-    if(!(m>0)&&!(m===0&&offert(kv))){$('perr').textContent='Écris le montant';return}
-    const nomC=kc?(enf?kc.enf.find(e=>e.id===enf).nom:kc.nom):$('pc2').value.trim().slice(0,60);
-    add('presta',{s:sel.n,m,p:pay,cl:nomC,...(te?{tel:te}:{}),...(enf?{enf}:{})});close();toast('Prestation enregistrée');cur.role==='G'?renderG():renderE()};
-}
-$('bProd').onclick=()=>produitForm();
 $('bDep').onclick=()=>moneyForm('depense','Nouvelle dépense','Ex. lames, crème, eau…',true);
+const CATS=['Produits (stock)','Électricité','Loyer','Matériel','Entretien','Salaire','Autre'];
 function moneyForm(type,title,ph,withPay){
-  let pay=PAY[0];
-  dlg(`<h3>${title}</h3><label for="mo">Pour quoi ?</label><input id="mo" placeholder="${ph}"><label for="mm">Montant (F CFA)</label><input id="mm" inputmode="numeric" pattern="[0-9]*">
-  ${withPay?`<label>Payé en</label><div class="chips" id="mp">${PAY.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div>`:''}
+  let pay=PAY[0],cat='';const dep=type==='depense',P=dep?[...PAY,'Hors caisse']:PAY;
+  dlg(`<h3>${title}</h3>${dep?`<label>Type</label><div class="chips" id="mk">${CATS.map(c=>`<button data-k="${c}">${c}</button>`).join('')}</div>`:''}<label for="mo">${dep?'Détail':'Pour quoi ?'}</label><input id="mo" placeholder="${ph}"><label for="mm">Montant (F CFA)</label><input id="mm" inputmode="numeric" pattern="[0-9]*">
+  ${withPay?`<label>Payé en</label><div class="chips" id="mp">${P.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div>`:''}
   <div class="err" id="merr"></div><div class="row"><button class="pri" id="mok">Enregistrer</button><button class="ghost" id="mno">Annuler</button></div>`);
-  if(withPay)$('mp').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pay=b.dataset.p;[...$('mp').children].forEach(x=>x.classList.toggle('sel',x===b))};
+  if(withPay)$('mp').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pay=b.dataset.p;sel1($('mp'),b)}};
+  if(dep)$('mk').onclick=e=>{const b=e.target.closest('[data-k]');if(b){cat=b.dataset.k;sel1($('mk'),b)}};
   $('mno').onclick=close;
-  $('mok').onclick=()=>{const o=$('mo').value.trim().slice(0,80),m=parseInt($('mm').value.replace(/\D/g,''),10);if(!o){$('merr').textContent='Écris pour quoi';return}if(!(m>0)){$('merr').textContent='Écris le montant';return}
-    add(type,withPay?{o,m,p:pay}:{o,m,p:'Espèces'});close();toast('Enregistré');cur.role==='G'?renderG():renderE()};
+  $('mok').onclick=()=>{const t=$('mo').value.trim().slice(0,80),o=[cat,t].filter(Boolean).join(' : '),m=num('mm');if(!o){$('merr').textContent='Écris pour quoi';return}if(!(m>0)){$('merr').textContent='Écris le montant';return}
+    add(type,withPay?{o,m,p:pay}:{o,m,p:'Espèces'});close();toast('Enregistré');rr()};
 }
 
 /* ---------- Vente de produits ---------- */
 const pidOf=p=>p.id||'n:'+p.n;
 // Reste = quantité comptée par le gérant, moins les ventes notées depuis (les ventes annulées reviennent en stock)
-function reste(p){if(p.q==null||p.q==='')return null;const at=p.at||S.old?.at||0,x=cancelled(),id=pidOf(p);return (+p.q||0)-S.ev.reduce((a,e)=>a+(e.pid===id&&e.t>=at&&!x.has(e.id)?(+e.q||1):0),0)}
+function reste(p){if(p.q==null||p.q==='')return null;const at=p.at||S.old?.at||0,x=cancelled(),id=pidOf(p);return (+p.q||0)-S.ev.reduce((a,e)=>a+(e.pid===id&&e.t>=at&&!x.has(e.id)?(e.aq?-e.aq:+e.q||1):0),0)}
 const resteTxt=p=>{const r=reste(p);return r==null?'':r<=0?'stock fini':'reste '+r};
 function produitForm(){
   const L=S.stock||[];let sel=null,q=1,pay=PAY[0];
@@ -405,26 +413,26 @@ function produitForm(){
   $('vy').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pay=b.dataset.p;[...$('vy').children].forEach(x=>x.classList.toggle('sel',x===b))};
   $('vno').onclick=close;
   $('vok').onclick=()=>{const m=parseInt($('vt').value.replace(/\D/g,''),10);if(!sel){$('ve').textContent='Choisis un produit';return}if(!(m>0)){$('ve').textContent='Écris le montant';return}
-    add('entree',{o:'Produit : '+(q>1?q+'× ':'')+sel.n,m,p:pay,pid:pidOf(sel),q});close();toast('Vente enregistrée');cur.role==='G'?renderG():renderE()};
+    add('entree',{o:'Produit : '+(q>1?q+'× ':'')+sel.n,m,p:pay,pid:pidOf(sel),q,c:(+sel.achat||0)*q});close();toast('Vente enregistrée');cur.role==='G'?renderG():renderE()};
 }
 const prodCard=()=>`<div class="card" style="margin-top:12px"><h3>Produits en vente</h3><p class="mut small">Le stock baisse tout seul à chaque vente. Si tu reçois des produits, touche « Modifier » et écris combien il y en a maintenant.</p>
   <table><tbody>${(S.stock||[]).map((p,i)=>`<tr><td>${esc(p.n)}</td><td class="n">${p.p?F(p.p):'<span class="mut">libre</span>'}</td><td class="n">${reste(p)==null?'<span class="mut">à compter</span>':reste(p)}</td><td class="n"><button class="ghost" data-pr="${i}" style="min-height:40px">Modifier</button></td></tr>`).join('')||'<tr><td class="mut">Aucun produit.</td></tr>'}</tbody></table>
   <button class="pri" id="prAdd" style="margin-top:12px">+ Ajouter un produit</button></div>`;
 function prForm(p){
   const r=p?reste(p):null;
-  dlg(`<h3>${p?'Modifier':'Ajouter'} un produit</h3><label for="qn">Nom</label><input id="qn" value="${esc(p?.n||'')}"><label for="qp">Prix de vente (F CFA)</label><input id="qp" inputmode="numeric" value="${+(p?.p)||''}"><label for="qq">Combien il y en a maintenant (vide = pas compté)</label><input id="qq" inputmode="numeric" value="${r==null?'':r}"><div class="err" id="qe"></div><div class="row"><button class="pri" id="qok">Enregistrer</button>${p?'<button class="dang" id="qdel">Retirer</button>':''}<button class="ghost" id="qno">Annuler</button></div>`);
+  dlg(`<h3>${p?'Modifier':'Ajouter'} un produit</h3><label for="qn">Nom</label><input id="qn" value="${esc(p?.n||'')}"><label for="qp">Prix de vente (F CFA)</label><input id="qp" inputmode="numeric" value="${+(p?.p)||''}"><label for="qa">Prix d'achat d'une unité (F CFA)</label><input id="qa" inputmode="numeric" value="${+(p?.achat)||''}"><label for="qs">Prévenir quand il en reste</label><input id="qs" inputmode="numeric" value="${p?.seuil??2}"><label for="qq">Combien il y en a maintenant (vide = pas compté)</label><input id="qq" inputmode="numeric" value="${r==null?'':r}"><div class="err" id="qe"></div><div class="row"><button class="pri" id="qok">Enregistrer</button>${p?'<button class="dang" id="qdel">Retirer</button>':''}<button class="ghost" id="qno">Annuler</button></div>`);
   $('qno').onclick=close;
   if(p)$('qdel').onclick=()=>{S.stock=S.stock.filter(x=>x!==p);save();close();renderG();toast('Produit retiré')};
   $('qok').onclick=()=>{const n=$('qn').value.trim().slice(0,60),pr=parseInt($('qp').value.replace(/\D/g,''),10)||0,qt=$('qq').value.replace(/\D/g,'');if(!n){$('qe').textContent='Écris le nom';return}
-    const o=p||{id:rid()};o.id=pidOf(o);o.n=n;o.p=pr;const nq=qt===''?null:+qt;if(!p||nq!==r){o.q=nq;o.at=Date.now()}if(!p)S.stock=[...(S.stock||[]),o];save();close();renderG();toast('Produit enregistré')};
+    const o=p||{id:rid()};o.id=pidOf(o);o.n=n;o.p=pr;o.achat=num('qa')||0;o.seuil=num('qs')||0;const nq=qt===''?null:+qt;if(!p||nq!==r){o.q=nq;o.at=Date.now()}if(!p)S.stock=[...(S.stock||[]),o];save();close();renderG();toast('Produit enregistré')};
 }
 
 /* ---------- Espace gérant ---------- */
-const TABS=[['jour','Aujourd\'hui'],['caisse','Caisse'],['bilan','Bilan'],['journal','Journal'],['clients','Clients'],['equipe','Équipe et pointage'],['tarifs','Services et prix'],['sauve','Sauvegarde'],['regl','Réglages']];
+const TABS=[['jour','Aujourd\'hui'],['caisse','Caisse'],['bilan','Bilan'],['journal','Journal'],['att','File d\'attente'],['rdv','Rendez-vous'],['clients','Clients'],['off','Offres'],['msg','Messages'],['stock','Stock'],['equipe','Équipe et pointage'],['tarifs','Services et prix'],['sauve','Sauvegarde'],['regl','Réglages']];
 function renderG(){
   syShow();
   $('tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?'sel':''}">${l}</button>`).join('');
-  $('gBody').innerHTML=({jour:gJour,caisse:gCaisse,bilan:gBilan,journal:gJournal,clients:gClients,equipe:gEquipe,tarifs:gTarifs,sauve:gSauve,regl:gRegl})[tab]();
+  $('gBody').innerHTML=({jour:gJour,caisse:gCaisse,bilan:gBilan,journal:gJournal,clients:gClients,att:gAtt,rdv:gRdv,off:gOff,msg:gMsg,stock:gStock,equipe:gEquipe,tarifs:gTarifs,sauve:gSauve,regl:gRegl})[tab]();
   bindG();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;renderG()}});
@@ -435,18 +443,19 @@ function gJour(){
   const r=stats(day), flags=dayEv(day).filter(e=>e.flag&&!e.cx);
   const per=S.staff.map(s=>{const ev=dayEv(day).filter(e=>!e.cx&&e.by===s.id&&e.type==='presta');return {s,nb:ev.length,m:ev.reduce((a,e)=>a+e.m,0),p:presence(s.id,day)}});
   const max=Math.max(1,...per.map(x=>x.m));
-  return dayPick()+rappelSauv()+`
+  return dayPick()+rappelSauv()+alerteStock()+`
   ${flags.length?`<div class="card" style="border-color:var(--bad);margin-bottom:12px"><b>${flags.length} erreur${flags.length>1?'s':''} signalée${flags.length>1?'s':''}</b> par l'équipe. <button class="ghost" data-go="journal" style="min-height:40px;margin-left:8px">Voir le journal</button></div>`:''}
   <div class="kpi">
     <div class="card lead"><div class="mut small">Chiffre du jour</div><div class="big">${F(r.ca)}</div><div class="small">${r.nb} prestation${r.nb>1?'s':''}</div></div>
     <div class="card"><div class="mut small">Argent attendu dans la caisse</div><div class="big">${F(r.attendu)}</div><div class="small mut">Espèces seulement</div></div>
-    <div class="card"><div class="mut small">Mobile money</div><div class="big">${F(r.caMob)}</div><div class="small mut">Orange / Moov</div></div>
+    <div class="card"><div class="mut small">Mobile money</div><div class="big">${F(r.caMob)}</div><div class="small mut">Orange / Moov / Wave</div></div>
     <div class="card"><div class="mut small">Dépenses + sorties</div><div class="big">${F(r.dep+r.sor)}</div><div class="small mut">Reste net : ${F(r.net)}</div></div>
   </div>
   <div class="card" style="margin-top:12px"><h3>Par employé</h3>
   ${per.map(x=>`<div style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>${esc(x.s.n)}</b><span>${F(x.m)} · ${x.nb} presta.</span></div><div class="bar" style="margin:6px 0"><i style="width:${x.m/max*100}%"></i></div><div class="small mut">${x.p.first?`Arrivé ${hm(x.p.first)}${late(x.p.first)?' <span class="tag warn">En retard</span>':''} · ${x.p.here?'<span class="tag on">Présent</span>':'Parti '+(x.p.last?hm(x.p.last):'')} · ${dur(x.p.ms)}`:'Pas pointé'}</div></div>`).join('')}
   </div>
-  <div class="row" style="margin-top:12px"><button class="pri" id="gPresta">+ Prestation</button><button id="gProd">+ Produit</button><button id="gEnt">+ Entrée d'argent</button><button id="gSor">+ Sortie d'argent</button><button class="ghost" id="gWa">Rapport WhatsApp</button></div>`;
+  ${payCard()}
+  <div class="row" style="margin-top:12px"><button class="pri" id="gPresta">Encaisser</button><button id="gProd">+ Produit</button><button id="gEnt">+ Entrée d'argent</button><button id="gSor">+ Sortie d'argent</button><button class="ghost" id="gWa">Rapport WhatsApp</button></div>`;
 }
 function gCaisse(){
   const r=stats(day), isToday=day===ymd(Date.now());
@@ -468,12 +477,12 @@ function gEquipe(){
     S.staff.map(s=>{let tot=0;const cells=days.map(d=>{const p=presence(s.id,d);tot+=p.ms;return `<td>${p.first?`${hm(p.first)}${late(p.first)?' ⚠':''} → ${p.last&&!p.here?hm(p.last):'…'}<br><span class="mut small">${dur(p.ms)}</span>`:'<span class="mut">—</span>'}</td>`}).join('');return `<tr><td><b>${esc(s.n)}</b>${s.on?'':' <span class="tag">Inactif</span>'}</td>${cells}<td class="n">${dur(tot)}</td></tr>`}).join('')}</tbody></table></div><p class="mut small">⚠ = arrivé plus de 10 minutes après l'ouverture.</p></div>
   <div class="card" style="margin-top:12px"><h3>L'équipe</h3>${Object.keys(S.codes||{}).length?`<p class="demo">Codes provisoires à changer : ${S.staff.filter(s=>S.codes[s.id]).map(s=>esc(s.n)+' '+S.codes[s.id]).join(' · ')}</p>`:''}<p class="mut small">Part coiffeur = pourcentage du chiffre de ses prestations (laisse 0 si tu ne paies pas comme ça).</p>
   <table class="stack"><thead><tr><th>Nom</th><th>Part</th><th class="n">Chiffre 7 j</th><th class="n">Part 7 j</th><th></th></tr></thead><tbody>${S.staff.map(s=>{const m=S.ev.filter(e=>e.type==='presta'&&e.by===s.id&&days.includes(ymd(e.t))&&!cancelled().has(e.id)).reduce((a,e)=>a+e.m,0);return `<tr><td>${esc(s.n)}</td><td>${+s.c||0} %</td><td class="n">${F(m)}</td><td class="n">${F(m*(s.c||0)/100)}</td><td><button class="ghost" data-st="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`}).join('')}</tbody></table>
-  <button class="pri" id="stAdd" style="margin-top:12px">+ Ajouter un employé</button></div>`;
+  <button class="pri" id="stAdd" style="margin-top:12px">+ Ajouter un employé</button></div>`+avCard();
 }
 function gTarifs(){
   return `<h2 style="margin:6px 0 14px">Services et prix</h2><div class="card"><p class="mut small">Ces prix s'affichent quand un employé note une prestation. Il peut changer le montant si le client a payé autre chose : tu le verras dans le journal.</p>
-  <table><tbody>${S.services.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${s.p?F(s.p):'<span class="mut">libre</span>'}</td><td class="n"><button class="ghost" data-sv="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`).join('')}</tbody></table>
-  <button class="pri" id="svAdd" style="margin-top:12px">+ Ajouter un service</button></div>`+prodCard();
+  <table><tbody>${S.services.map(s=>`<tr><td>${esc(s.n)}${s.cat?`<br><span class="mut small">${esc(s.cat)}</span>`:''}</td><td class="n">${s.p?F(s.p):'<span class="mut">libre</span>'}</td><td class="n"><button class="ghost" data-sv="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`).join('')}</tbody></table>
+  <button class="pri" id="svAdd" style="margin-top:12px">+ Ajouter un service</button></div>`+`<div class="row mt"><button data-go="stock">Voir les produits et le stock</button></div>`;
 }
 
 /* ---------- Bilan (nouvel onglet) ---------- */
@@ -489,7 +498,7 @@ function gBilan(){
     let ms=0,j=0;for(const d of days){const p=presence(s.id,d);if(p.first){j++;ms+=p.ms}}
     return {s,nb:pr.length,m,part:m*(s.c||0)/100,j,ms,dep:ev.filter(e=>e.type==='depense'&&e.by===s.id).reduce((a,e)=>a+e.m,0)}}).sort((a,b)=>b.m-a.m);
   const max=Math.max(1,...rows.map(r=>r.m));
-  const group=type=>{const g={};for(const e of ev.filter(e=>e.type===type)){const k=(e.o||'Sans motif').trim().toLowerCase();g[k]=g[k]||{o:e.o||'Sans motif',m:0,n:0};g[k].m+=e.m;g[k].n++}
+  const group=type=>{const g={};for(const e of ev.filter(e=>e.type===type)){const o=type==='entree'?(e.o||'').replace(/^Produit : (\d+× )?/,''):(e.o||'').split(' : ')[0],k=(o||'Sans motif').trim().toLowerCase();g[k]=g[k]||{o:o||'Sans motif',m:0,n:0};g[k].m+=e.m;g[k].n++}
     const L=Object.values(g).sort((a,b)=>b.m-a.m);return L.length?`<table><tbody>${L.slice(0,12).map(x=>`<tr><td>${esc(x.o)} <span class="mut small">×${x.n}</span></td><td class="n">${F(x.m)}</td></tr>`).join('')}${L.length>12?`<tr><td class="mut">Autres (${L.length-12})</td><td class="n">${F(L.slice(12).reduce((a,x)=>a+x.m,0))}</td></tr>`:''}</tbody></table>`:'<p class="mut">Rien sur cette période.</p>'};
   const from=new Date(days[days.length-1]+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
   return `<h2 style="margin:6px 0 10px">Bilan</h2>
@@ -509,13 +518,13 @@ function gBilan(){
     <div class="card"><h3>Dépenses</h3>${group('depense')}</div>
     <div class="card"><h3>Entrées</h3>${group('entree')}</div>
     <div class="card"><h3>Sorties</h3>${group('sortie')}</div>
-  </div>`;
+  </div>${semaine()}<p class="mut small">Bénéfice sur les produits : <b>${F(ev.filter(e=>/^Produit : /.test(e.o||'')).reduce((a,e)=>a+e.m-(+e.c||0),0))}</b></p>`;
 }
 function gSauve(){
   const n=Object.keys(localStorage).filter(x=>x.startsWith(BAK)).sort().reverse();
   return `<h2 style="margin:6px 0 14px">Sauvegarde</h2><div class="grid">
   <div class="card"><h3>1. Sauvegarde automatique</h3><p>L'appli garde une copie par jour sur cet appareil (les 7 derniers jours).</p><p class="mut small">${n.map(k=>k.slice(BAK.length)).join(' · ')||'Aucune encore'}</p></div>
-  <div class="card"><h3>2. Sauvegarde hors de l'appareil</h3><p>Une fois par semaine : fais la sauvegarde et envoie-la sur ton WhatsApp ou ton e-mail. Si la tablette se casse ou se met à jour, tu ne perds rien.</p><div class="row"><button class="pri" id="bkDl">Faire la sauvegarde</button></div></div>
+  <div class="card"><h3>2. Sauvegarde hors de l'appareil</h3><p>Chaque jour : fais la sauvegarde et envoie-la sur ton WhatsApp ou ton e-mail. Si la tablette se casse ou se met à jour, tu ne perds rien.</p><div class="row"><button class="pri" id="bkDl">Faire la sauvegarde</button></div>${localStorage.getItem(MDPK)?`<details class="mt"><summary class="small">Mot de passe de sauvegarde</summary><p><b>${esc(localStorage.getItem(MDPK))}</b></p><p class="mut small">Note-le sur papier, chez toi : sans lui, le fichier ne s'ouvre pas.</p><button class="ghost" data-x="sauvmdp">Changer le mot de passe</button></details>`:""}</div>
   <div class="card"><h3>3. Restaurer</h3><p>Choisis un fichier de sauvegarde. L'appli garde d'abord une copie de ce qu'il y a maintenant.</p><input type="file" id="bkFile" accept=".json,application/json,text/plain"><label for="bkMdp">Mot de passe du fichier</label><input type="password" id="bkMdp" autocomplete="off"><button id="bkGo" style="margin-top:10px">Restaurer</button></div>${repriseCard()}</div>`;
 }
 function gRegl(){
@@ -528,6 +537,7 @@ function gRegl(){
   <div class="row" style="margin-top:12px"><button class="pri" id="tSave">Appliquer</button>${t.logo?'<button id="tAuto">Couleurs du logo</button>':''}</div></div>
   <div class="card"><label for="rName">Nom du salon</label><input id="rName" value="${esc(S.name)}"><label for="rOpen">Heure d'ouverture (pour les retards)</label><input id="rOpen" type="time" value="${esc(S.open)}"><button class="pri" id="rSave" style="margin-top:12px">Enregistrer</button></div>
   <div class="card"><h3>Code gérant</h3><label for="rPin">Nouveau code (6 chiffres)</label><input id="rPin" type="password" autocomplete="off" inputmode="numeric" maxlength="6" pattern="[0-9]*"><button id="rPinGo" style="margin-top:12px">Changer le code</button><p class="mut small">Personne d'autre que toi ne doit le connaître. SIBYX ne le connaît pas.</p></div>
+  ${salonCard()}
   ${syCard()}
   <div class="card"><h3>Démarrer pour de vrai</h3><p class="mut">Efface tout (exemples compris) et garde seulement ton code gérant. Fais une sauvegarde avant si besoin.</p><button class="dang" id="rReset">Tout remettre à zéro</button></div></div>`;
 }
@@ -535,7 +545,7 @@ function gRegl(){
 function waText(){
   const r=stats(day);
   const per=S.staff.map(s=>{const ev=dayEv(day).filter(e=>!e.cx&&e.by===s.id&&e.type==='presta');const p=presence(s.id,day);return `- ${s.n} : ${ev.length} presta, ${F(ev.reduce((a,e)=>a+e.m,0))}${p.first?` (arrivé ${hm(p.first)})`:' (pas pointé)'}`}).join('\n');
-  return `${S.name} - ${new Date(day+'T12:00').toLocaleDateString('fr-FR')}\nChiffre : ${F(r.ca)} (${r.nb} presta)\nEspèces : ${F(r.caCash)} | Mobile money : ${F(r.caMob)}\nDépenses + sorties : ${F(r.dep+r.sor)}\nCaisse attendue : ${F(r.attendu)}${r.clo?`\nCaisse comptée : ${F(r.clo.m)} (écart ${F(r.clo.m-r.clo.att)})`:''}\n${per}`;
+  return `${S.name} - ${new Date(day+'T12:00').toLocaleDateString('fr-FR')}\nChiffre : ${F(r.ca)} (${r.nb} presta)\nEspèces : ${F(r.caCash)} | Mobile money : ${F(r.caMob)}\n${r.ent?`Produits et entrées : ${F(r.ent)}\n`:''}Dépenses + sorties : ${F(r.dep+r.sor)}\nReste net : ${F(r.net)}\nCaisse attendue : ${F(r.attendu)}${r.clo?`\nCaisse comptée : ${F(r.clo.m)} (écart ${F(r.clo.m-r.clo.att)})`:''}\n${per}${bas().length?`\nÀ racheter : ${bas().map(p=>p.n+' ('+reste(p)+')').join(', ')}`:''}`;
 }
 async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copié')}catch(e){dlg(`<h3>Copie le texte</h3><textarea rows="10" readonly>${esc(t)}</textarea><button class="pri" style="margin-top:12px" id="cpX">Fermer</button>`);$('cpX').onclick=close}}
 
@@ -550,21 +560,21 @@ function bindG(){
   on('gWa',()=>{const t=waText();dlg(`<h3>Rapport du jour</h3><textarea rows="9" readonly>${esc(t)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="waC">Copier</button><a class="tag" style="padding:12px 16px" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="ghost" id="waX">Fermer</button></div>`);$('waC').onclick=()=>copy(t);$('waX').onclick=close});
   on('cOuv',()=>{dlg(`<h3>Ouvrir la caisse</h3><label for="cf">Argent dans la caisse ce matin (F CFA)</label><input id="cf" inputmode="numeric"><div class="row" style="margin-top:14px"><button class="pri" id="cfo">Ouvrir</button><button class="ghost" id="cfn">Annuler</button></div>`);$('cfn').onclick=close;$('cfo').onclick=()=>{const m=parseInt($('cf').value.replace(/\D/g,''),10)||0;add('caisse_ouv',{m});close();renderG()}});
   on('cClo',()=>{const r=stats(day);dlg(`<h3>Clôturer la caisse</h3><p class="mut">Compte les billets et les pièces. N'écris pas le chiffre attendu : écris ce que tu comptes vraiment.</p><label for="cc">Argent compté (F CFA)</label><input id="cc" inputmode="numeric"><div class="row" style="margin-top:14px"><button class="pri" id="cco">Valider</button><button class="ghost" id="ccn">Annuler</button></div>`);$('ccn').onclick=close;$('cco').onclick=()=>{const m=parseInt($('cc').value.replace(/\D/g,''),10);if(!(m>=0))return;add('caisse_clo',{m,att:r.attendu});close();renderG();const ec=m-r.attendu;toast(ec===0?'Caisse juste !':'Écart : '+F(ec))}});
-  $('gBody').querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const e=S.ev.find(x=>x.id===b.dataset.cx);dlg(`<h3>Annuler cette ligne ?</h3><p class="mut">${hm(e.t)} · ${esc(who(e.by))} · ${label(e)}</p><label for="cxo">Motif (obligatoire)</label><input id="cxo" placeholder="Ex. erreur de montant, client parti"><div class="err" id="cxe"></div><div class="row"><button class="dang" id="cxk">Annuler la ligne</button><button class="ghost" id="cxn">Retour</button></div>`);$('cxn').onclick=close;$('cxk').onclick=()=>{const o=$('cxo').value.trim();if(!o){$('cxe').textContent='Écris le motif';return}add('annul',{ref:e.id,o});close();renderG();toast('Ligne annulée (elle reste visible)')}});
+  $('gBody').querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>{const e=S.ev.find(x=>x.id===b.dataset.cx);dlg(`<h3>Annuler cette ligne ?</h3><p class="mut">${hm(e.t)} · ${esc(who(e.by))} · ${label(e)}</p><label for="cxo">Motif (obligatoire)</label><input id="cxo" placeholder="Ex. erreur de montant, client parti"><div class="err" id="cxe"></div><div class="row"><button class="dang" id="cxk">Annuler la ligne</button><button class="ghost" id="cxn">Retour</button></div>`);$('cxn').onclick=close;$('cxk').onclick=()=>{const o=$('cxo').value.trim();if(!o){$('cxe').textContent='Écris le motif';return}annulTk(e,o);close();renderG();toast('Ligne annulée (elle reste visible)')}});
   const stForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un employé</h3><label for="sn">Prénom</label><input id="sn" value="${esc(s?.n||'')}"><label for="sp">${s?'Nouveau code (laisser vide pour garder)':'Code à 4 chiffres'}</label><input id="sp" inputmode="numeric" maxlength="4"><label for="sc">Part coiffeur (%)</label><input id="sc" inputmode="numeric" value="${+(s?.c)||0}">${s?`<label><input type="checkbox" id="so" ${s.on?'checked':''} style="width:auto;min-height:0"> Actif (apparaît sur l'accueil)</label>`:''}<div class="err" id="se"></div><div class="row"><button class="pri" id="sok">Enregistrer</button><button class="ghost" id="sno">Annuler</button></div>`);$('sno').onclick=close;
     $('sok').onclick=async()=>{const n=$('sn').value.trim().slice(0,30),p=$('sp').value.trim(),c=Math.min(100,parseInt($('sc').value,10)||0);if(!n){$('se').textContent='Écris le prénom';return}if((!s||p)&&!/^\d{4}$/.test(p)){$('se').textContent='Le code doit avoir 4 chiffres';return}
       const h=p?await hash(p,S.salt):null;if(h&&(h===S.gPin||S.staff.some(x=>x!==s&&x.pin===h))){$('se').textContent='Ce code est déjà pris';return}
       if(s){s.n=n;s.c=c;s.on=$('so').checked;if(h){s.pin=h;if(S.codes)delete S.codes[s.id]}}else S.staff.push({id:rid(),n,pin:h,c,on:true});save();close();renderG();toast('Équipe mise à jour')}};
   on('stAdd',()=>stForm(null));
   $('gBody').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>stForm(S.staff.find(s=>s.id===b.dataset.st)));
-  const svForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un service</h3><label for="vn">Nom</label><input id="vn" value="${esc(s?.n||'')}"><label for="vp">Prix (F CFA, 0 = prix libre)</label><input id="vp" inputmode="numeric" value="${esc(s?.p??'')}"><div class="row" style="margin-top:14px"><button class="pri" id="vok">Enregistrer</button>${s?'<button class="dang" id="vdel">Retirer</button>':''}<button class="ghost" id="vno">Annuler</button></div>`);$('vno').onclick=close;
-    $('vok').onclick=()=>{const n=$('vn').value.trim().slice(0,40),p=parseInt($('vp').value.replace(/\D/g,''),10)||0;if(!n)return;if(s){s.n=n;s.p=p}else S.services.push({id:rid(),n,p});save();close();renderG()};
+  const svForm=s=>{dlg(`<h3>${s?'Modifier':'Ajouter'} un service</h3><label for="vn">Nom</label><input id="vn" value="${esc(s?.n||'')}"><label for="vc">Catégorie</label><input id="vc" list="vcl" value="${esc(s?.cat||'')}"><datalist id="vcl">${[...new Set(S.services.map(x=>x.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist><label for="vp">Prix (F CFA, 0 = prix libre)</label><input id="vp" inputmode="numeric" value="${esc(s?.p??'')}"><div class="row" style="margin-top:14px"><button class="pri" id="vok">Enregistrer</button>${s?'<button class="dang" id="vdel">Retirer</button>':''}<button class="ghost" id="vno">Annuler</button></div>`);$('vno').onclick=close;
+    $('vok').onclick=()=>{const n=$('vn').value.trim().slice(0,40),p=parseInt($('vp').value.replace(/\D/g,''),10)||0;if(!n)return;const cat=$('vc').value.trim().slice(0,40);if(s){s.n=n;s.p=p;s.cat=cat}else S.services.push({id:rid(),n,p,cat});save();close();renderG()};
     if(s)$('vdel').onclick=()=>{S.services=S.services.filter(x=>x!==s);save();close();renderG()}};
   on('svAdd',()=>svForm(null));
   $('gBody').querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>svForm(S.services.find(s=>s.id===b.dataset.sv)));
   on('bkDl',sauverFichier);
   on('bkGo',async()=>{const f=$('bkFile').files[0];if(!f){toast('Choisis le fichier');return}let o;try{o=await ouvrirFichier(await f.text(),$('bkMdp').value)}catch(e){toast(e.message);return}
-    ask(`Restaurer cette sauvegarde ? (${o.S.ev.length} opérations)`,()=>{try{localStorage.setItem(BAK+'avant-restauration',JSON.stringify(S))}catch(e){}S=o.S;S.cfgU=Date.now();save();phPose(o.photos);if(SY.on){SY.all=true;saveSY();sync()}toast('Sauvegarde restaurée');lock()},'Restaurer')});
+    ask(`Restaurer cette sauvegarde ? (${o.S.ev.length} opérations)`,()=>{try{localStorage.setItem(BAK+'avant-restauration',JSON.stringify(S))}catch(e){}S=o.S;S.cfgU=Date.now();migre();save();phPose(o.photos);if(SY.on){SY.all=true;saveSY();sync()}toast('Sauvegarde restaurée');lock()},'Restaurer')});
   const tl=$('tLogo');if(tl)tl.onchange=()=>{const f=tl.files[0];if(!f)return;if(f.size>1.5e6){toast('Image trop lourde (max 1,5 Mo)');return}
     const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const c=document.createElement('canvas'),k=Math.min(1,400/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
       const src=c.toDataURL('image/png');S.theme={...(S.theme||{}),logo:src};const cols=await logoColors(src);
@@ -577,7 +587,7 @@ function bindG(){
   bindSY(on);bindReprise(on);
   on('rSave',()=>{S.name=$('rName').value.trim()||S.name;S.open=$('rOpen').value||S.open;save();toast('Enregistré');renderG()});
   on('rPinGo',async()=>{const p=$('rPin').value.trim(),er=erreurCodeG(p);if(er){toast(er);return}await poserCodeG(p);$('rPin').value='';toast('Code gérant changé')});
-  on('rReset',()=>{if(SY.on){toast('Déconnecte d\'abord la vue à distance');return}ask('Tout effacer et repartir à zéro ?',()=>{try{localStorage.setItem(BAK+'avant-remise-a-zero',JSON.stringify(S))}catch(e){}S.ev=[];S.staff=[];for(const k of ['cli','rdvs','stock','old','codes'])delete S[k];S.demo=false;S.name=PRESET.name||'Mon salon';save();lock();toast('Prêt. Ajoute ton équipe dans « Équipe ».')},'Tout effacer')});
+  on('rReset',()=>{if(SY.on){toast('Déconnecte d\'abord la vue à distance');return}ask('Tout effacer et repartir à zéro ?',()=>{try{localStorage.setItem(BAK+'avant-remise-a-zero',JSON.stringify(S))}catch(e){}S.ev=[];S.staff=[];for(const k of ['cli','rdvs','stock','old','codes','doc','promoMsg'])delete S[k];S.demo=false;S.name=PRESET.name||'Mon salon';save();lock();toast('Prêt. Ajoute ton équipe dans « Équipe ».')},'Tout effacer')});
 }
 
 
@@ -602,7 +612,7 @@ async function deriveKey(pass,salon){
 async function keyLoad(){if(KEY||!SY.k)return KEY;KEY=await crypto.subtle.importKey('raw',unb64(SY.k),'AES-GCM',false,['encrypt','decrypt']);return KEY}
 async function seal(obj,k){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify(obj)));return b64(iv)+'.'+b64(ct)}
 async function unseal(str,k){const [a,b]=str.split('.');const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(a)},k,unb64(b));return JSON.parse(new TextDecoder().decode(pt))}
-const cfgOf=x=>({name:x.name,open:x.open,theme:x.theme,services:x.services,staff:x.staff,gPin:x.gPin,gL:x.gL,salt:x.salt,demo:!!x.demo,cli:x.cli,fid:x.fid,rdvs:x.rdvs,stock:x.stock,old:x.old,codes:x.codes});
+const cfgOf=x=>({name:x.name,open:x.open,theme:x.theme,services:x.services,staff:x.staff,gPin:x.gPin,gL:x.gL,salt:x.salt,demo:!!x.demo,fid:x.fid,stock:x.stock,old:x.old,codes:x.codes,tel:x.tel,ferm:x.ferm,duree:x.duree,par:x.par,simple:x.simple,modeles:x.modeles,absJ:x.absJ,promoMsg:x.promoMsg});
 function parseCode(c){try{const o=JSON.parse(atob(c.trim().replace(/-/g,'+').replace(/_/g,'/')));if(o.u&&o.s&&o.j)return o}catch(e){}return null}
 async function call(code,body){
   const r=await fetch(code.u.replace(/\/$/,'')+'/sync',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({salon:code.s,jeton:code.j,...body})});
@@ -615,6 +625,7 @@ function merge(items){
   for(const it of items){
     if(it.id==='hb'){SY.seen=it.v.t;continue}
     if(it.id==='cfg'){const c=it.v;if(!S.cfgU||(c.u||0)>S.cfgU){Object.assign(S,cfgOf(c));S.cfgU=c.u||0;SY.cs=JSON.stringify(cfgOf(S));changed=true}continue}
+    if(it.id.startsWith('D/')){const d=it.id.slice(2),o=(S.doc=S.doc||{})[d];if(!o||(it.v.u||0)>(o.u||0)){S.doc[d]=it.v;changed=true}continue}
     const e=it.v, i=idx.get(e.id);
     if(i==null){S.ev.push(e);idx.set(e.id,S.ev.length-1);changed=true}
     else if((e.u||e.t)>(S.ev[i].u||S.ev[i].t)){S.ev[i]=e;changed=true}
@@ -628,11 +639,11 @@ async function sync(){
     const k=await keyLoad(), code=SY.code;
     // 1. Ce qui part
     const cs=JSON.stringify(cfgOf(S));
-    let ids=SY.all?S.ev.map(e=>e.id):(SY.d||[]);
+    let ids=SY.all?[...S.ev.map(e=>e.id),...Object.keys(S.doc||{}).map(i=>'D/'+i)]:(SY.d||[]);
     const out=[];
     if(cs!==SY.cs||SY.all){S.cfgU=Date.now();out.push({id:'cfg',b:await seal({...cfgOf(S),u:S.cfgU},k)})}
     const map=new Map(S.ev.map(e=>[e.id,e]));
-    for(const id of ids){const e=map.get(id);if(e)out.push({id:e.id,b:await seal(e,k)})}
+    for(const id of ids){if(id.startsWith('D/')){const d=S.doc?.[id.slice(2)];if(d)out.push({id,b:await seal(d,k)});continue}const e=map.get(id);if(e)out.push({id:e.id,b:await seal(e,k)})}
     if(SY.mode==='tablette'&&(out.length||!SY.hb||Date.now()-SY.hb>300000)){out.push({id:'hb',b:await seal({t:Date.now(),w:(SY.d||[]).length},k)});SY.hb=Date.now()}
     for(let i=0;i<out.length;i+=250){await call(code,{envoi:out.slice(i,i+250),depuis:Number.MAX_SAFE_INTEGER})}
     SY.cs=cs;SY.d=(SY.d||[]).filter(x=>redit.has(x)||!ids.includes(x));SY.all=false;
@@ -646,7 +657,7 @@ async function sync(){
   }catch(e){SY.err=e.message||'Erreur';saveSY()}
   busy=false;syShow();
 }
-function refresh(){applyTheme();if(!$('ger').classList.contains('hide')&&$('dlg').classList.contains('hide'))renderG();else if(!$('emp').classList.contains('hide')&&$('dlg').classList.contains('hide'))renderE();else if(!$('lock').classList.contains('hide'))renderLock()}
+function refresh(){applyTheme();applySimple();if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;if(!$('ger').classList.contains('hide')&&$('dlg').classList.contains('hide'))renderG();else if(!$('emp').classList.contains('hide')&&$('dlg').classList.contains('hide'))renderE();else if(!$('lock').classList.contains('hide'))renderLock()}
 function syText(){
   if(!SY.on)return 'Les données restent sur cet appareil.';
   const w=(SY.d||[]).length;
@@ -689,7 +700,7 @@ function bindSY(on){
       const k=await deriveKey(pass,code.s), {rows,cur}=await pullAll(code,0), items=[];
       for(const r of rows){try{items.push({id:r.id,v:await unseal(r.b,k)})}catch(e){er.textContent='Phrase secrète incorrecte pour ce salon';return}}
       if(mode==='tel'&&!items.some(i=>i.id==='cfg')){er.textContent='Le salon n\'a encore rien envoyé. Connecte d\'abord la tablette du salon.';return}
-      if(mode==='tel'){try{localStorage.setItem(BAK+'avant-connexion',JSON.stringify(S))}catch(e){}S.ev=[];S.cfgU=0}
+      if(mode==='tel'){try{localStorage.setItem(BAK+'avant-connexion',JSON.stringify(S))}catch(e){}S.ev=[];S.doc={};S.cfgU=0}
       merge(items);
       const seen=SY.seen;KEY=k;SY={on:true,seen,mode:mode==='tel'?'voir':'tablette',code,raw,k:b64(await crypto.subtle.exportKey('raw',k)),cur,d:[],all:mode==='tab',cs:mode==='tel'?JSON.stringify(cfgOf(S)):''};
       save();saveSY();syStart();
@@ -734,17 +745,20 @@ async function ouvrirFichier(txt,mdp){
   const d=o.S;if(!d||!Array.isArray(d.ev)||!Array.isArray(d.staff)||!Array.isArray(d.services)||!d.gPin||!d.salt)throw new Error('Ce n\'est pas une sauvegarde de cette appli');
   return o;
 }
+const MDPK=K+'-mdp';
+function pretFichier(t){const nom='sauvegarde-'+(PRESET.slug||'salon')+'-'+today()+'.json',f=new File([t],nom,{type:'application/json'}),fini=()=>{S.bk=Date.now();save();close();rr();toast('Sauvegarde faite')};
+  const tel=()=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);fini()},peut=navigator.canShare&&navigator.canShare({files:[f]});
+  dlg(`<h3>La sauvegarde est prête</h3><p class="mut">Garde-la ailleurs que sur cette tablette : ton WhatsApp ou ton e-mail.</p><div class="row">${peut?'<button class="pri" id="bfP">Envoyer (WhatsApp, e-mail…)</button>':''}<button ${peut?'':'class="pri"'} id="bfT">Télécharger</button></div>`);
+  $('bfT').onclick=tel;if($('bfP'))$('bfP').onclick=()=>navigator.share({files:[f]}).then(fini,()=>{})}
 function sauverFichier(){
+  const md=localStorage.getItem(MDPK);if(md){dlg('<h3>Préparation…</h3>');fermer(md).then(pretFichier,()=>{close();toast('Sauvegarde impossible')});return}
   dlg(`<h3>Sauvegarde fermée à clé</h3><p class="mut">Choisis un mot de passe. Sans lui, personne ne peut ouvrir le fichier, même pas SIBYX. Note-le sur papier.</p><label for="bp1">Mot de passe (8 caractères minimum)</label><input id="bp1" type="password" autocomplete="new-password"><label for="bp2">Encore une fois</label><input id="bp2" type="password" autocomplete="new-password"><div class="err" id="bpe"></div><div class="row"><button class="pri" id="bpo">Créer le fichier</button><button class="ghost" id="bpn">Annuler</button></div>`);
   $('bpn').onclick=close;$('bpo').onclick=async()=>{const p=$('bp1').value;if(p.length<8){$('bpe').textContent='8 caractères minimum';return}if(p!==$('bp2').value){$('bpe').textContent='Les deux mots de passe sont différents';return}
-    $('bpo').disabled=true;const t=await fermer(p), nom='sauvegarde-'+(PRESET.slug||'salon')+'-'+ymd(Date.now())+'.json', f=new File([t],nom,{type:'application/json'});
-    const fini=()=>{S.bk=Date.now();save();close();renderG();toast('Sauvegarde faite')};
-    const tel=()=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=nom;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);fini()};
-    dlg(`<h3>Le fichier est prêt</h3><p class="mut">Garde-le ailleurs que sur cette tablette : ton WhatsApp ou ton e-mail.</p><div class="row"><button class="pri" id="bfT">Télécharger</button>${navigator.canShare&&navigator.canShare({files:[f]})?'<button id="bfP">Envoyer (WhatsApp, e-mail…)</button>':''}</div>`);
-    $('bfT').onclick=tel;if($('bfP'))$('bfP').onclick=()=>navigator.share({files:[f]}).then(fini,()=>{});
+    $('bpo').disabled=true;const t=await fermer(p);localStorage.setItem(MDPK,p);pretFichier(t);
   };
 }
-const rappelSauv=()=>!S.demo&&SY.mode!=='voir'&&Date.now()-(S.bk||0)>7*864e5?`<div class="demo" style="margin:0 0 12px"><b>${S.bk?'Dernière sauvegarde il y a plus de 7 jours.':'Aucune sauvegarde hors de la tablette.'}</b> Si la tablette se perd, les données aussi. <button data-go="sauve">Sauvegarder</button></div>`:'';
+const rappelSauv=()=>{if(S.demo||SY.mode==='voir')return '';const loin=SY.on&&SY.last&&Date.now()-SY.last<JOUR,ok=S.bk&&(loin?Date.now()-S.bk<7*JOUR:ymd(S.bk)===today());
+  return ok?'':`<div class="demo" style="margin:0 0 12px"><b>${S.bk?(loin?'Sauvegarde de la semaine à faire.':'Sauvegarde du jour pas encore faite.'):'Aucune sauvegarde hors de la tablette.'}</b> <button data-x="sauv">💾 Sauvegarder</button></div>`};
 // Deux onglets ouverts : chacun suit l'autre, aucune vente n'est écrasée.
 addEventListener('storage',e=>{
   if(e.key===K&&e.newValue){try{S=JSON.parse(e.newValue);refresh()}catch(_){}}
@@ -804,13 +818,11 @@ async function repriseData(d){
     if(j.fond!=null)put({id:`o-${dj}-ouv`,t:new Date(dj+'T06:00').getTime(),u:now,type:'caisse_ouv',by:'G',m:+j.fond||0});
     if(j.reel!=null)put({id:`o-${dj}-clo`,t:new Date(dj+'T23:59').getTime(),u:now,type:'caisse_clo',by:'G',m:+j.reel||0,att:(+j.fond||0)+cash-out});
   }
-  // Clients, fidélité, rendez-vous, stock
-  S.cli={...(S.cli||{})};for(const [t,x] of Object.entries(J('cli',{})))if(tel8(t))S.cli[tel8(t)]=x;
-  S.fid=+c.fid||10;S.rdvs=J('rdv',[]).filter(r=>r&&r.date);if(!S.stock)S.stock=(c.produits||[]).filter(p=>!p.off).map(p=>({n:p.n,p:p.p,q:p.stock}));
-  S.old={at:now};S.cfgU=now;
+  S.fid=S.fid||+c.fid||10;if(!S.stock)S.stock=(c.produits||[]).filter(p=>!p.off).map(p=>({n:p.n,p:p.p,q:p.stock}));
+  S.old={...(S.old||{}),at:S.old?.at||now};S.cfgU=now;reprisePlus(d);
   if(SY.on){SY.d=[...new Set([...(SY.d||[]),...news])];saveSY()}
   save();
-  return {ev:news.length,cli:Object.keys(S.cli).length};
+  return {ev:news.length,cli:docs('cli').length};
 }
 const phOld=()=>new Promise((ok,ko)=>{const r=indexedDB.open('bbs-photos',1);r.onupgradeneeded=()=>{r.result.createObjectStore('p',{keyPath:'id'}).createIndex('tel','tel')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 async function repriseFichier(txt,mdp){
@@ -843,35 +855,6 @@ function oldCode(){
   }
 }
 
-/* ---------- Clients et fidélité ---------- */
-function clients(){
-  const x=cancelled(), m={};for(const [t,c] of Object.entries(S.cli||{}))m[t]={t,nom:c.nom||'',v:+c.v||0,dep:+c.dep||0,der:+c.der||0,note:c.note||'',bonus:+c.bonus||0,enf:(c.enf||[]).map(e=>({...e}))};
-  for(const e of S.ev)if(e.type==='presta'&&e.tel&&!e.id.startsWith('o-')&&!x.has(e.id)){
-    const c=m[e.tel]=m[e.tel]||{t:e.tel,nom:e.cl||'',v:0,dep:0,der:0,note:'',bonus:0,enf:[]};
-    const k=e.enf&&c.enf.find(y=>y.id===e.enf);if(k)k.v=(+k.v||0)+1;else c.v++;c.dep+=+e.m||0;c.der=Math.max(c.der,e.t)}
-  return m;
-}
-const offert=v=>S.fid>1&&v>0&&v%S.fid===S.fid-1;
-const visites=v=>`${v} visite${v>1?'s':''}${offert(v)?' · <b>la prochaine est offerte</b>':''}`;
-function gClients(){
-  const today=ymd(Date.now()), rd=(S.rdvs||[]).filter(r=>r.date>=today&&r.st==='prevu').sort((a,b)=>(a.date+a.h).localeCompare(b.date+b.h));
-  return `<h2 style="margin:6px 0 14px">Clients</h2>
-  <div class="card"><label for="cq" style="margin-top:0">Chercher un nom ou un numéro</label><input id="cq" autocomplete="off"><p class="mut small" id="cn"></p><div id="cl"></div></div>
-  ${rd.length?`<div class="card" style="margin-top:12px"><h3>Rendez-vous à venir (repris)</h3><table><tbody>${rd.map(r=>`<tr><td>${new Date(r.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} ${esc(r.h)}</td><td>${esc(r.nom)} <span class="mut small">${esc(r.tel||'')}</span></td><td>${esc(who(r.coif))}</td></tr>`).join('')}</tbody></table></div>`:''}
-`;
-}
-function drawClients(){
-  const q=$('cq').value.trim().toLowerCase(), all=Object.values(clients()).sort((a,b)=>b.der-a.der), L=all.filter(c=>!q||c.t.includes(q.replace(/\s/g,''))||c.nom.toLowerCase().includes(q)||c.enf.some(e=>String(e.nom).toLowerCase().includes(q)));
-  $('cn').textContent=`${all.length} client${all.length>1?'s':''}`+(S.fid>1?` · la ${S.fid}e visite est offerte`:'');
-  $('cl').innerHTML=L.slice(0,60).map(c=>`<button class="ghost" data-c="${esc(c.t)}" style="display:block;width:100%;text-align:left;margin-top:8px"><b>${esc(c.nom||'Sans nom')}</b> <span class="mut small">${esc(c.t)}</span><br><span class="small">${visites(c.v)}</span></button>`).join('')+(L.length>60?'<p class="mut small">Écris un nom pour voir les autres.</p>':'')||'<p class="mut">Aucun client.</p>';
-}
-function ficheClient(t){
-  const c=clients()[t], x=cancelled(), h=S.ev.filter(e=>e.type==='presta'&&e.tel===t&&!x.has(e.id)).sort((a,b)=>b.t-a.t).slice(0,15);
-  dlg(`<h3>${esc(c.nom||'Sans nom')}</h3><p>${esc(c.t)}<br>${visites(c.v)}<br>Total payé : ${F(c.dep)}${c.bonus?`<br>${c.bonus} réduction${c.bonus>1?'s':''} parrainage`:''}</p>${c.enf.map(e=>`<p>Enfant : <b>${esc(e.nom)}</b> · ${visites(+e.v||0)}</p>`).join('')}${c.note?`<p class="mut">${esc(c.note)}</p>`:''}<div id="fph" class="row"></div>
-  <table><tbody>${h.map(e=>`<tr><td>${new Date(e.t).toLocaleDateString('fr-FR')}</td><td>${esc(e.s)}</td><td class="n">${F(e.m)}</td></tr>`).join('')}</tbody></table><button class="pri" id="fx" style="margin-top:14px">Fermer</button>`);
-  $('fx').onclick=close;
-  if(OLD)phOld().then(db=>{const r=db.transaction('p').objectStore('p').index('tel').getAll(t);r.onsuccess=()=>{if($('fph'))$('fph').innerHTML=r.result.map(p=>`<img src="${esc(p.data)}" alt="Coupe" style="width:110px;border-radius:12px">`).join('')}}).catch(()=>{});
-}
 function repriseCard(){
   if(!OLD)return '';const l=oldLocal();
   return `<div class="card"><h3>4. Ancienne appli</h3>${l?`<p>Les anciennes données sont sur cet appareil.${S.old?' Tu peux relancer : seul ce qui manque s\'ajoute.':''}</p><button class="pri" id="rpGo">Reprendre les anciennes données</button>`:'<p>Pas d\'anciennes données trouvées sur cet appareil. Utilise le fichier « Sauvegarde du jour » de l\'ancienne appli.</p>'}
@@ -881,7 +864,351 @@ function bindReprise(on){
   const run=async f=>{try{const r=await f();renderG();repriseMsg(r)}catch(e){const m=e instanceof SyntaxError?'Fichier illisible':e.message;$('rpE')?$('rpE').textContent=m:toast(m)}};
   on('rpGo',()=>run(()=>repriseData(oldLocal())));
   on('rpFi',()=>{const f=$('rpF').files[0];if(!f){$('rpE').textContent='Choisis le fichier';return}run(async()=>repriseFichier(await f.text(),$('rpM').value))});
-  if($('cq')){drawClients();$('cq').oninput=drawClients;$('cl').onclick=e=>{const b=e.target.closest('[data-c]');if(b)ficheClient(b.dataset.c)}}
+  if($('cq')){drawClients();$('cq').oninput=drawClients}
+}
+
+/* =========================================================
+   TOUT CE QUE FAISAIT L'ANCIENNE APPLI
+   clients, rendez-vous, file d'attente, offres, messages, stock, avances
+   Chaque fiche est une ligne à part (S.doc) : la vue à distance les suit une par une.
+   ========================================================= */
+const JOUR=864e5, today=()=>ymd(Date.now());
+const docs=k=>Object.entries(S.doc||{}).filter(([,d])=>d.k===k&&!d.x).map(([id,d])=>({id,...d}));
+function put(id,p){S.doc=S.doc||{};S.doc[id]={...(S.doc[id]||{}),...p,u:Date.now()};save();dirty('D/'+id);return S.doc[id]}
+function jette(id){const d=S.doc?.[id];if(d)put(id,{x:Date.now()})}
+// Les fiches de la première version passent dans le nouveau rangement
+function migre(){
+  let m=false;S.doc=S.doc||{};
+  if(S.cli){for(const [t,c] of Object.entries(S.cli))if(!S.doc['c-'+t])S.doc['c-'+t]={...c,k:'cli',t,u:S.old?.at||1};delete S.cli;m=true}
+  if(S.rdvs){for(const r of S.rdvs){const id='r-'+(r.id||rid());if(!S.doc[id])S.doc[id]={...r,k:'rdv',u:S.old?.at||1};delete S.doc[id].id}delete S.rdvs;m=true}
+  for(const [id,d] of Object.entries(S.doc))if((d.k==='att'&&Date.now()-(d.t||0)>3*JOUR)||(d.k==='rdv'&&d.x&&Date.now()-d.x>30*JOUR)){delete S.doc[id];m=true}
+  if(m)save();
+}
+const rr=()=>{if(!cur)return;cur.role==='G'?renderG():renderE()};
+const isG=()=>cur&&cur.role==='G';
+const num=id=>parseInt(($(id)?.value||'').replace(/\D/g,''),10);
+const actifs=()=>S.staff.filter(s=>s.on);
+const svOf=id=>S.services.find(s=>s.id===id||s.id==='o-'+id);
+const masque=t=>t&&t.length===8?t.slice(0,2)+' •• •• '+t.slice(-2):(t||'');
+const prenom=c=>((c&&c.nom)||'').replace(' (exemple)','').trim().split(/\s+/)[0]||'';
+const dC=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short',...(new Date(t).getFullYear()===new Date().getFullYear()?{}:{year:'numeric'})});
+const dL=d=>d?new Date(d+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'';
+const mmjj=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function lireAnniv(v){const t=String(v||'').trim();if(!t)return '';const m=t.match(/^(\d{1,2})\D+(\d{1,2})$/)||t.match(/^(\d{2})(\d{2})$/);if(!m||m[2]<1||m[2]>12||m[1]<1||m[1]>31)return null;return m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0')}
+const jjmm=a=>a?a.split('-').reverse().join('/'):'';
+
+/* ---------- Clients : fiche + passages notés depuis ---------- */
+function clients(){
+  const x=cancelled(), m={}, C=t=>m[t]=m[t]||{t,nom:'',v:0,dep:0,der:0,note:'',bonus:0,pack:0,filleuls:0,enf:[],msg:{},neuf:true};
+  for(const d of docs('cli'))m[d.t]={...d,nom:d.nom||'',v:Math.max(0,(+d.v||0)+(+d.aj||0)),dep:+d.dep||0,der:+d.der||0,note:d.note||'',bonus:+d.bonus||0,pack:+d.pack||0,filleuls:+d.filleuls||0,msg:d.msg||{},enf:(d.enf||[]).map(e=>({...e,v:Math.max(0,(+e.v||0)+(+e.aj||0))}))};
+  for(const e of S.ev){
+    if(x.has(e.id)||(e.type!=='presta'&&e.type!=='entree'))continue;
+    if(e.par){const p=m[e.par];if(p){p.bonus++;p.filleuls++}}
+    if(!e.tel||(e.id.startsWith('o-')&&!e.lie))continue;
+    const dd=S.doc['c-'+e.tel];if(dd&&(dd.x||(dd.raz&&e.t<dd.raz)))continue;
+    const c=C(e.tel);if(!c.nom&&e.cl&&!e.enf)c.nom=e.cl;c.dep+=+e.m||0;c.der=Math.max(c.der,e.t);
+    if(e.type==='presta'||e.vi){const k=e.enf&&c.enf.find(y=>y.id===e.enf);if(k){k.v++;k.der=e.t}else c.v++}
+    if(e.pk)c.pack+=+e.pk;if(e.pu)c.pack--;if(e.bon)c.bonus--;
+  }
+  return m;
+}
+const offert=v=>S.fid>1&&v>0&&v%S.fid===S.fid-1;
+const tampons=v=>S.fid>1?`<span class="stp" aria-hidden="true">${Array.from({length:Math.min(S.fid,15)},(_,i)=>`<i class="${i<v%S.fid?'on':''}"></i>`).join('')}</span>`:'';
+const visites=v=>`${v} visite${v>1?'s':''}${offert(v)?' · <b>la prochaine est offerte</b>':''}`;
+function ficheSur(t,p){const d=S.doc['c-'+t];if(d&&d.x)S.doc['c-'+t]={k:'cli',t,raz:d.x};return put('c-'+t,{k:'cli',t,...p})}
+
+/* ---------- Messages WhatsApp ---------- */
+const MODELES={merci:'Merci {prenom} pour ta visite chez {salon} ! 💈\n{reste}\nVoir ta carte : {carte}\nÀ très vite.',absent:'Salut {prenom}, ça fait un moment qu\'on ne t\'a pas vu chez {salon}. Passe quand tu veux, on t\'attend ! 💈',anniv:'Joyeux anniversaire {prenom} ! 🎉 Toute l\'équipe de {salon} te souhaite une très belle journée.'};
+const STOP='\n\n(Pour ne plus recevoir nos messages, réponds STOP.)';
+const modele=k=>(S.modeles&&S.modeles[k])||MODELES[k];
+const b64u=o=>b64(new TextEncoder().encode(JSON.stringify(o))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const PUB=()=>new URL('../'+(OLD?OLD.app:'coiffure')+'/',location.href).href.split(/[?#]/)[0];
+const lienResa=()=>PUB()+'reserver.html#'+b64u({n:S.name,w:S.tel||'',o:S.open||'09:00',f:S.ferm||'21:00',c:actifs().map(s=>s.n),s:S.services.map(s=>[s.cat||'',s.n,s.p])});
+const lienCarte=c=>PUB()+'carte.html#'+b64u({n:S.name,p:prenom(c),v:c.v||0,f:S.fid||10,b:c.bonus||0,r:S.par||0,w:S.tel||''});
+function remplir(t,c){const f=S.fid||10,r=(c.v||0)%f,q=f-1-r,reste=q===0?'Bonne nouvelle : ta prochaine visite est offerte !':`Carte fidélité : encore ${q} visite${q>1?'s':''} et la suivante est offerte.`;
+  return t.replace(/\{carte\}/g,()=>lienCarte(c)).replace(/\{salon\}/g,()=>S.name||'').replace(/\{prenom\}/g,()=>prenom(c)).replace(/\{visites\}/g,c.v||0).replace(/\{reste\}/g,reste).replace(/ {2,}/g,' ').replace(/ ([,.])/g,'$1')}
+const waL=(t,x)=>'https://wa.me/'+(t?'223'+t:'')+(x?'?text='+encodeURIComponent(x):'');
+const waB=(href,l,x)=>`<a class="lk wa" href="${esc(href)}" target="_blank" rel="noopener"${x?` data-x="${esc(x)}"`:''}>${l}</a>`;
+const envoye=(k,c)=>{const m=c.msg||{};return k==='promo'?!!(S.promoMsg&&m.promo===S.promoMsg.id):k==='anniv'?m.anniv===new Date().getFullYear():k==='absent'?m.absent>(c.der||0):false};
+const texteMsg=(k,c)=>k==='promo'?remplir('Bonjour {prenom} !\n',c)+S.promoMsg.txt+'\n— '+S.name+STOP:remplir(modele(k),c)+(k==='merci'?'':STOP);
+const btnMsg=(k,c)=>waB(waL(c.t,texteMsg(k,c)),envoye(k,c)?'✓ Envoyé':'Envoyer',`env:${k}|${c.t}`);
+const absents=L=>L.filter(c=>c.ok&&c.der&&c.der<Date.now()-(S.absJ||30)*JOUR).sort((a,b)=>b.v-a.v);
+function annivs(L){const r=[];for(let i=0;i<7;i++){const k=mmjj(new Date(Date.now()+i*JOUR));for(const c of L)if(c.ok&&c.anniv===k)r.push({...c,dans:i})}return r}
+function gMsg(){
+  const L=Object.values(clients()),av=L.filter(c=>c.ok),sans=L.length-av.length,an=annivs(L),ab=absents(L),pr=S.promoMsg;
+  const li=(c,s,k)=>`<div class="li"><span>${esc(c.nom||c.t)}<br><span class="mut small">${s}</span></span>${btnMsg(k,c)}</div>`;
+  return `<h2 style="margin:6px 0 14px">Messages</h2><p class="mut small">Touche « Envoyer » : WhatsApp s'ouvre avec le message déjà écrit. Seuls les ${av.length} clients qui ont donné leur accord apparaissent.${sans?` Accord à demander à ${sans} client${sans>1?'s':''}.`:''}</p>
+  <div class="card"><h3>Lien de réservation</h3>${S.tel?`<p class="small mut">Partage-le sur ton statut WhatsApp, TikTok ou Facebook. La demande arrive sur le WhatsApp du salon (${esc(S.tel)}). Ajoute ensuite le rendez-vous dans « Rendez-vous ».</p><div class="row">${waB(waL('','Réservez votre coupe chez '+S.name+' en 1 minute 💈 '+lienResa()),'Partager sur WhatsApp')}<button data-x="copresa">Copier le lien</button><a class="lk" href="${esc(lienResa())}" target="_blank" rel="noopener">Voir la page</a></div><p class="small mut">Si tu changes les prix ou les horaires, partage le lien à nouveau.</p>`:'<p class="mut">Ajoute d\'abord le numéro WhatsApp du salon dans « Réglages ».</p>'}</div>
+  <div class="card mt"><h3>Anniversaires (7 jours)</h3>${an.map(c=>li(c,jjmm(c.anniv)+' · '+(c.dans===0?'<b>aujourd\'hui</b>':c.dans===1?'demain':'dans '+c.dans+' jours'),'anniv')).join('')||'<p class="mut">Aucun anniversaire cette semaine.</p>'}</div>
+  <div class="card mt"><h3>Clients absents</h3><p class="mut small">Pas venus depuis ${S.absJ||30} jours ou plus.</p>${ab.slice(0,60).map(c=>li(c,'Dernière visite '+dC(c.der)+' · '+c.v+' visites','absent')).join('')||'<p class="mut">Aucun client absent.</p>'}</div>
+  <div class="card mt"><h3>Annoncer une offre</h3>${pr?`<p style="white-space:pre-wrap">${esc(pr.txt)}</p><p class="mut small">${av.filter(c=>envoye('promo',c)).length} / ${av.length} envoyés</p>${av.map(c=>li(c,esc(c.t),'promo')).join('')||'<p class="mut">Aucun client n\'a encore donné son accord.</p>'}<button class="ghost mt" data-x="finmsg">Terminer cette annonce</button>`:`<textarea id="mgT" rows="3" placeholder="Ex. Ce samedi, dégradé à 1 500 F au lieu de 2 000 F."></textarea><button class="pri mt" data-x="msgok">Préparer l'envoi</button><p class="mut small">L'appli ajoute « Bonjour + prénom » au début, le nom du salon et la mention STOP à la fin.</p>`}</div>
+  <details class="card mt"><summary>Modifier les messages automatiques</summary>${[['merci','Merci après la visite'],['absent','Client absent'],['anniv','Anniversaire']].map(([k,l])=>`<label for="mo_${k}">${l}</label><textarea id="mo_${k}" rows="4">${esc(modele(k))}</textarea>`).join('')}<label for="moJ">Client absent après</label><select id="moJ">${[21,30,45,60,90].map(n=>`<option value="${n}" ${n===(S.absJ||30)?'selected':''}>${n} jours</option>`).join('')}</select><div class="row mt"><button class="pri" data-x="modok">Enregistrer</button><button class="ghost" data-x="modraz">Remettre les messages d'origine</button></div><p class="mut small">Mots remplacés tout seuls : {prenom}, {salon}, {visites}, {reste} (carte fidélité), {carte} (lien vers sa carte).</p></details>`;
+}
+
+/* ---------- Offres ---------- */
+const JRS=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+const usages=id=>{const x=cancelled(),d=S.doc[id]||{};let n=+d.n||0,ca=+d.ca||0;for(const e of S.ev)if(e.promo===id&&!x.has(e.id)){n++;ca+=+e.m||0}return {n,ca}};
+const enCours=o=>o.actif&&(!o.debut||today()>=o.debut)&&(!o.fin||today()<=o.fin);
+const duJour=()=>docs('promo').filter(o=>enCours(o)&&(!(o.jours||[]).length||o.jours.includes(new Date().getDay())));
+const prixO=o=>o.pack?F(o.pack.prix):'−'+F(o.remise);
+const statut=o=>`💈 ${o.gros} chez ${S.name} !\n${o.sous||''}${o.fin?'\nJusqu\'au '+dL(o.fin):''}${S.tel?'\n📞 '+S.tel:''}`;
+function gOff(){
+  const L=docs('promo'),D=duJour();
+  const c=o=>{const u=usages(o.id),ob=+o.objN||0,et=!o.actif?'En pause':o.debut&&today()<o.debut?'Commence le '+dL(o.debut):o.fin&&today()>o.fin?'Terminée':D.some(d=>d.id===o.id)?'Aujourd\'hui':'En cours';
+    return `<div class="card mt"><div class="row" style="justify-content:space-between"><h3>${esc(o.titre)}</h3><b>${prixO(o)}</b></div><p><b>${esc(o.gros)}</b><br>${esc(o.sous||'')}</p><p class="mut small"><span class="tag ${et==='Aujourd\'hui'?'on':''}">${et}</span> ${(o.jours||[]).length?o.jours.map(i=>JRS[i]).join(', '):'Tous les jours'}${o.debut||o.fin?` · du ${dL(o.debut)} au ${dL(o.fin)}`:''}${o.pourquoi?'<br>Pourquoi : '+esc(o.pourquoi):''}${o.objectif?'<br>Objectif : '+esc(o.objectif):''}</p><p class="small"><b>Utilisée ${u.n} fois</b>${ob?' sur '+ob:''} · ${F(u.ca)} encaissés</p>${ob?`<div class="bar"><i style="width:${Math.min(100,u.n/ob*100)}%"></i></div>`:''}<div class="row mt">${waB(waL('',statut(o)),'Partager sur WhatsApp')}${isG()?`<button data-x="offtog:${esc(o.id)}">${o.actif?'Mettre en pause':'Activer'}</button><button class="ghost" data-x="offed:${esc(o.id)}">Modifier</button>`:''}</div></div>`};
+  const ord=o=>enCours(o)?0:o.actif&&(!o.fin||today()<=o.fin)?1:2;
+  return `<h2 style="margin:6px 0 6px">Offres</h2><p class="mut small">À l'encaissement, touche l'offre : le prix baisse tout seul et c'est compté ici.</p>${isG()?'<button class="pri" data-x="offed:">+ Nouvelle offre</button>':''}${L.sort((a,b)=>ord(a)-ord(b)).map(c).join('')||'<p class="mut mt">Aucune offre pour l\'instant.</p>'}`;
+}
+function offForm(id){
+  const o=S.doc[id]||{titre:'',gros:'',sous:'',remise:500,jours:[],debut:today(),fin:'',pourquoi:'',objectif:'',objN:10,actif:true}, pk=o.pack;
+  dlg(`<h3>${id?'Modifier':'Nouvelle'} offre</h3><label for="oT">Nom</label><input id="oT" value="${esc(o.titre)}"><label for="oG">Gros texte (ex. Dégradé 1 500 F)</label><input id="oG" value="${esc(o.gros)}"><label for="oS">Petite phrase</label><input id="oS" value="${esc(o.sous||'')}">
+  <label for="oR">Réduction (F)</label><input id="oR" inputmode="numeric" value="${pk?'':+o.remise||0}"><details ${pk?'open':''}><summary class="small">Ou un pack payé d'avance</summary><label for="oP">Prix du pack (F)</label><input id="oP" inputmode="numeric" value="${pk?+pk.prix:''}"><label for="oC">Coupes à venir incluses</label><input id="oC" inputmode="numeric" value="${pk?+pk.credits:''}"></details>
+  <div class="grid"><div><label for="oD">Début</label><input id="oD" type="date" value="${esc(o.debut||'')}"></div><div><label for="oF">Fin</label><input id="oF" type="date" value="${esc(o.fin||'')}"></div></div><label>Jours (aucun = tous les jours)</label><div class="chips" id="oJ">${JRS.map((j,i)=>`<button data-j="${i}" class="${(o.jours||[]).includes(i)?'sel':''}">${j}</button>`).join('')}</div>
+  <label for="oW">Pourquoi cette offre ?</label><input id="oW" value="${esc(o.pourquoi||'')}"><label for="oB">Objectif</label><input id="oB" value="${esc(o.objectif||'')}"><label for="oN">Objectif chiffré (nombre d'utilisations)</label><input id="oN" inputmode="numeric" value="${+o.objN||''}"><div class="err" id="oE"></div><div class="row"><button class="pri" id="oK">Enregistrer</button>${id?'<button class="dang" id="oX">Supprimer</button>':''}<button class="ghost" id="oZ">Annuler</button></div>`);
+  $('oJ').onclick=e=>{const b=e.target.closest('[data-j]');if(b)b.classList.toggle('sel')};$('oZ').onclick=close;if(id)$('oX').onclick=()=>{jette(id);close();rr()};
+  $('oK').onclick=()=>{const v=i=>$(i).value.trim(),t=v('oT'),px=num('oP');if(!t){$('oE').textContent='Écris le nom';return}
+    if(!px&&!(num('oR')>0)){$('oE').textContent='Écris la réduction ou le prix du pack';return}
+    put(id||'p-'+rid(),{k:'promo',titre:t.slice(0,60),gros:(v('oG')||t).slice(0,60),sous:v('oS').slice(0,120),remise:px?0:num('oR'),pack:px?{prix:px,credits:num('oC')||0}:null,debut:v('oD'),fin:v('oF'),jours:[...$('oJ').querySelectorAll('.sel')].map(b=>+b.dataset.j),pourquoi:v('oW').slice(0,160),objectif:v('oB').slice(0,160),objN:num('oN')||0,actif:o.actif});close();rr();toast('Offre enregistrée')};
+}
+
+/* ---------- Encaissement ---------- */
+let T=null;
+const lignes=a=>a.map(i=>(i.q>1?i.q+'× ':'')+i.n).join(', ');
+function totalT(){
+  const s=T.items.filter(i=>i.k==='s');let t=T.items.reduce((a,i)=>a+(+i.p||0)*i.q,0);
+  const px=s.map(i=>+i.p||0),mn=px.length?Math.min(...px):0,mx=px.length?Math.max(...px):0;
+  if(T.off)t-=mn;if(T.pack)t-=mx;if(T.bon&&S.par)t-=Math.min(t,S.par);
+  const o=T.promo&&S.doc[T.promo];if(o)t=o.pack?(s.length?t+o.pack.prix-mx:t):t-Math.min(t,+o.remise||0);
+  return Math.max(0,t);
+}
+function prestaForm(pre={}){
+  T={items:[],by:isG()?(pre.coif||''):cur.id,tel:pre.tel||'',nom:pre.nom||'',enf:'',nenf:'',pay:PAY[0],promo:'',off:false,pack:false,bon:false,ok:false,ann:'',par:'',lien:pre.lien||null,man:null};
+  if(pre.sid){const s=svOf(pre.sid);if(s)T.items.push({k:'s',id:s.id,n:s.n,p:s.p,q:1,lib:!(s.p>0)})}
+  const D=duJour(),cats=[...new Set(S.services.map(s=>s.cat||''))];
+  dlg(`<div class="row" style="justify-content:space-between"><h3>Encaisser</h3><button class="ghost" id="pno">Fermer</button></div>
+  ${isG()?`<label>Coiffeur</label><div class="chips" id="pb">${actifs().map(s=>`<button data-b="${esc(s.id)}" class="${T.by===s.id?'sel':''}">${esc(s.n)}</button>`).join('')}<button data-b="G">Gérant</button></div>`:''}
+  <label for="pc2">Client (facultatif)</label><div class="grid2"><input id="pc2" inputmode="tel" placeholder="Téléphone" autocomplete="off" value="${esc(T.tel)}"><input id="pn" placeholder="Prénom" autocomplete="off" value="${esc(T.nom)}"></div><div id="psu"></div><div id="pcf"></div>
+  ${D.length?`<label>Offre du jour</label><div class="chips" id="po"><button data-o="" class="sel">Sans offre</button>${D.map(o=>`<button data-o="${esc(o.id)}">${esc(o.titre)} · ${prixO(o)}</button>`).join('')}</div>`:''}
+  ${cats.map(c=>`<label>${esc(c||(cats.length>1?'Autres':'Prestation'))}</label><div class="chips" data-ps>${S.services.filter(s=>(s.cat||'')===c).map(s=>`<button data-a="s:${esc(s.id)}">${esc(s.n)}${s.p?' · '+F(s.p):''}</button>`).join('')}</div>`).join('')}
+  ${(S.stock||[]).length?`<details><summary>Ajouter un produit</summary><div class="chips mt" data-ps>${S.stock.map(p=>`<button data-a="p:${esc(pidOf(p))}">${esc(p.n)}${p.p?' · '+F(p.p):''}${resteTxt(p)?` <span class="small">(${resteTxt(p)})</span>`:''}</button>`).join('')}</div></details>`:''}
+  <div class="card mt"><b>Ticket</b><div id="pt"></div><label for="pm">Montant payé (F CFA)</label><input id="pm" inputmode="numeric" pattern="[0-9]*"><label>Payé en</label><div class="chips" id="pp">${PAY.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div></div>
+  <div class="colle"><div class="err" id="perr"></div><button class="pri" id="pok" style="width:100%">Enregistrer</button></div>`);
+  $('pno').onclick=close;
+  if($('pb'))$('pb').onclick=e=>{const b=e.target.closest('[data-b]');if(b){T.by=b.dataset.b;sel1($('pb'),b)}};
+  if($('po'))$('po').onclick=e=>{const b=e.target.closest('[data-o]');if(b){T.promo=b.dataset.o;sel1($('po'),b);T.man=null;tick2()}};
+  $('pp').onclick=e=>{const b=e.target.closest('[data-p]');if(b){T.pay=b.dataset.p;sel1($('pp'),b)}};
+  $('dlgIn').querySelectorAll('[data-ps]').forEach(z=>z.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.a[0],id=b.dataset.a.slice(2),ex=T.items.find(i=>i.k===k&&i.id===id);
+    if(ex)ex.q++;else{const o=k==='s'?S.services.find(s=>s.id===id):S.stock.find(p=>pidOf(p)===id);T.items.push({k,id,n:o.n,p:+o.p||0,q:1,lib:!(o.p>0),c:+o.achat||0})}T.man=null;tick2()});
+  $('pt').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const i=T.items[+b.dataset.m];if(--i.q<1)T.items.splice(+b.dataset.m,1);T.man=null;tick2()};
+  $('pt').oninput=e=>{const i=T.items[+e.target.dataset.l];if(i){i.p=+e.target.value.replace(/\D/g,'')||0;$('pm').value=totalT()||'';btnT()}};
+  $('pm').oninput=()=>{T.man=num('pm');btnT()};
+  $('pc2').oninput=()=>{T.tel=tel8($('pc2').value);T.enf='';T.off=T.pack=T.bon=false;const c=T.C[T.tel];if(c&&!$('pn').value)$('pn').value=T.nom=c.nom;cliBloc();sugg();tick2()};
+  $('pn').oninput=()=>{T.nom=$('pn').value;sugg()};
+  $('psu').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;T.tel=b.dataset.t;T.enf=b.dataset.e||'';T.nom=T.C[T.tel].nom;$('pc2').value=isG()?T.tel:masque(T.tel);$('pn').value=T.nom;$('psu').innerHTML='';cliBloc();tick2()};
+  $('pcf').oninput=e=>{const k=e.target.dataset.f;if(!k)return;T[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(['off','pack','bon'].includes(k)){T.man=null;tick2()}};
+  $('pcf').onclick=e=>{const b=e.target.closest('[data-en]');if(b){T.enf=b.dataset.en;T.off=false;cliBloc();tick2()}};
+  $('pok').onclick=encaisse;T.C=clients();T.tel=tel8(T.tel);cliBloc();tick2();
+}
+const sel1=(z,b)=>[...z.children].forEach(x=>x.classList.toggle('sel',x===b));
+function sugg(){const d=$('pc2').value.replace(/\D/g,''),q=$('pn').value.trim().toLowerCase(),L=Object.values(T.C);let r=[];
+  if(!T.tel){if(d.length>=3)r=L.filter(c=>c.t.includes(d)).map(c=>({c}));else if(q.length>=2)for(const c of L){if(c.nom.toLowerCase().includes(q))r.push({c});for(const e of c.enf)if(String(e.nom).toLowerCase().includes(q))r.push({c,e})}}
+  $('psu').innerHTML=r.length?`<div class="chips mt">${r.sort((a,b)=>b.c.der-a.c.der).slice(0,5).map(({c,e})=>`<button data-t="${esc(c.t)}"${e?` data-e="${esc(e.id)}"`:''}>${e?'🧒 '+esc(e.nom)+' ('+esc(prenom(c))+')':esc(c.nom||'Sans nom')} · ${esc(masque(c.t))}</button>`).join('')}</div>`:''}
+function cliBloc(){
+  const c=T.C[T.tel],z=$('pcf');if(!T.tel){z.innerHTML='<p class="mut small">Tape le numéro : le client est enregistré tout seul et sa visite compte pour la fidélité.</p>';return}
+  const k=T.enf&&T.enf!=='new'?c.enf.find(e=>e.id===T.enf):null,v=T.enf==='new'?0:k?k.v:c?c.v:0,ck=(f,l)=>`<label class="ck"><input type="checkbox" data-f="${f}" ${T[f]?'checked':''}> ${l}</label>`;
+  z.innerHTML=`<div class="chips mt"><button data-en="" class="${T.enf?'':'sel'}">${esc(prenom(c)||'Le client')}</button>${(c?c.enf:[]).map(e=>`<button data-en="${esc(e.id)}" class="${T.enf===e.id?'sel':''}">🧒 ${esc(e.nom)}</button>`).join('')}<button data-en="new" class="${T.enf==='new'?'sel':''}">+ Enfant</button></div>
+  ${T.enf==='new'?`<input class="mt" data-f="nenf" placeholder="Prénom de l'enfant" value="${esc(T.nenf)}">`:''}<p>${tampons(v)} ${c||T.enf?visites(v):'Nouveau client'}</p>
+  ${offert(v)?ck('off',`<b>${S.fid}e visite : prestation offerte</b>`):''}${!T.enf&&c&&c.pack>0?ck('pack',`Pack déjà payé (${c.pack} coupe${c.pack>1?'s':''} restante${c.pack>1?'s':''})`):''}${!T.enf&&c&&c.bonus>0&&S.par?ck('bon',`Parrainage : −${F(S.par)} (${c.bonus} à utiliser)`):''}
+  ${!c&&S.par?`<input class="mt" data-f="par" inputmode="tel" placeholder="Envoyé par un client ? Son numéro" value="${esc(T.par)}">`:''}${!T.enf&&(!c||!c.anniv)?`<input class="mt" data-f="ann" placeholder="Anniversaire jj/mm (facultatif)" value="${esc(T.ann)}">`:''}${!c||!c.ok?ck('ok','Accepte les messages WhatsApp du salon'):''}`;
+}
+function tick2(){
+  $('pt').innerHTML=T.items.map((i,x)=>`<div class="li"><span>${i.q>1?i.q+'× ':''}${esc(i.n)}</span>${i.lib?`<input data-l="${x}" inputmode="numeric" placeholder="Prix" value="${i.p||''}" style="width:110px">`:`<span>${F(i.p*i.q)}</span>`}<button class="ghost" data-m="${x}" aria-label="Retirer ${esc(i.n)}">−</button></div>`).join('')||'<p class="mut">Touche une prestation.</p>';
+  $('pm').value=T.man!=null&&!Number.isNaN(T.man)?T.man:T.items.length?totalT()||(T.items.some(i=>i.lib&&!i.p)?'':0):'';
+  $('dlgIn').querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('sel',T.items.some(i=>i.k+':'+i.id===b.dataset.a)));btnT();
+}
+const btnT=()=>{const m=num('pm'),n=T.items.reduce((a,i)=>a+i.q,0);$('perr').textContent='';$('pok').textContent=n?`Enregistrer · ${F(m||0)}`:'Enregistrer'};
+function encaisse(){
+  const er=t=>{$('perr').textContent=t},m=num('pm'),sv=T.items.filter(i=>i.k==='s'),pr=T.items.filter(i=>i.k==='p'),c=T.C[T.tel];
+  if(!T.items.length)return er('Choisis une prestation');if(!T.by)return er('Choisis le coiffeur');
+  const cadeau=T.off||T.pack||T.bon||T.promo;if(!(m>0)&&!(m===0&&cadeau))return er('Écris le montant');
+  const an=lireAnniv(T.ann);if(an===null)return er('Anniversaire : écris jj/mm');if(T.enf==='new'&&!T.nenf.trim())return er('Écris le prénom de l\'enfant');
+  const o=T.promo&&S.doc[T.promo];if(o&&o.pack&&!T.tel)return er('Pack : il faut le numéro du client');
+  const parT=tel8(T.par),par=parT&&parT!==T.tel&&T.C[parT]?parT:'';if(parT&&!par)return er('Ce parrain n\'est pas dans les clients');
+  const nom=T.nom.trim().slice(0,60);let enf=T.enf;
+  if(T.tel){const p={};if(!c)p.nom=nom;else if(nom&&!c.nom)p.nom=nom;if(an)p.anniv=an;if(T.ok)p.ok=true;
+    if(enf==='new'){enf=rid();p.enf=[...(S.doc['c-'+T.tel]?.enf||[]),{id:enf,nom:T.nenf.trim().slice(0,60),v:0}]}
+    if(!c||Object.keys(p).length)ficheSur(T.tel,p)}
+  const kn=enf?(S.doc['c-'+T.tel].enf||[]).find(e=>e.id===enf)?.nom:'',tk=rid(),t=Date.now(),b={by:T.by,p:T.pay,tk,t,cl:kn||nom||c?.nom||'',...(T.tel?{tel:T.tel}:{}),...(enf?{enf}:{})};
+  let mp=Math.min(m,pr.reduce((a,i)=>a+i.p*i.q,0)),ms=m-mp;if(!sv.length)mp=m;
+  if(sv.length)add('presta',{...b,s:lignes(sv),m:ms,...(T.off?{off:1}:{}),...(T.pack?{pu:1}:{}),...(T.bon?{bon:1}:{}),...(par?{par}:{}),...(o?{promo:T.promo,...(o.pack?{pk:+o.pack.credits||0}:{})}:{})});
+  pr.forEach((i,x)=>{const last=x===pr.length-1,v=last?mp:Math.min(mp,i.p*i.q);mp-=v;add('entree',{...b,o:'Produit : '+lignes([i]),m:v,pid:i.id,q:i.q,c:(i.c||0)*i.q,...(!sv.length&&!x?{vi:1,...(par?{par}:{})}:{})})});
+  if(T.lien){const d=S.doc[T.lien];put(T.lien,{st:d.k==='rdv'?'venu':'fini'})}
+  const tel=T.tel;T=null;rr();apres(tk,tel,enf,par,m);
+}
+function apres(tk,tel,enf,par,m){
+  const C=clients(),c=C[tel],k=c&&enf&&c.enf.find(e=>e.id===enf),q=k?{...c,nom:k.nom,v:k.v,bonus:0}:c,p=par&&C[par];
+  dlg(`<h3>${F(m)} encaissés ✓</h3>${c?`<p>${esc(q.nom||'Client')} · ${visites(q.v)}</p><div class="row">${waB(waL(tel,texteMsg('merci',q)),'Dire merci sur WhatsApp')}<label class="lk" style="background:var(--panel);color:var(--ink);margin:0" for="phIn">📷 Photo de la coupe</label></div><input type="file" id="phIn" accept="image/*" capture="environment" class="hide">`:`<p class="mut">Encaissé sans client. Tu peux l'ajouter pour sa carte de fidélité.</p><button data-x="lier:${esc(tk)}">Ajouter le client</button>`}
+  ${p?`<div class="card mt"><p style="margin-top:0"><b>${esc(p.nom||p.t)}</b> a envoyé ce client : il gagne −${F(S.par)} sur sa prochaine visite.</p>${waB(waL(par,remplir('Merci {prenom} de nous avoir envoyé '+(prenom(c)||'un ami')+' ! 🙏 Ta prochaine visite chez {salon} : '+F(S.par)+' de réduction.',p)),'Le lui dire')}</div>`:''}
+  <button class="pri mt" style="width:100%" id="apX">Terminé</button>`);
+  $('apX').onclick=close;if(c)photoSur(tel);
+}
+// Rattacher un passage à un client après coup
+function lierForm(id){
+  const e=S.ev.find(x=>x.tk===id||x.id===id);if(!e)return;
+  dlg(`<h3>Ajouter le client</h3><p class="mut">${hm(e.t)} · ${label(e)}</p><label for="lT">Téléphone</label><input id="lT" inputmode="tel" autocomplete="off"><label for="lN">Prénom</label><input id="lN" value="${esc(e.cl||'')}" autocomplete="off"><div class="err" id="lE"></div><div class="row"><button class="pri" id="lK">Enregistrer</button><button class="ghost" id="lX">Annuler</button></div>`);
+  $('lX').onclick=close;$('lK').onclick=()=>{const t=tel8($('lT').value),n=$('lN').value.trim().slice(0,60);if(!t){$('lE').textContent='Le numéro doit avoir 8 chiffres';return}lier(e,t,n);close();rr();toast('Visite comptée pour '+(n||t))};
+}
+function lier(e,t,n){const c=clients()[t];if(!c||c.neuf)ficheSur(t,{nom:n||c?.nom||''});for(const x of S.ev.filter(x=>x===e||(e.tk&&x.tk===e.tk&&(x.type==='presta'||x.type==='entree')))){x.tel=t;x.cl=n||c?.nom||x.cl;x.lie=1;if(x.type==='entree'&&!e.s&&x===e)x.vi=1;x.u=Date.now();dirty(x.id)}save()}
+// Annuler un passage entier (prestation + produits du même ticket)
+function annulTk(e,o){const x=cancelled();for(const y of S.ev.filter(y=>y===e||(e.tk&&y.tk===e.tk&&y.type!=='annul')))if(!x.has(y.id))add('annul',{ref:y.id,o})}
+
+/* ---------- Photos (gardées sur la tablette) ---------- */
+const phAjout=(tel,data)=>phOld().then(db=>new Promise((ok,ko)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put({id:rid(),tel,t:Date.now(),data});t.oncomplete=ok;t.onerror=ko}));
+const phSuppr=f=>phOld().then(db=>new Promise(ok=>{const t=db.transaction('p','readwrite'),s=t.objectStore('p');if(f.id)s.delete(f.id);else{const r=s.index('tel').getAllKeys(f.tel);r.onsuccess=()=>r.result.forEach(k=>s.delete(k))}t.oncomplete=ok}));
+function compresser(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const r=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.72))};im.onerror=ko;im.src=u})}
+function photoSur(tel,fin){const i=$('phIn');if(!i)return;i.onclick=()=>clearTimeout(idle);i.onchange=()=>{const f=i.files[0];if(!f)return;bump();compresser(f).then(d=>phAjout(tel,d)).then(()=>{toast('Photo enregistrée');fin&&fin()}).catch(()=>toast('Photo impossible'))}}
+function voirPhotos(tel){phOld().then(db=>{const r=db.transaction('p').objectStore('p').index('tel').getAll(tel);r.onsuccess=()=>{const z=$('fph');if(!z)return;z.innerHTML=r.result.sort((a,b)=>b.t-a.t).map(p=>`<figure style="margin:0"><img src="${esc(p.data)}" alt="Coupe du ${dC(p.t)}" style="width:120px;border-radius:12px;display:block"><figcaption class="small mut">${dC(p.t)} <button class="ghost" data-x="phx:${esc(p.id)}|${esc(tel)}" style="min-height:36px;padding:4px 10px" aria-label="Supprimer la photo">×</button></figcaption></figure>`).join('')||'<p class="mut small">Pas encore de photo.</p>'}}).catch(()=>{})}
+
+/* ---------- Clients ---------- */
+let filC='tous', qC='';
+const FC={tous:'Tous',ok:'Acceptent les messages',sans:'Sans accord',abs:'Absents'};
+function gClients(){return `<div class="row" style="justify-content:space-between;margin:6px 0 14px"><h2>Clients</h2><button class="pri" data-x="newcli">+ Client</button></div><div class="card"><label for="cq" style="margin-top:0">Chercher un nom ou un numéro</label><input id="cq" autocomplete="off" value="${esc(qC)}"><div class="chips mt">${Object.entries(FC).map(([k,l])=>`<button data-x="filc:${k}" class="${k===filC?'sel':''}">${l}</button>`).join('')}</div><p class="mut small" id="cn"></p><div id="cl"></div></div>`}
+function drawClients(){
+  const q=qC=$('cq').value;const s=q.trim().toLowerCase(),d=s.replace(/\D/g,''),lim=Date.now()-(S.absJ||30)*JOUR;const all=Object.values(clients()).sort((a,b)=>b.der-a.der);
+  const L=all.filter(c=>(filC==='ok'?c.ok:filC==='sans'?!c.ok:filC==='abs'?c.der&&c.der<lim:true)&&(!s||(d&&c.t.includes(d))||c.nom.toLowerCase().includes(s)||c.enf.some(e=>String(e.nom).toLowerCase().includes(s))));
+  $('cn').textContent=`${all.length} client${all.length>1?'s':''} · ${all.filter(c=>c.ok).length} acceptent les messages`+(S.fid>1?` · la ${S.fid}e visite est offerte`:'');
+  $('cl').innerHTML=L.slice(0,80).map(c=>`<button class="ghost" data-x="fiche:${esc(c.t)}" style="display:block;width:100%;text-align:left;margin-top:8px"><b>${esc(c.nom||'Sans nom')}</b> <span class="mut small">${esc(isG()?c.t:masque(c.t))}${c.der?' · '+dC(c.der):''}</span><br><span class="small">${tampons(c.v)} ${visites(c.v)}${c.enf.length?' · 🧒 '+c.enf.map(e=>esc(e.nom)).join(', '):''}</span></button>`).join('')+(L.length>80?'<p class="mut small">Écris un nom pour voir les autres.</p>':'')||'<p class="mut">Aucun client trouvé.</p>';
+}
+function ficheClient(t){
+  const c=clients()[t];if(!c){close();return}const x=cancelled(),g=isG(),h=S.ev.filter(e=>(e.type==='presta'||e.vi)&&e.tel===t&&!x.has(e.id)).sort((a,b)=>b.t-a.t);
+  const cf={};h.forEach(e=>cf[e.by]=(cf[e.by]||0)+1);const hab=Object.entries(cf).sort((a,b)=>b[1]-a[1])[0];
+  const memes=g&&c.nom?S.ev.filter(e=>e.type==='presta'&&!e.tel&&e.cl&&!x.has(e.id)&&[c.nom,prenom(c)].some(n=>n&&n.toLowerCase()===e.cl.trim().toLowerCase())).sort((a,b)=>b.t-a.t).slice(0,8):[];
+  const pm=(a,v)=>g?`<button class="ghost" data-x="aj:${esc(t)}|${a}|-1" aria-label="Retirer une visite">−1</button><b>${v}</b><button class="ghost" data-x="aj:${esc(t)}|${a}|1" aria-label="Ajouter une visite">+1</button>`:`<b>${v}</b>`;
+  dlg(`<div class="row" style="justify-content:space-between"><h3>${esc(c.nom||'Sans nom')}</h3><button class="ghost" id="fx">Fermer</button></div><p>${esc(g?t:masque(t))}${c.der?' · dernière visite '+dC(c.der):''}${hab?' · avec '+esc(who(hab[0])):''}<br>${tampons(c.v)} ${visites(c.v)}${g?'<br>Total payé : '+F(c.dep):''}${c.pack>0?`<br>Pack : ${c.pack} coupe${c.pack>1?'s':''} restante${c.pack>1?'s':''}`:''}${c.bonus>0?`<br><b>${c.bonus} réduction${c.bonus>1?'s':''} de ${F(S.par)}</b> à utiliser`:''}${c.filleuls?`<br>A amené ${c.filleuls} client${c.filleuls>1?'s':''}`:''}</p>
+  ${g?`<div class="row">${waB(waL(t),'Écrire sur WhatsApp')}<a class="lk" href="tel:+223${esc(t)}">Appeler</a>${waB(waL(t,remplir('Bonjour {prenom}, voici ta carte fidélité {salon} : {carte}',c)),'Envoyer sa carte')}</div>`:'<p class="mut small">Numéro complet et modification : espace Gérant.</p>'}
+  <div class="li"><span>Visites</span><span class="row">${pm('',c.v)}</span></div>${c.enf.map(e=>`<div class="li"><span>🧒 ${esc(e.nom)}${offert(e.v)?' · <b>prochaine offerte</b>':''}</span><span class="row">${pm(esc(e.id),e.v)}</span></div>`).join('')}
+  ${g?`<details class="mt"><summary>Modifier la fiche</summary><label for="fN">Prénom et nom</label><input id="fN" value="${esc(c.nom)}"><label for="fA">Anniversaire (jj/mm)</label><input id="fA" value="${esc(jjmm(c.anniv))}"><label for="fT">Notes : coupe préférée, remarques…</label><textarea id="fT" rows="3">${esc(c.note)}</textarea><label for="fE">Ajouter un enfant (prénom)</label><input id="fE"><label class="ck"><input type="checkbox" id="fO" ${c.ok?'checked':''}> Accepte les messages (décocher s'il a répondu STOP)</label><div class="row"><button class="pri" data-x="fsave:${esc(t)}">Enregistrer</button><button class="dang" data-x="fdel:${esc(t)}">Supprimer ce client</button></div></details>`:c.note?`<p class="mut">${esc(c.note)}</p>`:''}
+  ${memes.length?`<div class="card mt"><b>Passages sans numéro au même nom</b>${memes.map(e=>`<div class="li"><span>${dC(e.t)} · ${esc(e.s)} · ${F(e.m)}</span><button data-x="clui:${esc(e.id)}|${esc(t)}">C'est lui</button></div>`).join('')}</div>`:''}
+  <h3 class="mt">Photos des coupes</h3><div id="fph" class="row"></div><label class="lk" style="background:var(--panel);color:var(--ink)" for="phIn">📷 Prendre une photo</label><input type="file" id="phIn" accept="image/*" capture="environment" class="hide">
+  <h3 class="mt">Dernières visites</h3><table><tbody>${h.slice(0,20).map(e=>`<tr><td>${dC(e.t)}</td><td>${esc(e.s||e.o)}${e.enf?' · 🧒 '+esc(e.cl):''} <span class="mut small">${esc(who(e.by))}</span></td><td class="n">${F(e.m)}</td></tr>`).join('')||'<tr><td class="mut">Aucune.</td></tr>'}</tbody></table>`);
+  $('fx').onclick=close;voirPhotos(t);photoSur(t,()=>voirPhotos(t));
+}
+function cliForm(){
+  dlg(`<h3>Ajouter un client</h3><p class="mut small">Pour un client qui passe maintenant, utilise plutôt « Encaisser » : sa visite est comptée toute seule.</p><label for="nT">Téléphone (8 chiffres)</label><input id="nT" inputmode="tel"><label for="nN">Prénom</label><input id="nN"><label for="nA">Anniversaire jj/mm (facultatif)</label><input id="nA"><label for="nV">Visites déjà faites (facultatif)</label><input id="nV" inputmode="numeric"><label class="ck"><input type="checkbox" id="nO"> Accepte les messages WhatsApp du salon</label><div class="err" id="nE"></div><div class="row"><button class="pri" id="nK">Ajouter</button><button class="ghost" id="nX">Annuler</button></div>`);
+  $('nX').onclick=close;$('nK').onclick=()=>{const t=tel8($('nT').value),a=lireAnniv($('nA').value);if(!t){$('nE').textContent='Le numéro doit avoir 8 chiffres';return}if(a===null){$('nE').textContent='Anniversaire : écris jj/mm';return}if(clients()[t]){$('nE').textContent='Ce client existe déjà';return}
+    ficheSur(t,{nom:$('nN').value.trim().slice(0,60),anniv:a,aj:num('nV')||0,ok:$('nO').checked});close();rr();toast('Client ajouté')};
+}
+
+/* ---------- File d'attente ---------- */
+let qB='';
+const file=()=>docs('att').filter(a=>a.st!=='fini'&&ymd(a.t)===today()).sort((a,b)=>a.t-b.t);
+function gAtt(){
+  const L=file(),n=Math.max(1,actifs().length),du=S.duree||20,C=clients();
+  return `<h2 style="margin:6px 0 14px">File d'attente</h2><div class="card"><div class="grid2"><input id="aN" placeholder="Prénom" aria-label="Prénom"><input id="aT" inputmode="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone"></div><div class="chips mt">${[{id:'',n:'Peu importe'},...actifs()].map(s=>`<button data-x="qb:${esc(s.id)}" class="${qB===s.id?'sel':''}">${esc(s.n)}</button>`).join('')}</div><button class="pri mt" data-x="qadd">Ajouter à la file</button></div>
+  <div class="card mt"><b>${L.length} personne${L.length>1?'s':''}</b>${L.map((a,i)=>`<div class="li"><span><b>${i+1}. ${esc(a.nom)}</b>${a.coif?' · pour '+esc(who(a.coif)):''}<br><span class="mut small">Arrivé à ${hm(a.t)} · ${i<n?'<b>c\'est le prochain</b>':'environ '+Math.floor(i/n)*du+' min d\'attente'}</span></span><span class="row">${a.tel?waB(waL(a.tel,remplir('Bonjour {prenom}, c\'est bientôt ton tour chez {salon} ! Tu peux venir. 💈',{...(C[a.tel]||{}),nom:a.nom})),'Prévenir'):''}<button class="pri" data-x="qgo:${esc(a.id)}">À lui</button><button class="ghost" data-x="qdel:${esc(a.id)}">Parti</button></span></div>`).join('')||'<p class="mut">Personne n\'attend.</p>'}</div>`;
+}
+
+/* ---------- Rendez-vous ---------- */
+function gRdv(){
+  const L=docs('rdv').filter(r=>r.date>=today()).sort((a,b)=>(a.date+a.h).localeCompare(b.date+b.h)),G={};L.forEach(r=>(G[r.date]=G[r.date]||[]).push(r));
+  return `<div class="row" style="justify-content:space-between;margin:6px 0 14px"><h2>Rendez-vous</h2><button class="pri" data-x="rnew">+ Rendez-vous</button></div>${Object.entries(G).map(([d,R])=>`<div class="card mt"><h3>${d===today()?'Aujourd\'hui':new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</h3>${R.map(r=>`<div class="li"><span><b>${esc(r.h)}</b> · ${esc(r.nom)}${r.st!=='prevu'?` <span class="tag ${r.st==='venu'?'on':'warn'}">${r.st==='venu'?'Venu':'Absent'}</span>`:''}<br><span class="mut small">${esc(svOf(r.sid)?.n||'')} · ${esc(who(r.coif))}${r.tel?' · '+esc(isG()?r.tel:masque(r.tel)):''}</span></span><span class="row">${r.st==='prevu'?`${d===today()?`<button class="pri" data-x="rgo:${esc(r.id)}">Encaisser</button><button class="ghost" data-x="rabs:${esc(r.id)}">Absent</button>`:''}${waB(waL(tel8(r.tel),rappelTxt(r)),'Rappel')}`:''}<button class="ghost" data-x="rdel:${esc(r.id)}" aria-label="Supprimer">×</button></span></div>`).join('')}</div>`).join('')||'<p class="mut">Aucun rendez-vous prévu.</p>'}<p class="mut small mt">Ajoute ici aussi les demandes reçues par le lien de réservation.</p>`;
+}
+const rappelTxt=r=>`Bonjour ${r.nom.replace(' (exemple)','')}, c'est ${S.name}. Petit rappel : votre rendez-vous${svOf(r.sid)?' ('+svOf(r.sid).n+')':''} est prévu ${r.date===today()?'aujourd\'hui':'le '+new Date(r.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${r.h} avec ${who(r.coif)}. À bientôt !`;
+function rdvForm(){
+  dlg(`<h3>Nouveau rendez-vous</h3><div class="grid2"><div><label for="rD">Jour</label><input id="rD" type="date" min="${today()}" value="${today()}"></div><div><label for="rH">Heure</label><input id="rH" type="time" value="10:00"></div></div><label for="rN">Prénom du client</label><input id="rN"><label for="rT">Téléphone</label><input id="rT" inputmode="tel"><label for="rS">Prestation</label><select id="rS">${S.services.map(s=>`<option value="${esc(s.id)}">${esc(s.n)}</option>`).join('')}</select><label for="rC">Coiffeur</label><select id="rC">${actifs().map(s=>`<option value="${esc(s.id)}" ${s.id===cur.id?'selected':''}>${esc(s.n)}</option>`).join('')}</select><div class="err" id="rE"></div><div class="row"><button class="pri" id="rK">Enregistrer</button><button class="ghost" id="rX">Annuler</button></div>`);
+  $('rX').onclick=close;$('rK').onclick=()=>{const n=$('rN').value.trim().slice(0,60),d=$('rD').value,h=$('rH').value,c=$('rC').value;if(!n||!d||!h){$('rE').textContent='Prénom, jour et heure obligatoires';return}
+    if(docs('rdv').some(r=>r.st==='prevu'&&r.date===d&&r.h===h&&r.coif===c)&&!$('rK').dataset.ok){$('rK').dataset.ok=1;$('rE').textContent=who(c)+' a déjà un rendez-vous à cette heure. Touche encore pour garder les deux.';return}
+    put('r-'+rid(),{k:'rdv',date:d,h,nom:n,tel:tel8($('rT').value),sid:$('rS').value,coif:c,st:'prevu'});close();rr();toast('Rendez-vous ajouté')};
+}
+
+/* ---------- Stock ---------- */
+const bas=()=>(S.stock||[]).filter(p=>{const r=reste(p);return r!=null&&r<=(p.seuil??2)});
+const alerteStock=()=>{const L=bas();return L.length?`<div class="demo" style="margin:0 0 12px"><b>Stock presque épuisé :</b> ${L.map(p=>esc(p.n)+' ('+reste(p)+')').join(' · ')}</div>`:''};
+function gStock(){
+  const L=S.stock||[],k=L.filter(p=>reste(p)!=null),v=f=>k.reduce((a,p)=>a+f(p)*Math.max(0,reste(p)),0),ach=S.ev.filter(e=>e.aq&&!cancelled().has(e.id)).sort((a,b)=>b.t-a.t).slice(0,8);
+  return `<h2 style="margin:6px 0 14px">Stock</h2><div class="kpi"><div class="card"><div class="mut small">Argent dans le stock</div><div class="big">${F(v(p=>+p.achat||0))}</div></div><div class="card"><div class="mut small">Si tout est vendu</div><div class="big">${F(v(p=>+p.p||0))}</div></div><div class="card"><div class="mut small">À racheter</div><div class="big">${bas().length}</div><div class="small mut">${bas().map(p=>esc(p.n)).join(', ')||'Rien pour l\'instant'}</div></div></div>
+  ${L.length?`<div class="card mt"><h3>J'ai acheté</h3><label for="kP">Produit</label><select id="kP">${L.map((p,i)=>`<option value="${i}">${esc(p.n)}</option>`).join('')}</select><div class="grid2"><div><label for="kQ">Quantité</label><input id="kQ" inputmode="numeric"></div><div><label for="kM">Prix payé au total</label><input id="kM" inputmode="numeric"></div></div><label class="ck"><input type="checkbox" id="kE" checked> Payé avec l'argent de la caisse</label><button class="pri" data-x="achat">Ajouter au stock</button><p class="mut small">Le stock augmente et la dépense est notée toute seule.</p></div>`:''}${prodCard()}
+  ${ach.length?`<div class="card mt"><h3>Derniers achats</h3>${ach.map(e=>`<div class="li"><span>${dC(e.t)} · ${esc(e.o.replace('Produits (stock) : ',''))}</span><b>${F(e.m)}</b></div>`).join('')}</div>`:''}`;
+}
+
+/* ---------- Avances aux coiffeurs ---------- */
+const avDe=e=>e.type!=='sortie'?null:e.av||(e.id.startsWith('o-')?S.staff.find(s=>new RegExp('^Avance à '+s.n.replace(/[^\p{L}\p{N} ]/gu,'\\$&')+'( :|$)','u').test(e.o||''))?.id:null);
+function avCard(){
+  const m=today().slice(0,7),x=cancelled(),E=S.ev.filter(e=>!x.has(e.id)&&ymd(e.t).startsWith(m));
+  return `<div class="card mt"><div class="row" style="justify-content:space-between"><h3>Ce mois-ci, avances déduites</h3><button class="pri" data-x="avance">Donner une avance</button></div>${S.staff.filter(s=>s.on).map(s=>{const ca=E.filter(e=>e.type==='presta'&&e.by===s.id).reduce((a,e)=>a+e.m,0),av=E.filter(e=>avDe(e)===s.id).reduce((a,e)=>a+e.m,0),pa=ca*(+s.c||0)/100;return `<div class="li"><span><b>${esc(s.n)}</b><br><span class="mut small">${+s.c?`Sa part (${+s.c} %) : ${F(pa)} · avances : ${F(av)}`:`Salaire fixe · avances : ${F(av)}`}</span></span><b>${+s.c?'Reste à payer : '+F(pa-av):''}</b></div>`}).join('')}</div>`;
+}
+function avForm(){
+  let b='',h=false;dlg(`<h3>Donner une avance</h3><div class="chips" id="vB">${actifs().map(s=>`<button data-b="${esc(s.id)}">${esc(s.n)}</button>`).join('')}</div><label for="vM">Montant (F CFA)</label><input id="vM" inputmode="numeric"><label for="vN">Note (facultatif)</label><input id="vN"><label class="ck"><input type="checkbox" id="vE" checked> Pris dans l'argent de la caisse</label><div class="err" id="vR"></div><div class="row"><button class="pri" id="vK">Enregistrer</button><button class="ghost" id="vX">Annuler</button></div>`);
+  $('vX').onclick=close;$('vB').onclick=e=>{const k=e.target.closest('[data-b]');if(k){b=k.dataset.b;sel1($('vB'),k)}};
+  $('vK').onclick=()=>{const m=num('vM'),n=$('vN').value.trim().slice(0,60);if(!b||!(m>0)){$('vR').textContent='Choisis le coiffeur et écris le montant';return}add('sortie',{o:'Avance à '+who(b)+(n?' : '+n:''),m,av:b,p:$('vE').checked?'Espèces':'Hors caisse'});close();rr();toast('Avance notée')};
+}
+
+/* ---------- Réglages du salon ---------- */
+const salonCard=()=>`<div class="card"><h3>Salon et fidélité</h3><label for="gT">Numéro WhatsApp du salon (8 chiffres)</label><input id="gT" inputmode="tel" value="${esc(S.tel||'')}"><label for="gF">Heure de fermeture</label><input id="gF" type="time" value="${esc(S.ferm||'21:00')}"><label for="gD">Durée moyenne d'une coupe</label><select id="gD">${[10,15,20,25,30,40,45,60].map(n=>`<option value="${n}" ${n===(S.duree||20)?'selected':''}>${n} min</option>`).join('')}</select><label for="gN">Visite offerte toutes les</label><select id="gN">${[5,6,8,10,12].map(n=>`<option value="${n}" ${n===(S.fid||10)?'selected':''}>${n} visites</option>`).join('')}</select><label for="gP">Parrainage : réduction pour celui qui amène un client</label><select id="gP">${[0,250,500,1000,1500,2000].map(n=>`<option value="${n}" ${n===(S.par||0)?'selected':''}>${n?F(n):'Pas de parrainage'}</option>`).join('')}</select><label class="ck"><input type="checkbox" id="gS" ${S.simple?'checked':''}> Mode simple : boutons plus grands</label><button class="pri" data-x="salok">Enregistrer</button></div>`;
+const payCard=()=>{const E=dayEv(day).filter(e=>!e.cx&&(e.type==='presta'||e.type==='entree')),P={};E.forEach(e=>P[e.p||'Espèces']=(P[e.p||'Espèces']||0)+e.m);const T0=Object.values(P).reduce((a,b)=>a+b,0),pv=E.filter(e=>/^Produit : /.test(e.o||''));
+  return `<div class="card mt"><h3>Par paiement</h3>${Object.entries(P).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="mt"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${F(v)}</b></div><div class="bar"><i style="width:${T0?v/T0*100:0}%"></i></div></div>`).join('')||'<p class="mut">Rien encore.</p>'}${pv.length?`<p class="small">Produits vendus : <b>${F(pv.reduce((a,e)=>a+e.m,0))}</b> · bénéfice : <b>${F(pv.reduce((a,e)=>a+e.m-(+e.c||0),0))}</b></p>`:''}</div>`};
+function semaine(){const x=cancelled(),D=rangeDays(7).reverse(),V=D.map(d=>S.ev.filter(e=>(e.type==='presta'||e.type==='entree')&&!x.has(e.id)&&ymd(e.t)===d).reduce((a,e)=>a+e.m,0)),mx=Math.max(1,...V);
+  return `<div class="card mt"><h3>Les 7 derniers jours</h3><div class="his">${D.map((d,i)=>`<div><span class="small">${V[i]?Math.round(V[i]/1000)+'k':''}</span><i style="height:${Math.round(V[i]/mx*90)+2}px"></i><span class="small mut">${new Date(d+'T12:00').toLocaleDateString('fr-FR',{weekday:'short'}).replace('.','')}</span></div>`).join('')}</div></div>`}
+
+/* ---------- Actions ---------- */
+const X={
+  env(a){const [k,t]=a.split('|'),c=S.doc['c-'+t];if(!c&&!clients()[t])return;const m={...(c?.msg||{})};m[k]=k==='promo'?S.promoMsg.id:k==='anniv'?new Date().getFullYear():Date.now();ficheSur(t,{msg:m});setTimeout(rr,500)},
+  copresa(){copy(lienResa())},
+  msgok(){const t=$('mgT').value.trim();if(!t){toast('Écris l\'offre');return}S.promoMsg={id:rid(),txt:t.slice(0,500),t:Date.now()};save();rr()},
+  finmsg(){ask('Terminer cette annonce ?',()=>{S.promoMsg=null;save();rr()})},
+  modok(){S.modeles={merci:$('mo_merci').value.trim(),absent:$('mo_absent').value.trim(),anniv:$('mo_anniv').value.trim()};S.absJ=+$('moJ').value;save();rr();toast('Messages enregistrés')},
+  modraz(){S.modeles=null;save();rr()},
+  offtog(i){put(i,{actif:!S.doc[i].actif});rr()}, offed(i){offForm(i)},
+  lier:lierForm, newcli:cliForm, fiche:ficheClient, filc(k){filC=k;rr()},
+  aj(a){const [t,e,n]=a.split('|'),d=S.doc['c-'+t]||{};if(e)ficheSur(t,{enf:(d.enf||[]).map(k=>k.id===e?{...k,aj:(+k.aj||0)+ +n}:k)});else{if(+n<0&&clients()[t].v<1)return;ficheSur(t,{aj:(+d.aj||0)+ +n})}ficheClient(t)},
+  fsave(t){const a=lireAnniv($('fA').value);if(a===null){toast('Anniversaire : écris jj/mm');return}const e=$('fE').value.trim().slice(0,60),d=S.doc['c-'+t]||{};ficheSur(t,{nom:$('fN').value.trim().slice(0,60),anniv:a,note:$('fT').value.trim().slice(0,400),ok:$('fO').checked,...(e?{enf:[...(d.enf||[]),{id:rid(),nom:e,v:0}]}:{})});rr();ficheClient(t);toast('Fiche enregistrée')},
+  fdel(t){ask('Supprimer ce client ? Son nom, son numéro et ses photos disparaissent.',()=>{for(const e of S.ev)if(e.tel===t){delete e.tel;delete e.cl;delete e.enf;e.u=Date.now();dirty(e.id)}S.doc['c-'+t]={k:'cli',t};put('c-'+t,{x:Date.now()});phSuppr({tel:t}).catch(()=>{});rr();toast('Client supprimé')},'Supprimer')},
+  clui(a){const [i,t]=a.split('|'),e=S.ev.find(e=>e.id===i);if(e){lier(e,t,'');ficheClient(t);toast('Visite ajoutée')}},
+  phx(a){const [i,t]=a.split('|');ask('Supprimer cette photo ?',()=>phSuppr({id:i}).then(()=>ficheClient(t)),'Supprimer')},
+  qb(i){const n=$('aN').value,t=$('aT').value;qB=i;rr();$('aN').value=n;$('aT').value=t},
+  qadd(){const n=$('aN').value.trim().slice(0,60),t=tel8($('aT').value);if(!n){toast('Écris le prénom');return}put('q-'+rid(),{k:'att',nom:n,tel:t,coif:qB,t:Date.now(),st:'att'});qB='';rr()},
+  qgo(i){const a=S.doc[i];prestaForm({nom:a.nom,tel:a.tel,coif:a.coif,lien:i})}, qdel(i){put(i,{st:'fini'});rr()},
+  rnew:rdvForm, rgo(i){const r=S.doc[i];prestaForm({nom:r.nom.replace(' (exemple)',''),tel:r.tel,coif:r.coif,sid:r.sid,lien:i})}, rabs(i){put(i,{st:'absent'});rr()}, rdel(i){ask('Supprimer ce rendez-vous ?',()=>{jette(i);rr()},'Supprimer')},
+  achat(){const p=S.stock[+$('kP').value],q=num('kQ'),m=num('kM');if(!(q>0)||!(m>=0)){toast('Écris la quantité et le prix');return}p.id=pidOf(p);if(p.q==null){p.q=0;p.at=Date.now()-1}p.achat=Math.round(m/q);add('depense',{o:`Produits (stock) : ${q} × ${p.n}`,m,p:$('kE').checked?'Espèces':'Hors caisse',pid:p.id,aq:q});rr();toast('Stock mis à jour')},
+  avance:avForm,
+  salok(){const t=$('gT').value.trim();if(t&&!tel8(t)){toast('Le numéro doit avoir 8 chiffres');return}Object.assign(S,{tel:tel8(t),ferm:$('gF').value,duree:+$('gD').value,fid:+$('gN').value,par:+$('gP').value,simple:$('gS').checked});save();applySimple();rr();toast('Enregistré')},
+  sauv(){sauverFichier()}, sauvmdp(){localStorage.removeItem(MDPK);sauverFichier()},
+  ecran(k){vueE=k;renderE();window.scrollTo(0,0)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b||!cur)return;const s=b.dataset.x,i=s.indexOf(':'),k=i<0?s:s.slice(0,i);if(Object.hasOwn(X,k))X[k](i<0?'':s.slice(i+1))});
+const applySimple=()=>document.body.classList.toggle('simple',!!S.simple);
+
+/* ---------- Écrans du coiffeur ---------- */
+let vueE='';
+const ECR={att:gAtt,rdv:gRdv,cli:gClients,off:gOff};
+function navE(){
+  $('eHome').classList.toggle('hide',!!vueE);$('eVue').classList.toggle('hide',!vueE);
+  if(vueE){$('eVue').innerHTML='<button class="ghost" data-x="ecran:" style="margin-top:12px">← Retour</button>'+ECR[vueE]();if($('cq')){drawClients();$('cq').oninput=drawClients}return true}
+  const n=file().length,r=docs('rdv').filter(r=>r.date===today()&&r.st==='prevu').length,o=duJour().length;
+  $('eNav').innerHTML=alerteStock()+`<div class="nav4">${[['att','File d\'attente',n],['rdv','Rendez-vous',r],['cli','Clients',0],['off','Offres',o]].map(([k,l,c])=>`<button data-x="ecran:${k}">${l}${c?` <span class="nb">${c}</span>`:''}</button>`).join('')}</div>`;
+  $('eVue').innerHTML='';return false;
+}
+
+/* ---------- Compléter la reprise de l'ancienne appli ---------- */
+function reprisePlus(d){
+  const J=(k,x)=>{try{return JSON.parse(d[OLD.k+k])??x}catch(e){return x}},c=J('conf',{}),first=!S.old?.c2;migre();const now=Date.now(),D=(id,v)=>{S.doc[id]={...v,u:now};dirty('D/'+id)};
+  if(first){
+    for(const s of c.services||[]){const n=S.services.find(x=>x.id==='o-'+s.id);if(n&&!n.cat&&s.cat)n.cat=s.cat}
+    for(const p of c.produits||[]){const n=(S.stock||[]).find(x=>x.n===p.n);if(n){n.achat??=+p.achat||0;n.seuil??=p.seuil??2}}
+    S.tel=S.tel||tel8(c.tel);S.ferm=S.ferm||c.ferm||'21:00';if(c.ouv&&(!S.open||S.open==='09:00'))S.open=c.ouv;S.duree=S.duree||c.duree||20;S.par=S.par??(c.par??500);S.absJ=S.absJ||c.absJ||30;S.modeles=S.modeles||c.modeles||null;S.simple=S.simple??!!c.simple;
+    if(c.sauvMdp&&!localStorage.getItem(MDPK))localStorage.setItem(MDPK,c.sauvMdp);
+  }
+  for(const o of c.promos||[]){const id='p-'+o.id,q=S.doc[id];if(!q){const {id:_,...r}=o;D(id,{...r,k:'promo'})}}
+  for(const r of J('rdv',[]))if(r&&r.date>=today()){const id='r-'+r.id;if(!S.doc[id]){const {id:_,...q}=r;D(id,{...q,k:'rdv'})}}
+  for(const [k,o] of Object.entries(J('cli',{}))){const t=tel8(k);if(!t)continue;const id='c-'+t,q=S.doc[id];if(q&&q.x)continue;
+    const enf=(o.enf||[]).map(e=>({...e,aj:(q?.enf||[]).find(y=>y.id===e.id)?.aj||0})).concat((q?.enf||[]).filter(e=>!(o.enf||[]).some(y=>y.id===e.id)));
+    const {msg,...r}=o,mm={};if(msg?.absent)mm.absent=msg.absent;if(msg?.anniv)mm.anniv=msg.anniv;
+    const nv={...r,msg:mm,...(q||{}),k:'cli',t,v:o.v||0,dep:o.dep||0,der:Math.max(o.der||0,q?.der||0),bonus:o.bonus||0,pack:o.pack||0,filleuls:o.filleuls||0,enf};
+    if(!q||JSON.stringify({...nv,u:0})!==JSON.stringify({...q,u:0}))D(id,nv)}
+  // prix d'achat des produits déjà vendus : pour le bénéfice
+  const ix=new Map(S.ev.map(e=>[e.id,e]));
+  for(const k of Object.keys(d).filter(k=>k.startsWith(OLD.k+'j:'))){const dj=k.slice((OLD.k+'j:').length),n={};for(const v of J('j:'+dj,{}).ventes||[]){const b=`o-${dj}-v-${v.t||0}`;n[b]=(n[b]||0)+1;const e=ix.get(b+'-'+n[b]+'p');if(e&&e.c==null){e.c=(v.items||[]).filter(i=>i.k==='p').reduce((a,i)=>a+(+i.c||0)*i.q,0);e.u=now;dirty(e.id)}}}
+  S.old={...(S.old||{at:now}),c2:1};S.cfgU=now;save();
 }
 
 /* ---------- Démarrage ---------- */
@@ -891,6 +1218,8 @@ function bindReprise(on){
   if(PRESET.theme&&!(S.theme&&S.theme.bg)){S.theme={...PRESET.theme,...(S.theme||{})};save()}
   tick();renderLock();syStart();
   // Premier démarrage sur la tablette du salon : les anciennes données arrivent toutes seules
+  migre();applySimple();
+  if(S.old&&!S.old.c2&&SY.mode!=='voir'){const d=oldLocal();if(d)try{reprisePlus(d);toast('Clients, offres et stock complétés')}catch(e){toast('Complément impossible : '+e.message)}}
   const od=S.demo&&!SY.on&&oldLocal();
   if(od)try{const r=await repriseData(od);renderLock();repriseMsg(r)}catch(e){toast('Reprise impossible : '+e.message)}
 })();
