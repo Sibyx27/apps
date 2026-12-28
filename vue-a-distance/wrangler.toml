@@ -5,4 +5,4 @@ compatibility_date = "2026-10-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "sibyx-distance"
-database_id = "A-REMPLACER"
+database_id = "013646c8-c195-4af2-8357-1e97a45202b7"

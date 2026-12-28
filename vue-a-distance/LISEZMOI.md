@@ -11,7 +11,7 @@ Le gérant voit son salon depuis son téléphone. La tablette ferme chaque donn�
 
 ## Donner l'accès à un salon
 
-1. Lancer `node creer-code.mjs https://ADRESSE-DU-WORKER thiam` (ou `balila`).
+1. Lancer `node creer-code.mjs https://sibyx-distance.sibyx.workers.dev thiam` (ou `balila`).
 2. Coller la première ligne affichée dans la console de la base D1.
 3. Donner la deuxième ligne au gérant : c'est son **code de connexion**. Ne jamais la mettre sur GitHub.
 
