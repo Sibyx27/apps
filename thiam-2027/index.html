@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-6HWxu91ELYVaYsD37Ajg4YwwPK2YMPcKFLMUzxUgF48=' 'sha256-qJ/B9bPF3fiOK0URAVFB1w4VkTurGROM3/eXG0xL+R0=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-6HWxu91ELYVaYsD37Ajg4YwwPK2YMPcKFLMUzxUgF48=' 'sha256-EizqQUr+bIbvKty0OPAhJY4IHuVjL7qIKH9R4X6wa1I=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -128,7 +128,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   <div class="acts">
     <button class="pri" id="bClock"></button>
     <button id="bPresta">+ Prestation<small>Coupe, barbe, tresse…</small></button>
-    <button id="bDep">+ Dépense<small>Achat pour le salon</small></button>
+    <button id="bProd">+ Produit vendu<small>Gel, crème, peigne…</small></button><button id="bDep">+ Dépense<small>Achat pour le salon</small></button>
   </div>
   <div class="card">
     <div class="row" style="justify-content:space-between"><h3>Ma journée</h3><span class="tag" id="eCount"></span></div>
@@ -343,7 +343,7 @@ function renderE(){
     (ev.length?ev.map(e=>`<tr data-e="${esc(e.id)}" class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${label(e)}</td><td class="n">${e.m!=null?F(e.m):''}</td><td>${e.cx?'Annulé':(e.flag?'<span class="tag warn">Signalé</span>':'')}</td></tr>`).join(''):'<tr><td colspan="4" class="mut">Rien pour l\'instant.</td></tr>')+'</tbody>';
 }
 function label(e){
-  const L={in:'Arrivée',out:'Départ',presta:'Prestation · '+esc(e.s),depense:'Dépense · '+esc(e.o),entree:'Entrée · '+esc(e.o),sortie:'Sortie · '+esc(e.o),caisse_ouv:'Ouverture de caisse',caisse_clo:'Clôture de caisse'};
+  const L={in:'Arrivée',out:'Départ',presta:'Prestation · '+esc(e.s),depense:'Dépense · '+esc(e.o),entree:/^Produit : /.test(e.o||'')?'Vente · '+esc(e.o.slice(10)):'Entrée · '+esc(e.o),sortie:'Sortie · '+esc(e.o),caisse_ouv:'Ouverture de caisse',caisse_clo:'Clôture de caisse'};
   return (L[e.type]||e.type)+(e.p&&e.type!=='caisse_ouv'?` <span class="tag">${esc(e.p)}</span>`:'')+(e.cl?` <span class="mut small">${esc(e.cl)}</span>`:'');
 }
 $('bClock').onclick=()=>{const p=presence(cur.id,ymd(Date.now()));add(p.here?'out':'in',{});toast(p.here?'Départ enregistré. Bonne soirée !':'Arrivée enregistrée à '+hm(Date.now()));renderE()};
@@ -373,6 +373,7 @@ function prestaForm(){
     const nomC=kc?(enf?kc.enf.find(e=>e.id===enf).nom:kc.nom):$('pc2').value.trim().slice(0,60);
     add('presta',{s:sel.n,m,p:pay,cl:nomC,...(te?{tel:te}:{}),...(enf?{enf}:{})});close();toast('Prestation enregistrée');cur.role==='G'?renderG():renderE()};
 }
+$('bProd').onclick=()=>produitForm();
 $('bDep').onclick=()=>moneyForm('depense','Nouvelle dépense','Ex. lames, crème, eau…',true);
 function moneyForm(type,title,ph,withPay){
   let pay=PAY[0];
@@ -383,6 +384,39 @@ function moneyForm(type,title,ph,withPay){
   $('mno').onclick=close;
   $('mok').onclick=()=>{const o=$('mo').value.trim().slice(0,80),m=parseInt($('mm').value.replace(/\D/g,''),10);if(!o){$('merr').textContent='Écris pour quoi';return}if(!(m>0)){$('merr').textContent='Écris le montant';return}
     add(type,withPay?{o,m,p:pay}:{o,m,p:'Espèces'});close();toast('Enregistré');cur.role==='G'?renderG():renderE()};
+}
+
+/* ---------- Vente de produits ---------- */
+const pidOf=p=>p.id||'n:'+p.n;
+// Reste = quantité comptée par le gérant, moins les ventes notées depuis (les ventes annulées reviennent en stock)
+function reste(p){if(p.q==null||p.q==='')return null;const at=p.at||S.old?.at||0,x=cancelled(),id=pidOf(p);return (+p.q||0)-S.ev.reduce((a,e)=>a+(e.pid===id&&e.t>=at&&!x.has(e.id)?(+e.q||1):0),0)}
+const resteTxt=p=>{const r=reste(p);return r==null?'':r<=0?'stock fini':'reste '+r};
+function produitForm(){
+  const L=S.stock||[];let sel=null,q=1,pay=PAY[0];
+  if(!L.length){dlg(`<h3>Vendre un produit</h3><p class="mut">Aucun produit dans la liste. Le gérant les ajoute dans « Services et prix ».</p><button class="pri" id="vno">D'accord</button>`);$('vno').onclick=close;return}
+  dlg(`<h3>Vendre un produit</h3><label>Produit</label><div class="chips" id="vp">${L.map((p,i)=>`<button data-i="${i}">${esc(p.n)}${p.p?' · '+F(p.p):''}${resteTxt(p)?` <span class="small">(${resteTxt(p)})</span>`:''}</button>`).join('')}</div>
+  <label>Combien ?</label><div class="row"><button id="vm" aria-label="Moins">−</button><b id="vq" style="min-width:40px;text-align:center;font-size:22px">1</b><button id="vl" aria-label="Plus">+</button></div>
+  <label for="vt">Montant payé (F CFA)</label><input id="vt" inputmode="numeric" pattern="[0-9]*">
+  <label>Payé en</label><div class="chips" id="vy">${PAY.map((p,i)=>`<button data-p="${p}" class="${i?'':'sel'}">${p}</button>`).join('')}</div>
+  <div class="err" id="ve"></div><div class="row"><button class="pri" id="vok">Enregistrer</button><button class="ghost" id="vno">Annuler</button></div>`);
+  const maj=()=>{$('vq').textContent=q;if(sel&&sel.p)$('vt').value=sel.p*q};
+  $('vp').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;sel=L[+b.dataset.i];[...$('vp').children].forEach(x=>x.classList.toggle('sel',x===b));maj()};
+  $('vm').onclick=()=>{if(q>1)q--;maj()};$('vl').onclick=()=>{if(q<99)q++;maj()};
+  $('vy').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;pay=b.dataset.p;[...$('vy').children].forEach(x=>x.classList.toggle('sel',x===b))};
+  $('vno').onclick=close;
+  $('vok').onclick=()=>{const m=parseInt($('vt').value.replace(/\D/g,''),10);if(!sel){$('ve').textContent='Choisis un produit';return}if(!(m>0)){$('ve').textContent='Écris le montant';return}
+    add('entree',{o:'Produit : '+(q>1?q+'× ':'')+sel.n,m,p:pay,pid:pidOf(sel),q});close();toast('Vente enregistrée');cur.role==='G'?renderG():renderE()};
+}
+const prodCard=()=>`<div class="card" style="margin-top:12px"><h3>Produits en vente</h3><p class="mut small">Le stock baisse tout seul à chaque vente. Si tu reçois des produits, touche « Modifier » et écris combien il y en a maintenant.</p>
+  <table><tbody>${(S.stock||[]).map((p,i)=>`<tr><td>${esc(p.n)}</td><td class="n">${p.p?F(p.p):'<span class="mut">libre</span>'}</td><td class="n">${reste(p)==null?'<span class="mut">à compter</span>':reste(p)}</td><td class="n"><button class="ghost" data-pr="${i}" style="min-height:40px">Modifier</button></td></tr>`).join('')||'<tr><td class="mut">Aucun produit.</td></tr>'}</tbody></table>
+  <button class="pri" id="prAdd" style="margin-top:12px">+ Ajouter un produit</button></div>`;
+function prForm(p){
+  const r=p?reste(p):null;
+  dlg(`<h3>${p?'Modifier':'Ajouter'} un produit</h3><label for="qn">Nom</label><input id="qn" value="${esc(p?.n||'')}"><label for="qp">Prix de vente (F CFA)</label><input id="qp" inputmode="numeric" value="${+(p?.p)||''}"><label for="qq">Combien il y en a maintenant (vide = pas compté)</label><input id="qq" inputmode="numeric" value="${r==null?'':r}"><div class="err" id="qe"></div><div class="row"><button class="pri" id="qok">Enregistrer</button>${p?'<button class="dang" id="qdel">Retirer</button>':''}<button class="ghost" id="qno">Annuler</button></div>`);
+  $('qno').onclick=close;
+  if(p)$('qdel').onclick=()=>{S.stock=S.stock.filter(x=>x!==p);save();close();renderG();toast('Produit retiré')};
+  $('qok').onclick=()=>{const n=$('qn').value.trim().slice(0,60),pr=parseInt($('qp').value.replace(/\D/g,''),10)||0,qt=$('qq').value.replace(/\D/g,'');if(!n){$('qe').textContent='Écris le nom';return}
+    const o=p||{id:rid()};o.id=pidOf(o);o.n=n;o.p=pr;const nq=qt===''?null:+qt;if(!p||nq!==r){o.q=nq;o.at=Date.now()}if(!p)S.stock=[...(S.stock||[]),o];save();close();renderG();toast('Produit enregistré')};
 }
 
 /* ---------- Espace gérant ---------- */
@@ -412,7 +446,7 @@ function gJour(){
   <div class="card" style="margin-top:12px"><h3>Par employé</h3>
   ${per.map(x=>`<div style="margin-top:14px"><div class="row" style="justify-content:space-between"><b>${esc(x.s.n)}</b><span>${F(x.m)} · ${x.nb} presta.</span></div><div class="bar" style="margin:6px 0"><i style="width:${x.m/max*100}%"></i></div><div class="small mut">${x.p.first?`Arrivé ${hm(x.p.first)}${late(x.p.first)?' <span class="tag warn">En retard</span>':''} · ${x.p.here?'<span class="tag on">Présent</span>':'Parti '+(x.p.last?hm(x.p.last):'')} · ${dur(x.p.ms)}`:'Pas pointé'}</div></div>`).join('')}
   </div>
-  <div class="row" style="margin-top:12px"><button class="pri" id="gPresta">+ Prestation</button><button id="gEnt">+ Entrée d'argent</button><button id="gSor">+ Sortie d'argent</button><button class="ghost" id="gWa">Rapport WhatsApp</button></div>`;
+  <div class="row" style="margin-top:12px"><button class="pri" id="gPresta">+ Prestation</button><button id="gProd">+ Produit</button><button id="gEnt">+ Entrée d'argent</button><button id="gSor">+ Sortie d'argent</button><button class="ghost" id="gWa">Rapport WhatsApp</button></div>`;
 }
 function gCaisse(){
   const r=stats(day), isToday=day===ymd(Date.now());
@@ -421,7 +455,7 @@ function gCaisse(){
   <div class="card"><h3>Calcul de la caisse</h3><table>${lines.map(([l,v])=>`<tr><td>${l}</td><td class="n">${F(v)}</td></tr>`).join('')}<tr><td><b>Argent attendu</b></td><td class="n"><b>${F(r.attendu)}</b></td></tr></table>
   ${r.clo?`<p style="margin-top:12px">Clôturée à ${hm(r.clo.t)} : compté <b>${F(r.clo.m)}</b> · écart <b style="color:${r.clo.m-r.clo.att===0?'var(--ok)':'var(--bad)'}">${F(r.clo.m-r.clo.att)}</b></p>`:''}</div>
   <div class="card"><h3>Actions</h3><p class="mut small">Le matin : ouvre la caisse avec l'argent de départ. Le soir : compte les billets et clôture. L'appli calcule l'écart.</p>
-  ${isToday?`<div class="row" style="margin-top:10px">${r.fond?'':'<button class="pri" id="cOuv">Ouvrir la caisse</button>'}<button ${r.fond?'class="pri"':''} id="cClo">Clôturer (compter)</button><button id="gEnt">+ Entrée</button><button id="gSor">+ Sortie</button></div>`:'<p class="mut">Choisis la date du jour pour agir.</p>'}</div></div>`;
+  ${isToday?`<div class="row" style="margin-top:10px">${r.fond?'':'<button class="pri" id="cOuv">Ouvrir la caisse</button>'}<button ${r.fond?'class="pri"':''} id="cClo">Clôturer (compter)</button><button id="gProd">+ Produit</button><button id="gEnt">+ Entrée</button><button id="gSor">+ Sortie</button></div>`:'<p class="mut">Choisis la date du jour pour agir.</p>'}</div></div>`;
 }
 function gJournal(){
   const ev=dayEv(day).sort((a,b)=>b.t-a.t);
@@ -439,7 +473,7 @@ function gEquipe(){
 function gTarifs(){
   return `<h2 style="margin:6px 0 14px">Services et prix</h2><div class="card"><p class="mut small">Ces prix s'affichent quand un employé note une prestation. Il peut changer le montant si le client a payé autre chose : tu le verras dans le journal.</p>
   <table><tbody>${S.services.map(s=>`<tr><td>${esc(s.n)}</td><td class="n">${s.p?F(s.p):'<span class="mut">libre</span>'}</td><td class="n"><button class="ghost" data-sv="${esc(s.id)}" style="min-height:40px">Modifier</button></td></tr>`).join('')}</tbody></table>
-  <button class="pri" id="svAdd" style="margin-top:12px">+ Ajouter un service</button></div>`;
+  <button class="pri" id="svAdd" style="margin-top:12px">+ Ajouter un service</button></div>`+prodCard();
 }
 
 /* ---------- Bilan (nouvel onglet) ---------- */
@@ -510,7 +544,7 @@ function bindG(){
   const gd=$('gd');if(gd)gd.onchange=()=>{if(gd.value){day=gd.value;renderG()}};
   $('gBody').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tab=b.dataset.go;renderG()});
   const pc=$('perChips');if(pc)pc.onclick=e=>{const b=e.target.closest('[data-per]');if(b){per=+b.dataset.per;renderG()}};
-  on('gPresta',()=>prestaForm());
+  on('gPresta',()=>prestaForm());on('gProd',produitForm);on('prAdd',()=>prForm(null));$('gBody').querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>prForm(S.stock[+b.dataset.pr]));
   on('gEnt',()=>moneyForm('entree','Entrée d\'argent','Ex. vente de produit, apport…',false));
   on('gSor',()=>moneyForm('sortie','Sortie d\'argent','Ex. salaire, loyer, versement…',false));
   on('gWa',()=>{const t=waText();dlg(`<h3>Rapport du jour</h3><textarea rows="9" readonly>${esc(t)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="waC">Copier</button><a class="tag" style="padding:12px 16px" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Ouvrir WhatsApp</a><button class="ghost" id="waX">Fermer</button></div>`);$('waC').onclick=()=>copy(t);$('waX').onclick=close});
@@ -772,7 +806,7 @@ async function repriseData(d){
   }
   // Clients, fidélité, rendez-vous, stock
   S.cli={...(S.cli||{})};for(const [t,x] of Object.entries(J('cli',{})))if(tel8(t))S.cli[tel8(t)]=x;
-  S.fid=+c.fid||10;S.rdvs=J('rdv',[]).filter(r=>r&&r.date);S.stock=(c.produits||[]).filter(p=>!p.off).map(p=>({n:p.n,p:p.p,q:p.stock}));
+  S.fid=+c.fid||10;S.rdvs=J('rdv',[]).filter(r=>r&&r.date);if(!S.stock)S.stock=(c.produits||[]).filter(p=>!p.off).map(p=>({n:p.n,p:p.p,q:p.stock}));
   S.old={at:now};S.cfgU=now;
   if(SY.on){SY.d=[...new Set([...(SY.d||[]),...news])];saveSY()}
   save();
@@ -824,7 +858,7 @@ function gClients(){
   return `<h2 style="margin:6px 0 14px">Clients</h2>
   <div class="card"><label for="cq" style="margin-top:0">Chercher un nom ou un numéro</label><input id="cq" autocomplete="off"><p class="mut small" id="cn"></p><div id="cl"></div></div>
   ${rd.length?`<div class="card" style="margin-top:12px"><h3>Rendez-vous à venir (repris)</h3><table><tbody>${rd.map(r=>`<tr><td>${new Date(r.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})} ${esc(r.h)}</td><td>${esc(r.nom)} <span class="mut small">${esc(r.tel||'')}</span></td><td>${esc(who(r.coif))}</td></tr>`).join('')}</tbody></table></div>`:''}
-  ${(S.stock||[]).length?`<div class="card" style="margin-top:12px"><h3>Stock au ${new Date(S.old.at).toLocaleDateString('fr-FR')}</h3><p class="mut small">Repris de l'ancienne appli. Il ne baisse pas tout seul ici.</p><table><tbody>${S.stock.map(p=>`<tr><td>${esc(p.n)}</td><td class="n">${p.q==null?'à compter':esc(p.q)}</td></tr>`).join('')}</tbody></table></div>`:''}`;
+`;
 }
 function drawClients(){
   const q=$('cq').value.trim().toLowerCase(), all=Object.values(clients()).sort((a,b)=>b.der-a.der), L=all.filter(c=>!q||c.t.includes(q.replace(/\s/g,''))||c.nom.toLowerCase().includes(q)||c.enf.some(e=>String(e.nom).toLowerCase().includes(q)));
