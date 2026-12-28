@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-udYlj7jGH9tItwhoce6wbZDgHjh8I8R10CUeL9JTl4s=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-tko//tv7FyaQxwJHP0NQETJHLG3c9XR4NzRLfaVMdto=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -309,13 +309,17 @@ $('who').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)
 function tick(){if(lastDay&&dateTZ()!==lastDay)$('count').innerHTML=countdown(),lastDay=dateTZ();const d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});$('today').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 setInterval(tick,15000);
 
+async function hashAncien(v,salt){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pin(u){
   let v='', busyP=false;const L=u==='G'?(S.gL||4):4;
   const name=u==='G'?'Gérant':S.staff.find(s=>s.id===u).n;
   dlg(`<h3 style="text-align:center">${esc(name)}</h3><p class="mut" style="text-align:center;margin:6px 0 0">Tape ton code à ${L} chiffres</p><div class="dots" id="pd">${'<span></span>'.repeat(L)}</div><div class="err" id="pe">${essReste(u)?essTexte(u):''}</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-k="${k}" aria-label="${k==='⌫'?'Effacer':k}">${k}</button>`).join('')}</div><div style="text-align:center;margin-top:14px"><button class="ghost" id="pc">Annuler</button></div>`);
   const dots=()=>[...$('pd').children].forEach((s,i)=>s.classList.toggle('f',i<v.length));
   const go=async()=>{
-    busyP=true;const h=await hash(v,S.salt), ok=h===(u==='G'?S.gPin:S.staff.find(s=>s.id===u).pin);busyP=false;
+    busyP=true;const h=await hash(v,S.salt), w=u==='G'?null:S.staff.find(s=>s.id===u), garde=w?w.pin:S.gPin;let ok=h===garde;
+    // code enregistré avec la première version : on l'accepte et on le range avec la nouvelle protection
+    if(!ok&&garde===await hashAncien(v,S.salt)){ok=true;if(w)w.pin=h;else S.gPin=h;save()}
+    busyP=false;
     if(!$('pd'))return;
     if(!ok){essRate(u);v='';dots();$('pe').textContent=essTexte(u);return}
     essOk(u);close();
