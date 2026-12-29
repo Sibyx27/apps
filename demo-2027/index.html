@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-tmXxf3YobM6qlZCeUrIVNd4KENbS18P4mTA6FrnFjW8=' 'sha256-Ulg56WJa8udUfYFRPzxjIsLAW0dIxvU7Kirvddebje0=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-IXQxXSp3imZsCADeu2+Fd3dWNmJ8dGW24nvrkISPLjA=' 'sha256-Kzcx+p5/p2BzFNKsnXLNac8jxSSdpyiyhOmcpO0MDfU=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -119,55 +119,139 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
 .simple .chips button{min-height:68px;font-size:20px;padding:12px 20px}.simple .acts button{font-size:24px}
 </style>
 <style>.sib{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;padding:12px 0;color:inherit;text-decoration:none;text-align:left;font:14px/1.3 Manrope,Figtree,system-ui,sans-serif;background:none;width:fit-content}.sib b{display:block;font:600 16px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.06em}.sib svg{flex:none}</style>
+<style>@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;font-display:swap;src:url(./polices/bricolage-grotesque-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(./polices/figtree-latin-wght-normal.woff2) format("woff2")}
+:root{--tit:"Bricolage Grotesque",system-ui,sans-serif;--page:#eaf0f3;--surf:#fff;--amp:#f0b33c;--pan:#10233f;--panInk:#fff}
+body{background:var(--page);font:17px/1.45 Figtree,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--tit);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:34px}h3{font-size:20px;letter-spacing:-.01em}
+button{border-radius:12px;font-weight:650;background:var(--panel);transition:transform .08s,background .15s}
+button:active{transform:scale(.97)}
+.ghost{border:1.5px solid var(--line);background:transparent}
+input,select,textarea{background:var(--page);border:1.5px solid transparent;border-radius:12px;min-height:54px;font-size:17px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);outline:0}
+.card{background:var(--surf);border:0;border-radius:20px;padding:22px}.card .card{background:var(--page)}
+.big{font-family:var(--tit);font-weight:700;font-size:30px;letter-spacing:-.03em}
+.chips button{background:var(--surf);border:1.5px solid var(--line);border-radius:12px;min-height:50px;font-weight:600}
+.card .chips button,#dlg .chips button{background:var(--page);border-color:transparent}
+.chips button.sel,.card .chips button.sel,#dlg .chips button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kpi .card{padding:18px 20px}.kpi .lead{background:var(--pan);color:var(--panInk)}.kpi .lead .mut{color:inherit;opacity:.75}
+.tag{border-radius:8px;font-weight:600;padding:3px 9px}
+.bar{height:8px;background:var(--page)}.bar i{background:var(--acc);border-radius:99px}
+th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
+.li{padding:14px 0}.li:last-child{border-bottom:0}
+.his i{background:var(--acc)}
+.demo{background:color-mix(in srgb,var(--amp) 24%,var(--surf));color:var(--ink)}.demo button{background:var(--ink);color:var(--bg)}
+.toast{border-radius:16px;padding:16px 24px;bottom:104px;z-index:20;box-shadow:0 10px 30px rgba(8,20,40,.28)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sib{font-family:Figtree,system-ui,sans-serif}
+
+/* Miroirs : les ampoules s'allument quand le coiffeur est là */
+.mir{position:relative;display:grid;place-items:center;width:var(--m,116px);height:var(--m,116px);font:700 calc(var(--m,116px)*.36)/1 var(--tit);color:var(--mut)}
+.mir svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mir .g{fill:var(--panel)}.mir .a{fill:none;stroke:color-mix(in srgb,var(--ink) 20%,var(--surf));stroke-width:7;stroke-linecap:round;stroke-dasharray:0 20.94}
+.mir b{position:relative;font-weight:inherit}
+.on>.mir,.mir.on{color:var(--ink)}
+.on>.mir .g,.mir.on .g{fill:color-mix(in srgb,var(--amp) 22%,var(--surf))}
+.on>.mir .a,.mir.on .a{stroke:var(--amp);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--amp) 75%,transparent))}
+
+/* Accueil */
+#lock.wrap{max-width:none;padding:0;min-height:100svh;display:grid;grid-template:1fr/minmax(300px,34%) 1fr}
+.pan{background:var(--pan);color:var(--panInk);padding:max(32px,env(safe-area-inset-top)) 32px 24px;display:flex;flex-direction:column;gap:8px}
+.pan .logo{max-width:132px;max-height:132px;margin:0}.pan .mono{background:var(--panInk);color:var(--pan);font-family:var(--tit)}
+.pan .salon{font:700 34px/1.05 var(--tit);letter-spacing:-.025em;text-align:left;margin:14px 0 0;overflow-wrap:anywhere}
+.pan .clock{font:600 clamp(64px,8.5vw,104px)/.95 var(--tit);letter-spacing:-.05em;color:inherit;text-align:left;margin-top:auto;padding-top:30px}
+.pan #today{color:inherit;opacity:.85;font-size:18px}.pan #today::first-letter{text-transform:uppercase}
+.pan .count{margin:14px 0 0;border:0;padding:0;gap:12px}.pan .count b{color:var(--amp);font:700 34px/1 var(--tit)}.pan .count span{color:inherit;opacity:.85}
+.pan .gg{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;margin-top:22px;background:var(--panInk);color:var(--pan);font-size:19px}
+.pan .sib{margin:18px 0 0;padding:0;opacity:.95}.pan .sib rect{stroke:#B8893C;stroke-width:4}
+.sal{padding:max(32px,env(safe-area-inset-top)) 32px 24px;display:flex;flex-direction:column}
+.sal>h1{font-size:34px;margin:0}.sal>.att{color:var(--mut);margin:6px 0 0;font-size:18px}
+#who.who{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;margin-top:26px}
+#who button{background:var(--surf);border:0;border-radius:24px;padding:24px 12px 18px;min-height:224px;gap:2px;align-content:center}
+#who .nm{font:700 23px/1.15 var(--tit);letter-spacing:-.02em;margin-top:16px;color:var(--ink)}#who .st{font-size:15px;font-weight:500;color:var(--mut)}#who .on .st{color:var(--ok);font-weight:650}
+.sal .bas{margin:auto 0 0;padding-top:22px;font-size:14px;color:var(--mut)}
+@media(max-width:760px){#lock.wrap{grid-template:auto 1fr/1fr}.pan{padding:22px 20px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 14px;align-items:center}.pan #logoBox{grid-row:1/3}.pan .logo,.pan .mono{width:64px;max-height:64px;height:64px;font-size:30px}.pan .salon{font-size:25px;margin:0;align-self:end}.pan .clock{font-size:34px;margin:0;padding:0;grid-column:3;grid-row:1/3}.pan #today{font-size:15px;grid-column:2;align-self:start}.pan #count{display:none}.pan .gg{grid-column:1/-1;margin-top:18px;min-height:56px}.pan .sib{display:none}
+ .sal{padding:22px 16px}.sal>h1{font-size:27px}#who.who{grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}#who button{min-height:180px;padding:18px 8px 14px;--m:92px}#who .nm{font-size:20px;margin-top:12px}}
+.sal .sib{display:none}@media(max-width:760px){.sal .sib{display:flex}}
+
+/* Gérant */
+#ger.wrap{max-width:none;padding:0;min-height:100svh;display:grid;grid-template-columns:248px 1fr}
+.rail{background:var(--pan);color:var(--panInk);position:sticky;top:0;height:100svh;overflow-y:auto;padding:24px 14px 18px;display:flex;flex-direction:column;scrollbar-width:none}
+.rail .brand{font:700 20px/1.15 var(--tit);padding:0 10px 14px;flex-wrap:wrap}.rail .brand .mut{color:inherit;opacity:.75;font:500 15px Figtree}
+.rail .tabs{display:block;padding:0;margin:0;overflow:visible}
+.rail .tabs p{margin:14px 12px 4px;font-size:14px;opacity:.65}
+.rail .tabs button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 12px;border:0;background:none;color:inherit;font-weight:550;text-align:left;border-radius:12px}
+.rail .tabs button.sel{background:var(--panInk);color:var(--pan);font-weight:700}
+.rail .tabs .nb{margin-left:auto;background:var(--amp);color:#1b1503;font-weight:700}
+.rail #gOut{margin:16px 0 0;border-color:color-mix(in srgb,var(--panInk) 35%,transparent);color:inherit;flex:none}
+.rail .sib{padding:0 10px;margin:16px 0 0;font-size:13px}.rail .sib rect{stroke:#B8893C;stroke-width:4}
+.corps{padding:max(26px,env(safe-area-inset-top)) clamp(16px,3vw,40px) 40px;max-width:1180px;width:100%}
+.barre{display:none}.corps>.sib{display:none}
+@media(max-width:900px){#ger.wrap{grid-template-columns:1fr}.rail{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:14px 16px}.rail .brand{padding:0;font-size:18px}.rail .tabs,.rail .sib{display:none}.rail #gOut{margin:0;min-height:44px}
+ .corps{padding:18px 16px 120px}.corps>.sib{display:flex}.barre{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:5;background:var(--surf);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .barre button{display:grid;justify-items:center;gap:3px;background:none;padding:6px 0;font-size:13px;font-weight:600;color:var(--mut);min-height:58px;position:relative}.barre button.sel{color:var(--acc)}.barre .nb{position:absolute;top:2px;left:55%;min-width:20px;font-size:12px;background:var(--amp);color:#1b1503}}
+.plus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.plus button{display:flex;gap:12px;align-items:center;text-align:left;min-height:64px;background:var(--page)}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.tete input{width:auto;background:var(--surf)}
+.rec{background:var(--pan);color:var(--panInk);border-radius:28px;padding:28px 30px 20px;display:grid;grid-template-columns:auto 1fr;gap:20px 44px;align-items:end}
+.rec .som{font:700 clamp(46px,6.4vw,76px)/.95 var(--tit);letter-spacing:-.045em;margin:6px 0 10px;white-space:nowrap}.rec p{margin:0;opacity:.85}
+.heu{display:flex;align-items:end;gap:5px;height:130px}.heu div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}.heu i{width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--panInk) 38%,transparent);min-height:3px}.heu .mx i{background:var(--amp)}.heu span{opacity:.75;height:18px;flex:none;margin-top:6px;white-space:nowrap}.heu i{flex:none}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;padding:4px 0}.trois>div{padding:18px 24px}.trois>div+div{border-left:1px solid var(--line)}.trois .big{display:block;margin-top:2px}
+.gestes{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin:0 0 14px}.gestes button{min-height:72px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--surf);font-size:17px;line-height:1.15}.gestes .pri{background:var(--acc);color:var(--accInk);font-size:22px;font-family:var(--tit)}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}.duo .mt{margin-top:0}
+.eq{display:grid;grid-template-columns:52px 1fr auto;gap:4px 16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);--m:52px}.eq:last-child{border:0}.eq .mir{grid-row:1/3}.eq b{font-size:18px}.eq .bar{grid-column:2/4}.eq .m{font:700 19px var(--tit);text-align:right}.eq small{display:block;color:var(--mut);font-size:14px;font-weight:500}
+@media(max-width:900px){.rec{grid-template-columns:1fr;padding:22px 20px 16px;border-radius:24px}.heu{height:96px}.gestes{grid-template-columns:repeat(3,1fr)}.gestes button{font-size:15px;padding:8px}.gestes .pri{grid-column:1/-1}.duo{grid-template-columns:1fr}.trois>div{padding:14px 12px}.trois .big{font-size:21px}.trois .small{font-size:13px}}
+
+/* Coiffeur */
+#emp.wrap{max-width:920px;padding-top:max(20px,env(safe-area-inset-top))}
+#emp .brand{font:700 18px var(--tit)}
+.moi{display:flex;gap:20px;align-items:center;margin-top:18px;--m:88px}.moi h2{margin:0!important}.moi p{margin:4px 0 0}
+#emp .acts{grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 14px}
+#emp .acts button{background:var(--surf);border-radius:20px;min-height:104px;font-size:19px;font-weight:700}
+#emp .acts #bPresta{grid-column:1/-1;background:var(--acc);color:var(--accInk);min-height:132px;font:700 34px/1.1 var(--tit);letter-spacing:-.02em;grid-template-columns:1fr auto;align-content:center;align-items:center;padding:22px 28px;border-radius:26px}
+#emp #bPresta .ic{width:58px;height:58px;grid-row:1/3;grid-column:2;stroke-width:1.5}#emp #bPresta small{font:500 17px Figtree;letter-spacing:0;margin-top:6px}
+#emp .nav4 button{background:var(--surf);border:0;min-height:56px}
+#eTable tr{cursor:pointer}#eTable td:first-child{color:var(--mut);width:62px}#eTable td.n{font:700 19px var(--tit)}
+@media(max-width:600px){#emp .acts{grid-template-columns:1fr 1fr}#emp #bClock{grid-column:1/-1;min-height:84px}#emp .acts #bPresta{min-height:112px;font-size:29px}}
+
+/* Fenêtres et encaissement en deux colonnes */
+#dlg{background:rgba(8,18,34,.62)}#dlg>div{background:var(--surf);border:0;border-radius:28px;padding:26px 24px calc(24px + env(safe-area-inset-bottom))}
+#dlg .colle{background:var(--surf);bottom:calc(-24px - env(safe-area-inset-bottom));margin:0 -24px;padding:8px 24px 24px}
+.pad button{border-radius:50%;width:78px;height:78px;margin:auto;padding:0;font:600 30px var(--tit);background:var(--page)}.pad{max-width:290px}.dots span{border-width:0;background:var(--panel)}.dots span.f{background:var(--acc)}
+#pok,#pok:disabled{min-height:66px;font:700 22px var(--tit);border-radius:16px}
+.enc [data-ps]{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.enc [data-ps] button{min-height:78px;border-radius:16px;font-size:18px;font-weight:700;line-height:1.2}
+#dlg .enc [data-ps] button.sel{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+@media(min-width:820px){#dlg:has(.enc)>div{width:min(1080px,100%);padding:0;overflow:hidden;height:min(780px,94vh);max-height:none}#dlgIn .enc{display:grid;grid-template-columns:1fr 372px;height:min(780px,94vh)}.enc .cg{overflow-y:auto;padding:26px 28px 30px}.enc .cd{background:var(--page);padding:26px 24px;display:flex;flex-direction:column;overflow-y:auto}.enc .cd .card{background:none;padding:0;margin:0 0 auto}.enc .cd input{background:var(--surf)}.enc .cd #pm{font:700 32px var(--tit);min-height:70px}.enc .cd .chips button:not(.sel){background:var(--surf)!important}#dlg .enc .cd .colle{position:static;margin:16px 0 0;padding:0;background:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.enc [data-ps] small{display:block;font-weight:500;font-size:15px;opacity:.8;margin-top:3px;white-space:nowrap}.enc [data-ps] button{padding:10px 8px}
+.corps>#gBody>.grid{align-items:start}
+</style>
 </head>
 <body>
 
-<!-- ÉCRAN D'ACCUEIL -->
 <section id="lock" class="wrap">
-  <div class="top"><span></span><span class="mut small" id="today"></span></div>
-  <div>
-    <div class="hero"><div id="logoBox"></div><div class="salon" id="salonName"></div></div>
-    <div class="clock" id="clock"></div>
-    <div id="count"></div>
-    <div class="who" id="who"></div>
-    <div id="demoNote"></div>
-  </div>
-  <p class="mut small" style="text-align:center;margin-top:22px"><span id="syLock">Les données restent sur cet appareil.</span> Sauvegarde automatique chaque jour.</p>
-  <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
+  <div class="pan"><div id="logoBox"></div><div class="salon" id="salonName"></div><div class="clock" id="clock"></div><div id="today"></div><div id="count"></div><button class="gg" id="gLock" style="visibility:hidden">Espace gérant</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
+  <div class="sal"><h1>Qui travaille ?</h1><p class="att" id="attL"></p><div class="who" id="who"></div><div id="demoNote"></div><p class="bas"><span id="syLock">Les données restent sur cet appareil.</span> Sauvegarde automatique chaque jour.</p><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
 </section>
-
-<!-- ESPACE EMPLOYÉ -->
 <section id="emp" class="wrap hide">
   <div class="top"><span class="brand bn"></span><button class="ghost" id="eOut">Fermer</button></div>
-  <h2 id="eHello" style="margin-top:14px"></h2>
-  <p id="eState" class="mut"></p>
-  <div id="eNav"></div>
+  <div class="moi"><div id="eMir"></div><div><h2 id="eHello"></h2><p id="eState" class="mut"></p></div></div>
   <div id="eVue" class="hide"></div>
-  <div id="eHome">
-  <div class="acts">
-    <button class="pri" id="bClock"></button>
-    <button id="bPresta">Encaisser<small>Coupe, barbe, tresse…</small></button>
-    <button id="bProd">+ Produit vendu<small>Gel, crème, peigne…</small></button><button id="bDep">+ Dépense<small>Achat pour le salon</small></button>
-  </div>
-  <div class="card">
-    <div class="row" style="justify-content:space-between"><h3>Ma journée</h3><span class="tag" id="eCount"></span></div>
-    <div class="scroll"><table class="stack" id="eTable"></table></div>
-    <p class="mut small">Une erreur ? Touche la ligne puis « Signaler ». Tu peux aussi ajouter le client oublié.</p>
-  </div>
-  </div>
+  <div id="eHome"><div class="acts">
+    <button id="bPresta"><span>Encaisser</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.3 8L20 19M8.3 16L20 5"/></svg><small>Coupe, barbe, tresse</small></button>
+    <button id="bClock"></button><button id="bProd">Vendre un produit<small>Gel, crème, peigne</small></button><button id="bDep">Noter une dépense<small>Achat pour le salon</small></button></div>
+    <div id="eNav"></div>
+    <div class="card mt"><div class="row" style="justify-content:space-between"><h3>Ma journée</h3><span class="tag" id="eCount"></span></div><table id="eTable"></table><p class="mut small">Une erreur ? Touche la ligne pour la signaler.</p></div></div>
   <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
 </section>
-
-<!-- ESPACE GÉRANT -->
 <section id="ger" class="wrap hide">
-  <div class="top"><span class="brand bn"></span><button class="ghost" id="gOut">Fermer</button></div>
-  <p class="small mut" id="syG" style="margin:6px 0 0"></p>
-  <div class="tabs" id="tabs"></div>
-  <div id="gBody"></div>
-  <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
+  <aside class="rail"><span class="brand bn"></span><nav class="tabs" id="tabs"></nav><button class="ghost" id="gOut">Fermer</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></aside>
+  <div class="corps"><p class="small mut" id="syG" style="margin:0 0 6px"></p><div id="gBody"></div><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
+  <nav class="barre" id="barre"></nav>
 </section>
 
-<script>window.SALON={"slug": "demo", "hist": 60, "name": "Votre salon", "theme": {"bg": "#ffffff", "ink": "#12263a", "acc": "#c2571a", "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk2IiBmaWxsPSIjMTIyNjNhIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjMDc4IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIxMDAiIHk9Ijk0IiBmb250LWZhbWlseT0iTWFucm9wZSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1RSRTwvdGV4dD48dGV4dCB4PSIxMDAiIHk9IjEzMiIgZm9udC1mYW1pbHk9Ik1hbnJvcGUsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iI2YyYzA3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TE9HTzwvdGV4dD48L3N2Zz4="}, "staff": ["Ali", "Bakary", "Cheick", "Issa", "Karim", "Modibo", "Oumar", "Sékou"], "services": [["Coupe simple", 1000], ["Dégradé", 2000], ["Coupe enfant", 500], ["Contours", 300], ["Barbe", 1000], ["Coupe + barbe", 2500], ["Tresses", 5000], ["Locks (entretien)", 7500], ["Soins du visage", 2000]]};</script>
+<script>window.SALON={"slug": "premium", "hist": 60, "name": "Votre salon", "theme": {"bg": "#ffffff", "ink": "#10233f", "acc": "#0a7ea4", "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk2IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI4NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGE3ZWE0IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSIxMDAiIHk9Ijk2IiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iIzEwMjMzZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Vk9UUkU8L3RleHQ+PHRleHQgeD0iMTAwIiB5PSIxMzIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjMGE3ZWE0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5MT0dPPC90ZXh0Pjwvc3ZnPg=="}, "staff": ["Ali", "Bakary", "Cheick", "Issa", "Karim", "Modibo", "Oumar", "Sékou"], "services": [["Coupe simple", 1000], ["Dégradé", 2000], ["Coupe enfant", 500], ["Contours", 300], ["Barbe", 1000], ["Coupe + barbe", 2500], ["Tresses", 5000], ["Locks (entretien)", 7500], ["Soins du visage", 2000]]};</script>
 <div id="dlg" class="hide"><div id="dlgIn"></div></div>
 <div id="toast" class="toast hide"></div>
 
@@ -1309,6 +1393,59 @@ Object.assign(X,{
       const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();renderG();toast('Essai en ligne activé')}
     catch(e){dlg(`<h3>Pas de connexion</h3><p class="mut">${esc(e.message||'Réessaie')}</p><button class="pri" id="tlX">Fermer</button>`);$('tlX').onclick=close}}
 });
+
+/* ---------- Habillage premium : mêmes fonctions, nouveaux écrans ---------- */
+const PIC={jour:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',caisse:'M3 8h18v12H3zM6 8V4h12v4M8 13h8M8 16h4',att:'M8 11a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM2.5 20c0-3.5 2.4-5.5 5.5-5.5s5.500 2 5.500 5.500M16 11a2.800 2.800 0 100-5.600M17 14.600c2.700.300 4.500 2.300 4.500 5.400',rdv:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',clients:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7',off:'M3 12V4h8l10 10-8 7zM7.500 8.500h.01',msg:'M4 5h16v11H10l-5 4v-4H4z',bilan:'M4 20V10M10 20V4M16 20v-7M21 20H3',journal:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',stock:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',equipe:'M6 4h12v9a6 6 0 01-12 0zM9 21h6',tarifs:'M4 7h10M4 12h16M4 17h7M18 5v4M15 15v4',sauve:'M12 3v11M8 10l4 4 4-4M4 16v4h16v-4',regl:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM9 19.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',plus:'M5 12h.01M12 12h.01M19 12h.01',ciseaux:'M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.300 8L20 19M8.300 16L20 5'};
+const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${k==='plus'?' style="stroke-width:3.500"':''}><path d="${PIC[k]}"/></svg>`;
+const miroir=(n,on)=>`<span class="mir${on===true?' on':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="60" cy="60" r="46"/><circle class="a" cx="60" cy="60" r="60" transform="rotate(-90 60 60)" pathLength="377"/></svg><b>${esc((n||'?')[0])}</b></span>`;
+const theme0=applyTheme;
+applyTheme=function(){theme0();const t=S.theme||{},bg=t.bg||'#ffffff',ink=t.ink||readable(bg),d=lum(bg)<.45,r=document.documentElement.style,V={page:d?bg:mix(bg,ink,.07),surf:d?mix(bg,ink,.09):bg,bg2:d?mix(bg,ink,.09):bg,panel:mix(bg,ink,d?.2:.12),line:mix(bg,ink,d?.24:.13),mut:mix(ink,bg,.3),pan:d?mix(bg,ink,.09):ink,panInk:d?ink:readable(ink)};for(const k in V)r.setProperty('--'+k,V[k])};
+renderLock=function(){
+  applyTheme();const t=S.theme||{},L=file().length,A=S.staff.filter(s=>s.on);
+  $('logoBox').innerHTML=t.logo?`<img class="logo" src="${esc(t.logo)}" alt="Logo ${esc(S.name)}">`:`<div class="mono">${esc((S.name||'S')[0])}</div>`;
+  $('gLock').style.visibility='';$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
+  $('who').innerHTML=A.map(s=>{const p=presence(s.id,today());return `<button data-u="${esc(s.id)}" class="${p.here?'on':''}">${miroir(s.n)}<span class="nm">${esc(s.n)}</span><span class="st">${p.here?'Là depuis '+hm(p.first):p.last?'Parti à '+hm(p.last):'Absent'}</span></button>`}).join('');
+  $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${esc(A[0]?.n||'Coiffeur')} : 1111.</div>`:'';
+};
+$('gLock').onclick=()=>!S?0:S.gOld?oldCode():pin('G');
+const GR=[['Chaque jour',['jour','caisse','att','rdv']],['Clients',['clients','off','msg']],['Argent',['bilan','journal','stock']],['Salon',['equipe','tarifs','sauve','regl']]],BAS=['jour','caisse','att','clients'],nomT=k=>TABS.find(t=>t[0]===k)[1];
+const nbT=k=>{const n=k==='att'?file().length:k==='rdv'?docs('rdv').filter(r=>r.date===today()&&r.st==='prevu').length:k==='stock'?bas().length:0;return n?`<span class="nb">${n}</span>`:''};
+const rG0=renderG;
+renderG=function(){
+  rG0();document.querySelectorAll('.rail .brand .mut').forEach(x=>x.textContent='Espace gérant');const y=document.querySelector('.rail').scrollTop;
+  $('tabs').innerHTML=GR.map(([g,L])=>`<p>${g}</p>`+L.map(k=>`<button data-t="${k}" class="${k===tab?'sel':''}">${ic(k)}${nomT(k)}${nbT(k)}</button>`).join('')).join('');document.querySelector('.rail').scrollTop=y;
+  $('barre').innerHTML=BAS.map(k=>`<button data-x="ong:${k}" class="${k===tab?'sel':''}">${ic(k)}${{jour:'Jour',att:'File'}[k]||nomT(k)}${nbT(k)}</button>`).join('')+`<button data-x="onplus" class="${BAS.includes(tab)?'':'sel'}">${ic('plus')}Plus</button>`;
+};
+X.ong=k=>{tab=k;close();renderG();scrollTo(0,0)};
+X.onplus=()=>dlg(`<h3>Tout le salon</h3><div class="plus">${GR.flatMap(g=>g[1]).filter(k=>!BAS.includes(k)).map(k=>`<button data-x="ong:${k}">${ic(k)}<span>${nomT(k)}</span>${nbT(k)}</button>`).join('')}</div><button class="ghost" data-x="onfin" style="width:100%;margin-top:14px">Fermer</button>`);
+X.onfin=close;
+$('tabs').addEventListener('click',()=>scrollTo(0,0));
+gJour=function(){
+  const r=stats(day),E=dayEv(day).filter(e=>!e.cx),flags=dayEv(day).filter(e=>e.flag&&!e.cx),V=E.filter(e=>e.type==='presta'||/^Produit : /.test(e.o||''));
+  const hs=V.map(e=>new Date(e.t).getHours()),a=Math.min(9,...hs),b=Math.max(20,...hs),H=[];for(let h=a;h<=b;h++)H.push([h,V.filter(e=>new Date(e.t).getHours()===h).reduce((x,e)=>x+(+e.m||0),0)]);const mh=Math.max(1,...H.map(x=>x[1]));
+  const per=S.staff.map(s=>{const ev=E.filter(e=>e.by===s.id&&e.type==='presta');return {s,nb:ev.length,m:ev.reduce((x,e)=>x+e.m,0),p:presence(s.id,day)}}).sort((x,y)=>y.m-x.m||y.p.here-x.p.here),mx=Math.max(1,...per.map(x=>x.m));
+  return `<div class="tete"><h2>${day===today()?'Aujourd\'hui':dL(day)}</h2><input type="date" id="gd" value="${day}" max="${today()}" aria-label="Choisir le jour"></div>${rappelSauv()}${alerteStock()}
+  ${flags.length?`<div class="demo" style="margin:0 0 14px"><b>${flags.length} erreur${flags.length>1?'s signalées':' signalée'}</b> par l'équipe. <button data-go="journal">Voir</button></div>`:''}
+  <div class="rec"><div><p>Chiffre du jour</p><div class="som">${F(r.ca)}</div><p>${r.nb} passage${r.nb>1?'s':''}${r.ent?`, et ${F(r.ent)} d'autres entrées`:''}</p></div><div class="heu" role="img" aria-label="Argent encaissé heure par heure">${H.map(([h,m])=>`<div class="${m&&m===mh?'mx':''}"><i style="height:${Math.round(m/mh*78)}%"></i><span>${(h-a)%3===0?h+' h':''}</span></div>`).join('')}</div></div>
+  <div class="card trois"><div><span class="mut small">Espèces en caisse</span><b class="big">${F(r.attendu)}</b></div><div><span class="mut small">Mobile money</span><b class="big">${F(r.caMob)}</b></div><div><span class="mut small">Dépenses et sorties</span><b class="big">${F(r.dep+r.sor)}</b></div></div>
+  <div class="gestes"><button class="pri" id="gPresta">${ic('ciseaux')}Encaisser</button><button id="gProd">Vendre un produit</button><button id="gEnt">Entrée d'argent</button><button id="gSor">Sortie d'argent</button></div>
+  <div class="duo"><div class="card"><h3>L'équipe</h3>${per.map(x=>`<div class="eq">${miroir(x.s.n,x.p.here)}<div><b>${esc(x.s.n)}</b><small>${x.p.first?`Arrivé à ${hm(x.p.first)}${late(x.p.first)?' <span class="tag warn">En retard</span>':''}${x.p.here?'':', parti à '+(x.p.last?hm(x.p.last):'')}`:'Pas pointé'}</small></div><div class="m">${F(x.m)}<small>${x.nb} passage${x.nb>1?'s':''}</small></div><div class="bar"><i style="width:${x.m/mx*100}%"></i></div></div>`).join('')}</div><div>${payCard()}<div class="card mt" style="margin-top:14px"><h3>Reste du jour</h3><div class="big" style="margin:6px 0 14px">${F(r.net)}</div><button class="ghost" id="gWa" style="width:100%">Envoyer le rapport sur WhatsApp</button></div></div></div>`;
+};
+const rE0=renderE;
+renderE=function(){
+  rE0();const me=S.staff.find(s=>s.id===cur.id);if(!me)return;const p=presence(me.id,today());$('eMir').innerHTML=miroir(me.n,p.here);if(vueE)return;
+  $('eTable').classList.remove('stack');const ev=dayEv(today()).filter(e=>e.by===me.id).sort((a,b)=>b.t-a.t);
+  $('eTable').innerHTML='<tbody>'+(ev.map(e=>`<tr data-e="${esc(e.id)}" class="${e.cx?'x':''}"><td>${hm(e.t)}</td><td>${label(e).replace(/^Prestation · /,'')}${e.flag?' <span class="tag warn">Signalé</span>':''}</td><td class="n">${e.m!=null?F(e.m):''}</td></tr>`).join('')||'<tr><td colspan="3" class="mut">Ta première coupe du jour s\'affichera ici.</td></tr>')+'</tbody>';
+};
+const pF0=prestaForm;
+prestaForm=function(pre){
+  pF0(pre);const z=$('dlgIn'),box=document.createElement('div'),g=document.createElement('div'),d=document.createElement('div');box.className='enc';g.className='cg';d.className='cd';
+  const c=$('pt').closest('.card'),k=$('pok').closest('.colle');for(const n of [...z.childNodes])(n===c||n===k?d:g).appendChild(n);
+  // Les prestations d'abord : c'est ce qu'on touche à chaque client. Le client et l'offre viennent après.
+  const cl=g.querySelector('label[for=pc2]');for(const p of [...g.querySelectorAll('[data-ps]')]){if(p.closest('details'))continue;const l=p.previousElementSibling;if(l&&l.tagName==='LABEL')g.insertBefore(l,cl);g.insertBefore(p,cl)}const de=g.querySelector('details');if(de&&de.querySelector('[data-ps]'))g.insertBefore(de,cl);
+  g.querySelectorAll('[data-ps] button').forEach(b=>{const t=b.firstChild,k=t.nodeValue.lastIndexOf(' · ');if(k>0){const s=document.createElement('small');s.textContent=t.nodeValue.slice(k+3);t.nodeValue=t.nodeValue.slice(0,k);t.after(s)}});
+  box.append(g,d);z.appendChild(box);g.scrollTop=0;
+};
 
 /* ---------- Compléter la reprise de l'ancienne appli ---------- */
 function reprisePlus(d){
