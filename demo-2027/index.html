@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-IXQxXSp3imZsCADeu2+Fd3dWNmJ8dGW24nvrkISPLjA=' 'sha256-wl1mGw4jkncn548rwM4D2eaRDEPbfw91kN6z0WrTk5A=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-IXQxXSp3imZsCADeu2+Fd3dWNmJ8dGW24nvrkISPLjA=' 'sha256-jra2KPQUvr+tuHNUrxfmH2rdOVnc6TmGLfF+qyqHG3g=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -310,25 +310,25 @@ async function seed(){
   const st=(PRESET.staff||['Moussa','Ibrahim','Seydou']).map((n,i)=>[n,String(i+1).repeat(4),0]);
   const s={v:1,demo:true,salt,name:PRESET.name||'Salon exemple',open:'09:00',theme:PRESET.theme||{},
     gPin:await hash('0000',salt),
-    services:(PRESET.services||[['Coupe simple',2000],['Dégradé',2500],['Barbe',1000],['Coupe + barbe',3000],['Tresses',7500],['Locks (entretien)',10000],['Manucure',3000],['Produit vendu',0]]).map(([n,p])=>({id:rid(),n,p})),
+    services:(PRESET.services||[['Coupe simple',2000],['Dégradé',2500],['Barbe',1000],['Coupe + barbe',3000],['Tresses',7500],['Locks (entretien)',10000],['Manucure',3000],['Produit vendu',0]]).map(([n,p,cat])=>({id:rid(),n,p,cat:cat||''})),
     staff:[],ev:[]};
   for(const [n,p,c] of st)s.staff.push({id:rid(),n,pin:await hash(String(p),salt),c,on:true});
   // journée d'exemple
   const base=new Date();base.setHours(8,52,0,0);
   const at=m=>base.getTime()+m*60000;
-  const [a,b,c]=s.staff, sv=s.services;
+  const [a,b,c]=s.staff, sv=Array.from({length:Math.max(5,s.services.length)},(_,i)=>s.services[i%s.services.length]),ns=s.services.length;
   const E=(m,type,by,x)=>s.ev.push({id:rid(),t:at(m),type,by,...x});
   E(0,'caisse_ouv','G',{m:5000});
-  E(8,'in',a.id,{});E(21,'in',b.id,{});E(55,'in',c.id,{});
-  E(40,'presta',a.id,{s:sv[1].n,m:2500,p:PAY[0],cl:'Client 1'});
-  E(70,'presta',b.id,{s:sv[3].n,m:3000,p:PAY[1],cl:''});
-  E(95,'presta',a.id,{s:sv[0].n,m:2000,p:PAY[0],cl:''});
+  E(8,'in',a.id,{});E(21,'in',b.id,{});if(!PRESET.abs)E(55,'in',c.id,{});
+  E(40,'presta',a.id,{s:sv[1].n,m:sv[1].p||2500,p:PAY[0],cl:'Client 1'});
+  E(70,'presta',b.id,{s:sv[3].n,m:sv[3].p||3000,p:PAY[1],cl:''});
+  E(95,'presta',a.id,{s:sv[0].n,m:sv[0].p||2000,p:PAY[0],cl:''});
   E(110,'depense',b.id,{m:1500,o:'Lames de rasoir',p:PAY[0]});
-  E(130,'presta',c.id,{s:sv[4].n,m:5000,p:PAY[0],cl:''});
-  E(150,'presta',a.id,{s:sv[2].n,m:1000,p:PAY[0],cl:''});
+  E(130,'presta',(PRESET.abs?b:c).id,{s:sv[4].n,m:sv[4].p||5000,p:PAY[0],cl:''});
+  E(150,'presta',a.id,{s:sv[2].n,m:sv[2].p||1000,p:PAY[0],cl:''});
   E(160,'sortie','G',{m:2000,o:'Crédit téléphone salon'});
-  if(PRESET.hist){s.staff.forEach(x=>x.c=40);let g=11;const R=n=>(g=(g*16807)%2147483647)%n;for(let d=1;d<=PRESET.hist;d++)s.staff.forEach((x,i)=>{if(R(7)===0)return;E(-1440*d+R(25),'in',x.id,{});E(-1440*d+600+R(60),'out',x.id,{});for(let k=0,n=2+R(5);k<n;k++){const v=sv[R(sv.length)];E(-1440*d+30+R(540),'presta',x.id,{s:v.n,m:v.p,p:PAY[R(5)>2?1:0]})}if(i===0&&d%3===0)E(-1440*d+200,'depense','G',{o:['Électricité','Matériel : lames','Entretien'][R(3)],m:1500+500*R(5),p:PAY[0]})})}
-  s.fid=10;s.par=500;s.stock=[{n:'Gel',p:1000,achat:750,q:6,seuil:2,at:at(0)},{n:'Peigne',p:250,achat:100,q:2,seuil:2,at:at(0)}];
+  if(PRESET.hist){s.staff.forEach(x=>x.c=PRESET.pct||40);let g=11;const R=n=>(g=(g*16807)%2147483647)%n;for(let d=1;d<=PRESET.hist;d++)s.staff.forEach((x,i)=>{if(R(7)===0)return;E(-1440*d+R(25),'in',x.id,{});E(-1440*d+600+R(60),'out',x.id,{});for(let k=0,n=2+R(5);k<n;k++){const v=sv[R(Math.min(ns,10))];E(-1440*d+30+R(540),'presta',x.id,{s:v.n,m:v.p,p:PAY[R(5)>2?1:0]})}if(i===0&&d%3===0)E(-1440*d+200,'depense','G',{o:['Électricité','Matériel : lames','Entretien'][R(3)],m:1500+500*R(5),p:PAY[0]})})}
+  s.fid=PRESET.fid||10;s.par=500;s.stock=PRESET.stock?PRESET.stock.map(p=>({...p,at:at(0)})):[{n:'Gel',p:1000,achat:750,q:6,seuil:2,at:at(0)},{n:'Peigne',p:250,achat:100,q:2,seuil:2,at:at(0)}];
   const am=new Date(Date.now()+2*864e5),D=(id,v)=>s.doc[id]={...v,u:1};s.doc={};
   D('c-76000001',{k:'cli',t:'76000001',nom:'Moussa (exemple)',v:9,dep:21000,der:at(-1500),ok:true,anniv:String(am.getMonth()+1).padStart(2,'0')+'-'+String(am.getDate()).padStart(2,'0')});
   D('c-70000005',{k:'cli',t:'70000005',nom:'Oumar (exemple)',v:6,dep:14000,der:at(-60000),ok:true,note:'Toujours un dégradé bas'});
@@ -1446,7 +1446,7 @@ renderLock=function(){
   $('gLock').style.visibility='';$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
   $('who').innerHTML=A.map(s=>{const p=presence(s.id,today());return `<button data-u="${esc(s.id)}" class="${p.here?'on':''}">${miroir(s.n)}<span class="nm">${esc(s.n)}</span><span class="st">${p.here?'Là depuis '+hm(p.first):p.last?'Parti à '+hm(p.last):'Absent'}</span></button>`}).join('');
   {const l=lienJour(),z=$('qrL');z.dataset.j=SY.on?today():'';z.classList.toggle('hide',!l);document.querySelector('.pan').classList.toggle('q',!!l);if(l&&z.dataset.l!==l){z.dataset.l=l;z.innerHTML=qrSvg(l)+'<span><b>Prends ton service</b>Scanne avec ton téléphone</span>'}}
-  $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${A.slice(0,8).filter((_,i)=>i===0||i===3).map(s=>esc(s.n)+' : '+String(S.staff.indexOf(s)+1).repeat(4)).join(', ')}.</div>`:'';
+  $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${A.slice(0,8).filter((_,i)=>i===0||i===(A.length>3?3:2)).map(s=>esc(s.n)+' : '+String(S.staff.indexOf(s)+1).repeat(4)).join(', ')}.</div>`:'';
 };
 $('qrL').onclick=montreJour;
 setInterval(()=>{if(S&&!$('lock').classList.contains('hide')&&$('qrL').dataset.j!==(SY.on?today():''))renderLock()},15000);
