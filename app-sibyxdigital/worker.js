@@ -33,6 +33,13 @@ async function telOk(env, d) {
   return r;
 }
 
+async function porteOk(env, d) {
+  if (!txt(d.salon, 60) || !txt(d.clef, 200)) throw new Refus("Demande incomplète");
+  const r = await env.DB.prepare("SELECT p.clef, p.b, p.exp, s.fin FROM portes p JOIN salons s ON s.salon = p.salon WHERE p.salon = ?1").bind(d.salon).first();
+  if (!r || r.clef !== await empreinte(d.clef) || r.exp < Date.now() || (r.fin && r.fin < Date.now())) throw new Refus("Ce code n'est plus valable. Scanne celui affiché au salon aujourd'hui.", 403);
+  return r;
+}
+
 const API = {
   // Cahier du salon (tablette et téléphone du gérant)
   async sync(d, env) {
@@ -52,7 +59,9 @@ const API = {
   async salon(d, env) {
     await salonOk(env, d);
     const q = [], s = d.salon, L = (x, n) => { if (x === undefined) return []; if (!Array.isArray(x) || x.length > n) throw new Refus("Envoi incorrect"); return x; };
-    for (const x of L(d.relie, 5)) { if (!txt(x.tel, 40) || !HEX.test(x.clef1 || "")) throw new Refus("Envoi incorrect");
+    for (const x of L(d.relie, 20)) { if (!txt(x.tel, 40) || !HEX.test(x.clef1 || x.jeton || "")) throw new Refus("Envoi incorrect");
+      // relié avec le code du jour : la tablette a déjà vérifié le code du coiffeur, le téléphone est prêt tout de suite
+      if (x.jeton) { q.push(env.DB.prepare("INSERT INTO tels (salon, tel, jeton) VALUES (?1, ?2, ?3) ON CONFLICT (salon, tel) DO NOTHING").bind(s, x.tel, x.jeton)); continue; }
       q.push(env.DB.prepare("INSERT INTO tels (salon, tel, clef1, exp) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (salon, tel) DO NOTHING").bind(s, x.tel, x.clef1, Date.now() + JOUR)); }
     for (const x of L(d.coupe, 50)) { if (!txt(x, 40)) throw new Refus("Envoi incorrect"); q.push(env.DB.prepare("DELETE FROM tels WHERE salon = ?1 AND tel = ?2").bind(s, x)); }
     for (const x of L(d.etats, 60)) { if (!txt(x.tel, 40) || !txt(x.b, 300000)) throw new Refus("Envoi incorrect"); q.push(env.DB.prepare("UPDATE tels SET etat = ?3 WHERE salon = ?1 AND tel = ?2").bind(s, x.tel, x.b)); }
@@ -63,11 +72,16 @@ const API = {
       if (!txt(a.nom, 80) || !e(a.n, 500) || !e(a.min, 3000)) throw new Refus("Envoi incorrect");
       q.push(env.DB.prepare("INSERT INTO attente (salon, d, t) VALUES (?1, ?2, ?3) ON CONFLICT (salon) DO UPDATE SET d = excluded.d, t = excluded.t")
         .bind(s, JSON.stringify({ nom: a.nom, n: a.n, min: a.min, o: h(a.o), f: h(a.f), tel: /^\d{8}$/.test(a.tel || "") ? a.tel : "", bg: c(a.bg), ink: c(a.ink), acc: c(a.acc) }), Date.now())); }
+    if (d.porte) { const p = d.porte; if (!HEX.test(p.clef || "") || !txt(p.b, 200000)) throw new Refus("Envoi incorrect");
+      q.push(env.DB.prepare("INSERT INTO portes (salon, clef, b, exp) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (salon) DO UPDATE SET clef = excluded.clef, b = excluded.b, exp = excluded.exp").bind(s, p.clef, p.b, Date.now() + JOUR),
+        env.DB.prepare("DELETE FROM demandes WHERE salon = ?1 AND t < ?2").bind(s, Date.now() - JOUR)); }
+    for (const x of L(d.reponses, 60)) { if (!txt(x.id, 40) || !txt(x.b, 2000)) throw new Refus("Envoi incorrect"); q.push(env.DB.prepare("UPDATE demandes SET rep = ?3 WHERE salon = ?1 AND id = ?2").bind(s, x.id, x.b)); }
     if (q.length) await env.DB.batch(q);
-    const [b, t] = await env.DB.batch([
+    const [b, t, dm] = await env.DB.batch([
       env.DB.prepare("SELECT tel, id, b FROM boites WHERE salon = ?1 ORDER BY t LIMIT 200").bind(s),
-      env.DB.prepare("SELECT tel, vu, jeton IS NOT NULL AS ok FROM tels WHERE salon = ?1").bind(s)]);
-    return { boites: b.results, tels: t.results };
+      env.DB.prepare("SELECT tel, vu, jeton IS NOT NULL AS ok FROM tels WHERE salon = ?1").bind(s),
+      env.DB.prepare("SELECT id, b FROM demandes WHERE salon = ?1 AND rep IS NULL ORDER BY t LIMIT 30").bind(s)]);
+    return { boites: b.results, tels: t.results, demandes: dm.results };
   },
   // Première ouverture du lien par le coiffeur : le lien s'éteint, le téléphone reçoit sa propre clé
   async activer(d, env) {
@@ -78,6 +92,18 @@ const API = {
     if (!r.meta.changes && await env.DB.prepare("SELECT jeton FROM tels WHERE salon = ?1 AND tel = ?2").bind(d.salon, d.tel).first("jeton") !== j)
       throw new Refus("Ce lien a déjà servi ou il est trop vieux. Demande un nouveau lien au gérant.", 403);
     return { ok: true };
+  },
+  // Code du jour : donne la liste des prénoms (fermée à clé) à celui qui a scanné le code affiché au salon
+  async porte(d, env) { return { b: (await porteOk(env, d)).b }; },
+  // Un coiffeur demande à relier son téléphone ; la tablette vérifie son code à 4 chiffres et répond
+  async demande(d, env) {
+    await porteOk(env, d);
+    if (!txt(d.id, 40) || d.id.length < 20 || !txt(d.b, 3000)) throw new Refus("Demande incomplète");
+    const r = await env.DB.prepare("SELECT rep FROM demandes WHERE salon = ?1 AND id = ?2").bind(d.salon, d.id).first();
+    if (r) return { rep: r.rep };
+    if (await env.DB.prepare("SELECT COUNT(*) n FROM demandes WHERE salon = ?1 AND t > ?2").bind(d.salon, Date.now() - 3600000).first("n") >= 60) throw new Refus("Trop de demandes. Réessaie dans une heure.", 429);
+    await env.DB.prepare("INSERT INTO demandes (salon, id, b, t) VALUES (?1, ?2, ?3, ?4) ON CONFLICT DO NOTHING").bind(d.salon, d.id, d.b, Date.now()).run();
+    return { rep: null };
   },
   async tel(d, env) {
     const r = await telOk(env, d), e = d.envoi;
@@ -100,7 +126,7 @@ const API = {
   // Salon d'essai jetable pour les démonstrations : effacé après 3 jours
   async essai(d, env) {
     const now = Date.now(), vieux = "(SELECT salon FROM salons WHERE fin IS NOT NULL AND fin < ?1)";
-    await env.DB.batch(["rangs", "tels", "boites", "attente"].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE salon IN ${vieux}`).bind(now)));
+    await env.DB.batch(["rangs", "tels", "boites", "attente", "portes", "demandes"].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE salon IN ${vieux}`).bind(now)));
     await env.DB.prepare("DELETE FROM salons WHERE fin IS NOT NULL AND fin < ?1").bind(now).run();
     if (await env.DB.prepare("SELECT COUNT(*) n FROM salons WHERE fin IS NOT NULL").first("n") >= DEMOS) throw new Refus("Trop d'essais en cours. Réessaie demain.", 429);
     const salon = "demo-" + alea(5), jeton = alea(24);

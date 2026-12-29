@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-IXQxXSp3imZsCADeu2+Fd3dWNmJ8dGW24nvrkISPLjA=' 'sha256-Kzcx+p5/p2BzFNKsnXLNac8jxSSdpyiyhOmcpO0MDfU=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-IXQxXSp3imZsCADeu2+Fd3dWNmJ8dGW24nvrkISPLjA=' 'sha256-wl1mGw4jkncn548rwM4D2eaRDEPbfw91kN6z0WrTk5A=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -226,12 +226,19 @@ th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
 
 .enc [data-ps] small{display:block;font-weight:500;font-size:15px;opacity:.8;margin-top:3px;white-space:nowrap}.enc [data-ps] button{padding:10px 8px}
 .corps>#gBody>.grid{align-items:start}
+
+/* Code du jour */
+.qrl{display:flex;align-items:center;gap:16px;width:100%;background:none;color:inherit;padding:0;text-align:left;font-size:16px;font-weight:500;line-height:1.3;margin-top:auto}.qrl>div{margin:0!important;width:168px;max-width:none!important;padding:8px!important;border-radius:18px!important;flex:none}.qrl svg{display:block;width:100%;height:auto}.qrl b{display:block;font:700 23px/1.1 var(--tit);letter-spacing:-.02em;margin-bottom:6px}
+.pan.q .clock{margin-top:22px;padding-top:0;font-size:clamp(52px,6vw,72px)}.pan.q .logo,.pan.q .mono{max-width:96px;max-height:96px}.pan.q .count{display:none}
+.qrg>div{max-width:400px!important}.qrg svg{display:block;width:100%;height:auto}
+@media(max-width:760px){.qrl{grid-column:1/-1;margin-top:16px;border:1.5px solid color-mix(in srgb,var(--panInk) 35%,transparent);border-radius:14px;padding:10px 14px;min-height:56px}.qrl>div{width:62px;padding:4px!important;border-radius:8px!important}.qrl b{font-size:18px;margin:0}.pan.q .logo,.pan.q .mono{max-height:64px}.pan.q .clock{font-size:34px;margin:0}}
+.toast{width:max-content;max-width:88vw}
 </style>
 </head>
 <body>
 
 <section id="lock" class="wrap">
-  <div class="pan"><div id="logoBox"></div><div class="salon" id="salonName"></div><div class="clock" id="clock"></div><div id="today"></div><div id="count"></div><button class="gg" id="gLock" style="visibility:hidden">Espace gérant</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
+  <div class="pan"><div id="logoBox"></div><div class="salon" id="salonName"></div><div class="clock" id="clock"></div><div id="today"></div><div id="count"></div><button class="qrl hide" id="qrL" aria-label="Agrandir le code du jour"></button><button class="gg" id="gLock" style="visibility:hidden">Espace gérant</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
   <div class="sal"><h1>Qui travaille ?</h1><p class="att" id="attL"></p><div class="who" id="who"></div><div id="demoNote"></div><p class="bas"><span id="syLock">Les données restent sur cet appareil.</span> Sauvegarde automatique chaque jour.</p><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
 </section>
 <section id="emp" class="wrap hide">
@@ -1308,6 +1315,31 @@ const telKey=async d=>clefTel[d.key]||(clefTel[d.key]=await crypto.subtle.import
 const appelSalon=(code,b)=>fetch(code.u.replace(/\/$/,'')+'/salon',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({salon:code.s,jeton:code.j,...b})}).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.erreur||'Erreur '+r.status);return d});
 const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return `<div style="background:#fff;padding:12px;border-radius:14px;max-width:300px;margin:12px auto">${q.createSvgTag({cellSize:4,margin:8,scalable:true})}</div>`};
 
+/* ---------- Code du jour ----------
+   Un secret neuf chaque jour, tiré au sort sur la tablette. Il ouvre la journée des coiffeurs et prouve qu'ils sont venus au salon.
+   Il marche même si la tablette n'a pas internet : elle vérifie les arrivées quand elles lui parviennent. */
+const jourDoc=d=>S.doc&&S.doc['j-'+d];
+function codeJour(){
+  const d=today(),o=jourDoc(d);if(o&&o.c)return o;if(!SY.on||SY.mode!=='tablette')return null;
+  const lim=ymd(Date.now()-8*JOUR);for(const k of Object.keys(S.doc||{}))if(k.startsWith('j-')&&k.slice(2)<lim)delete S.doc[k];
+  return put('j-'+d,{k:'jour',c:hexA(16)});
+}
+const lienJour=()=>{const o=codeJour();return o&&SY.on?new URL('./coiffeur.html',location.href).href.split(/[?#]/)[0]+'#J.'+SY.code.s+'.'+today()+'.'+o.c:''};
+const preuve=c=>c.slice(0,16); // la moitié du code suffit à prouver le passage, sans permettre d'ouvrir la porte
+const porteDe=async c=>({clef:await sha('porte:'+c),cle:await crypto.subtle.importKey('raw',new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cle:'+c))),'AES-GCM',false,['encrypt','decrypt'])});
+let vite=0,viteT=null;
+function presse(ms){vite=Math.max(vite,Date.now()+ms);if(viteT)return;viteT=setInterval(()=>{if(Date.now()>vite||!SY.on){clearInterval(viteT);viteT=null;return}if(document.visibilityState!=='hidden')sync()},3000)}
+async function accueille(x,cle){
+  let m;try{m=await unseal(x.b,cle)}catch(e){return null}
+  if(typeof m.k!=='string'||m.k.length!==44||!/^[0-9a-f]{64}$/.test(m.h||''))return null;
+  const dire=async o=>({id:x.id,b:await seal(o,await telKey({key:m.k}))}),s=S.staff.find(y=>y.id===m.s&&y.on);if(!s)return dire({e:'Le gérant doit d\'abord t\'ajouter dans l\'équipe.'});
+  const cl=today()+':'+s.id;SY.ess=Object.fromEntries(Object.entries(SY.ess||{}).filter(([k])=>k.startsWith(today())));
+  if((SY.ess[cl]||0)>=5)return dire({e:'Trop d\'essais aujourd\'hui. Vois avec le gérant.'});
+  const p=String(m.p||'').slice(0,8);if(await hash(p,S.salt)!==s.pin&&await hashAncien(p,S.salt)!==s.pin){SY.ess[cl]=(SY.ess[cl]||0)+1;return dire({e:'Code incorrect. C\'est ton code à 4 chiffres de la tablette.',re:1})}
+  if(telDe(s.id))return dire({e:'Un autre téléphone est déjà relié à ton nom. Demande au gérant de toucher « Couper ».'});
+  const tel=hexA(8);put('t-'+tel,{k:'tel',staff:s.id,key:m.k});(SY.relie=SY.relie||[]).push({tel,jeton:m.h});toast('Téléphone de '+s.n+' relié');return dire({ok:1,t:tel});
+}
+
 function attenteMaintenant(){
   const L=file().length,pres=actifs().filter(s=>presence(s.id,today()).here).length,n=Math.max(1,pres||actifs().length),t=S.theme||{};
   return {nom:(S.name||'Salon').slice(0,80),n:L,min:Math.floor(L/n)*(S.duree||20),o:S.open||'',f:S.ferm||'',tel:S.tel||'',bg:t.bg||'',ink:t.ink||'',acc:t.acc||''};
@@ -1325,7 +1357,8 @@ function noteTel(d,id,m){
   const by=d.staff,base=d.id.slice(2)+'-'+id,now=Date.now(),t=Number.isFinite(m.t)&&m.t>now-60*JOUR&&m.t<now+3e5?Math.min(m.t,now):now,tx=(v,n)=>String(v??'').trim().slice(0,n),mt=v=>Number.isFinite(+v)?Math.max(0,Math.min(1e7,Math.round(+v))):0,pay=PAY.includes(m.p)?m.p:PAY[0];
   const pose=(suf,type,x)=>{const i=base+suf;if(S.ev.some(e=>e.id===i))return;S.ev.push({id:i,t,type,by,via:'tel',...x,u:now});dirty(i)};
   const miens=r=>S.ev.filter(e=>e.by===by&&(e.id===r||e.tk===r||e.id===d.id.slice(2)+'-'+r||e.tk===d.id.slice(2)+'-'+r)&&e.type!=='annul');
-  if(m.k==='in'||m.k==='out')pose('',m.k,{});
+  if(m.k==='in'){const o=jourDoc(ymd(t));pose('','in',{sq:o&&m.q===preuve(o.c)?1:0})}
+  else if(m.k==='out')pose('','out',{});
   else if(m.k==='dep'&&tx(m.o,80)&&mt(m.m)>0)pose('','depense',{o:tx(m.o,80),m:mt(m.m),p:pay});
   else if(m.k==='tk'){
     const q=v=>Math.max(1,Math.min(99,parseInt(v,10)||1)),L=(m.sv||[]).slice(0,20).map(i=>({n:S.services.find(s=>s.id===i.id)?.n||tx(i.n,60),q:q(i.q)})).filter(i=>i.n),P=(m.pr||[]).slice(0,20).map(i=>{const o=(S.stock||[]).find(p=>pidOf(p)===i.id);return o&&{id:i.id,n:o.n,p:+o.p||0,c:+o.achat||0,q:q(i.q)}}).filter(Boolean);
@@ -1345,15 +1378,20 @@ async function telTour(code){
   if(!PRESET.api)return;
   const tab=SY.mode==='tablette',L=docs('tel'),b={},relie=SY.relie||[],coupe=SY.coupe||[];
   for(const d of L){const s=S.staff.find(x=>x.id===d.staff);if(!s||!s.on){jette(d.id);if(!coupe.includes(d.id.slice(2)))coupe.push(d.id.slice(2))}}
-  const V=docs('tel');if(!V.length&&!relie.length&&!coupe.length&&!S.web&&!SY.web&&!(SY.fait||[]).length)return;
-  if(relie.length)b.relie=relie.slice(0,5);if(coupe.length)b.coupe=coupe.slice(0,50);
+  const V=docs('tel');if(!V.length&&!relie.length&&!coupe.length&&!S.web&&!SY.web&&!(SY.fait||[]).length&&!tab)return;
+  if(relie.length)b.relie=relie.slice(0,20);if(coupe.length)b.coupe=coupe.slice(0,50);
   const fait=(SY.fait||[]).slice(0,500);if(fait.length)b.fait=fait;
   const vus={};
   if(tab){
     SY.et=SY.et||{};const E=[];for(const {d,e} of etatsTous(V)){const i=d.id.slice(2),h=await sha(JSON.stringify(e));if(SY.et[i]!==h){E.push({tel:i,b:await seal(e,await telKey(d))});vus[i]=h}}if(E.length)b.etats=E.slice(0,60);
     if(S.web){const a=attenteMaintenant(),j=JSON.stringify(a);if(j!==SY.att||Date.now()-(SY.attT||0)>24e4){b.attente=a;vus.att=j}}else if(SY.web)b.attente=null;
   }
+  let porte=null;const rp=(SY.rep||[]).slice(0,60);
+  if(tab){const o=codeJour();porte=await porteDe(o.c);const t=S.theme||{},e={n:S.name,th:{bg:t.bg||'',ink:t.ink||'',acc:t.acc||'',logo:(t.logo||'').length<120000?t.logo||'':''},st:actifs().map(s=>({id:s.id,n:s.n}))},h=await sha(o.c+JSON.stringify(e));
+    if(SY.po!==h){b.porte={clef:await sha(porte.clef),b:await seal(e,porte.cle)};vus.po=h}if(rp.length)b.reponses=rp}
   const r=await appelSalon(code,b);
+  if(vus.po){SY.po=vus.po;delete vus.po}SY.rep=(SY.rep||[]).filter(x=>!rp.includes(x));
+  let nd=0;if(tab)for(const x of r.demandes||[]){if(rp.some(y=>y.id===x.id)||(SY.rep||[]).some(y=>y.id===x.id))continue;const a=await accueille(x,porte.cle);if(a){(SY.rep=SY.rep||[]).push(a);nd++}}
   if(b.relie)SY.relie=SY.relie.filter(x=>!b.relie.includes(x));if(b.coupe){SY.coupe=coupe.filter(x=>!b.coupe.includes(x))}
   SY.fait=(SY.fait||[]).filter(x=>!fait.includes(x));
   if(b.attente){SY.att=vus.att;SY.attT=Date.now();SY.web=true}else if(b.attente===null){SY.web=false;SY.att=''}
@@ -1364,8 +1402,8 @@ async function telTour(code){
   for(const x of r.boites){if(deja.has(x.tel+'|'+x.id))continue;const doc=S.doc['t-'+x.tel];if(!doc)continue;
     try{noteTel({...doc,id:'t-'+x.tel},x.id,await unseal(x.b,await telKey(doc)))}catch(e){console.warn('note illisible')}
     (SY.fait=SY.fait||[]).push([x.tel,x.id]);n++}
-  if(n){VER++;save();setTimeout(sync,300)}
-  if(n||(av!==JSON.stringify(r.tels)&&tab&&!$('ger').classList.contains('hide')))refresh();
+  if(n||nd){VER++;save();presse(6e4);setTimeout(sync,200)}
+  if(n||nd||(av!==JSON.stringify(r.tels)&&tab&&!$('ger').classList.contains('hide')))refresh();
 }
 
 /* ---------- Écrans du gérant ---------- */
@@ -1374,10 +1412,12 @@ function telCard(){
   if(!PRESET.api)return '';
   if(!SY.on)return `<div class="card" id="cTel"><h3>Téléphones des coiffeurs et attente en ligne</h3>${S.demo?`<p>Essaie avec plusieurs téléphones : cet appareil devient la tablette du salon.</p><button class="pri" data-x="essai">Activer l'essai en ligne</button><p class="mut small">L'essai utilise seulement les données d'exemple. Il s'efface tout seul après 3 jours.</p>`:`<p class="mut">Connecte d'abord ce salon avec la carte « Voir le salon à distance ».</p>`}</div>`;
   const vu=d=>{const r=(SY.tels||[]).find(x=>x.tel===d.id.slice(2));return !r||!r.ok?'Lien envoyé, pas encore ouvert':r.vu?'Relié · vu '+(ymd(r.vu)===today()?'à '+hm(r.vu):'le '+dC(r.vu)):'Relié'};
-  return `<div class="card" id="cTel"><h3>Téléphones des coiffeurs</h3><p class="mut small">Chacun note sur son téléphone, tout arrive ici. Il voit les prix, la file d'attente et ses propres passages. Il ne voit ni la caisse, ni les clients, ni les autres coiffeurs.</p>${actifs().map(s=>{const d=telDe(s.id);return `<div class="li"><span><b>${esc(s.n)}</b><br><span class="mut small">${d?vu(d):'Pas de téléphone'}</span></span>${d?`<button class="dang" data-x="telx:${esc(s.id)}">Couper</button>`:`<button class="pri" data-x="tel:${esc(s.id)}">Relier</button>`}</div>`}).join('')}<p class="mut small">Téléphone perdu ou coiffeur parti ? Touche « Couper » : son téléphone ne reçoit plus rien et n'envoie plus rien.</p></div>
+  const lj=lienJour();return `${lj?`<div class="card" id="cJour"><h3>Le code du jour</h3><p class="mut small">Affiché sur l'accueil de la tablette, il change tout seul chaque jour. Le coiffeur le scanne en arrivant : son arrivée est notée et sa journée s'ouvre sur son téléphone.</p><button class="pri" data-x="qrj">Montrer le code du jour</button></div>`:''}<div class="card" id="cTel"><h3>Téléphones des coiffeurs</h3><p class="mut small">Chacun note sur son téléphone, tout arrive ici. Il voit les prix, la file d'attente et ses propres passages. Il ne voit ni la caisse, ni les clients, ni les autres coiffeurs.</p>${actifs().map(s=>{const d=telDe(s.id);return `<div class="li"><span><b>${esc(s.n)}</b><br><span class="mut small">${d?vu(d):'Pas encore de téléphone'}</span></span>${d?`<button class="dang" data-x="telx:${esc(s.id)}">Couper</button>`:`<button class="ghost" data-x="tel:${esc(s.id)}">Relier à la main</button>`}</div>`}).join('')}<p class="mut small">Téléphone perdu ou coiffeur parti ? Touche « Couper » : son téléphone ne reçoit plus rien et n'envoie plus rien.</p></div>
   <div class="card" id="cAtt"><h3>Attente en ligne</h3><p class="mut small">Tes clients voient de chez eux combien de personnes attendent. Ils ne voient aucun nom et aucun chiffre du salon.</p>${S.web?`<p style="overflow-wrap:anywhere"><b>${esc(lienAttente().replace('https://',''))}</b></p><div class="row"><button class="pri" data-x="attqr">Montrer le code à scanner</button><button data-x="attcop">Copier le lien</button>${waB(waL('','Voir l\'attente chez '+S.name+' avant de venir 💈 '+lienAttente()),'Partager')}<button class="ghost" data-x="attoff">Arrêter</button></div>`:`<button class="pri" data-x="atton">Activer</button>`}<p class="mut small">C'est juste seulement si la file d'attente est tenue à jour et si la tablette a internet.</p></div>`;
 }
+function montreJour(){const l=lienJour();if(!l)return;presse(18e4);dlg(`<h3 style="text-align:center">Prends ton service</h3><p style="text-align:center">Ouvre l'appareil photo de ton téléphone et scanne.</p><div class="qrg">${qrSvg(l)}</div><p class="mut small" style="text-align:center">Code du ${dL(today())}. La première fois, choisis ton prénom et tape ton code à 4 chiffres.</p><button class="ghost" id="tlX" style="width:100%">Fermer</button>`);$('tlX').onclick=close}
 Object.assign(X,{
+  qrj:montreJour,
   async tel(id){if(!isG()||!SY.on)return;const s=S.staff.find(x=>x.id===id);if(!s||telDe(id))return;
     const tel=hexA(8),c=hexA(16),key=b64(crypto.getRandomValues(new Uint8Array(32)));
     dlg('<h3>Un instant…</h3><p class="mut">Je prépare le lien.</p>');
@@ -1390,7 +1430,7 @@ Object.assign(X,{
   attcop(){copy(lienAttente())}, attqr(){dlg(`<h3>Attente en ligne</h3><p>Le client scanne ce code et voit l'attente. Tu peux l'imprimer et le coller sur la porte.</p>${qrSvg(lienAttente())}${document.querySelector('.sib').outerHTML}<button class="ghost" id="tlX">Fermer</button>`);$('tlX').onclick=close},
   async essai(){if(!isG()||!S.demo||SY.on)return;dlg('<h3>Un instant…</h3>');
     try{const r=await fetch(APIU()+'/essai',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.erreur);
-      const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();renderG();toast('Essai en ligne activé')}
+      const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();renderG();presse(12e4);toast('Essai en ligne activé')}
     catch(e){dlg(`<h3>Pas de connexion</h3><p class="mut">${esc(e.message||'Réessaie')}</p><button class="pri" id="tlX">Fermer</button>`);$('tlX').onclick=close}}
 });
 
@@ -1405,8 +1445,11 @@ renderLock=function(){
   $('logoBox').innerHTML=t.logo?`<img class="logo" src="${esc(t.logo)}" alt="Logo ${esc(S.name)}">`:`<div class="mono">${esc((S.name||'S')[0])}</div>`;
   $('gLock').style.visibility='';$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
   $('who').innerHTML=A.map(s=>{const p=presence(s.id,today());return `<button data-u="${esc(s.id)}" class="${p.here?'on':''}">${miroir(s.n)}<span class="nm">${esc(s.n)}</span><span class="st">${p.here?'Là depuis '+hm(p.first):p.last?'Parti à '+hm(p.last):'Absent'}</span></button>`}).join('');
-  $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${esc(A[0]?.n||'Coiffeur')} : 1111.</div>`:'';
+  {const l=lienJour(),z=$('qrL');z.dataset.j=SY.on?today():'';z.classList.toggle('hide',!l);document.querySelector('.pan').classList.toggle('q',!!l);if(l&&z.dataset.l!==l){z.dataset.l=l;z.innerHTML=qrSvg(l)+'<span><b>Prends ton service</b>Scanne avec ton téléphone</span>'}}
+  $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${A.slice(0,8).filter((_,i)=>i===0||i===3).map(s=>esc(s.n)+' : '+String(S.staff.indexOf(s)+1).repeat(4)).join(', ')}.</div>`:'';
 };
+$('qrL').onclick=montreJour;
+setInterval(()=>{if(S&&!$('lock').classList.contains('hide')&&$('qrL').dataset.j!==(SY.on?today():''))renderLock()},15000);
 $('gLock').onclick=()=>!S?0:S.gOld?oldCode():pin('G');
 const GR=[['Chaque jour',['jour','caisse','att','rdv']],['Clients',['clients','off','msg']],['Argent',['bilan','journal','stock']],['Salon',['equipe','tarifs','sauve','regl']]],BAS=['jour','caisse','att','clients'],nomT=k=>TABS.find(t=>t[0]===k)[1];
 const nbT=k=>{const n=k==='att'?file().length:k==='rdv'?docs('rdv').filter(r=>r.date===today()&&r.st==='prevu').length:k==='stock'?bas().length:0;return n?`<span class="nb">${n}</span>`:''};
@@ -1423,13 +1466,13 @@ $('tabs').addEventListener('click',()=>scrollTo(0,0));
 gJour=function(){
   const r=stats(day),E=dayEv(day).filter(e=>!e.cx),flags=dayEv(day).filter(e=>e.flag&&!e.cx),V=E.filter(e=>e.type==='presta'||/^Produit : /.test(e.o||''));
   const hs=V.map(e=>new Date(e.t).getHours()),a=Math.min(9,...hs),b=Math.max(20,...hs),H=[];for(let h=a;h<=b;h++)H.push([h,V.filter(e=>new Date(e.t).getHours()===h).reduce((x,e)=>x+(+e.m||0),0)]);const mh=Math.max(1,...H.map(x=>x[1]));
-  const per=S.staff.map(s=>{const ev=E.filter(e=>e.by===s.id&&e.type==='presta');return {s,nb:ev.length,m:ev.reduce((x,e)=>x+e.m,0),p:presence(s.id,day)}}).sort((x,y)=>y.m-x.m||y.p.here-x.p.here),mx=Math.max(1,...per.map(x=>x.m));
+  const per=S.staff.map(s=>{const ev=E.filter(e=>e.by===s.id&&e.type==='presta');return {s,nb:ev.length,m:ev.reduce((x,e)=>x+e.m,0),p:presence(s.id,day),a:E.filter(e=>e.by===s.id&&e.type==='in').sort((a,b)=>a.t-b.t)[0]}}).sort((x,y)=>y.m-x.m||y.p.here-x.p.here),mx=Math.max(1,...per.map(x=>x.m));
   return `<div class="tete"><h2>${day===today()?'Aujourd\'hui':dL(day)}</h2><input type="date" id="gd" value="${day}" max="${today()}" aria-label="Choisir le jour"></div>${rappelSauv()}${alerteStock()}
   ${flags.length?`<div class="demo" style="margin:0 0 14px"><b>${flags.length} erreur${flags.length>1?'s signalées':' signalée'}</b> par l'équipe. <button data-go="journal">Voir</button></div>`:''}
   <div class="rec"><div><p>Chiffre du jour</p><div class="som">${F(r.ca)}</div><p>${r.nb} passage${r.nb>1?'s':''}${r.ent?`, et ${F(r.ent)} d'autres entrées`:''}</p></div><div class="heu" role="img" aria-label="Argent encaissé heure par heure">${H.map(([h,m])=>`<div class="${m&&m===mh?'mx':''}"><i style="height:${Math.round(m/mh*78)}%"></i><span>${(h-a)%3===0?h+' h':''}</span></div>`).join('')}</div></div>
   <div class="card trois"><div><span class="mut small">Espèces en caisse</span><b class="big">${F(r.attendu)}</b></div><div><span class="mut small">Mobile money</span><b class="big">${F(r.caMob)}</b></div><div><span class="mut small">Dépenses et sorties</span><b class="big">${F(r.dep+r.sor)}</b></div></div>
   <div class="gestes"><button class="pri" id="gPresta">${ic('ciseaux')}Encaisser</button><button id="gProd">Vendre un produit</button><button id="gEnt">Entrée d'argent</button><button id="gSor">Sortie d'argent</button></div>
-  <div class="duo"><div class="card"><h3>L'équipe</h3>${per.map(x=>`<div class="eq">${miroir(x.s.n,x.p.here)}<div><b>${esc(x.s.n)}</b><small>${x.p.first?`Arrivé à ${hm(x.p.first)}${late(x.p.first)?' <span class="tag warn">En retard</span>':''}${x.p.here?'':', parti à '+(x.p.last?hm(x.p.last):'')}`:'Pas pointé'}</small></div><div class="m">${F(x.m)}<small>${x.nb} passage${x.nb>1?'s':''}</small></div><div class="bar"><i style="width:${x.m/mx*100}%"></i></div></div>`).join('')}</div><div>${payCard()}<div class="card mt" style="margin-top:14px"><h3>Reste du jour</h3><div class="big" style="margin:6px 0 14px">${F(r.net)}</div><button class="ghost" id="gWa" style="width:100%">Envoyer le rapport sur WhatsApp</button></div></div></div>`;
+  <div class="duo"><div class="card"><h3>L'équipe</h3>${per.map(x=>`<div class="eq">${miroir(x.s.n,x.p.here)}<div><b>${esc(x.s.n)}</b><small>${x.p.first?`Arrivé à ${hm(x.p.first)}${x.a&&x.a.via?(x.a.sq?' <span class="tag on">code scanné</span>':' <span class="tag warn">sans code</span>'):''}${late(x.p.first)?' <span class="tag warn">En retard</span>':''}${x.p.here?'':', parti à '+(x.p.last?hm(x.p.last):'')}`:'Pas pointé'}</small></div><div class="m">${F(x.m)}<small>${x.nb} passage${x.nb>1?'s':''}</small></div><div class="bar"><i style="width:${x.m/mx*100}%"></i></div></div>`).join('')}</div><div>${payCard()}<div class="card mt" style="margin-top:14px"><h3>Reste du jour</h3><div class="big" style="margin:6px 0 14px">${F(r.net)}</div><button class="ghost" id="gWa" style="width:100%">Envoyer le rapport sur WhatsApp</button></div></div></div>`;
 };
 const rE0=renderE;
 renderE=function(){
