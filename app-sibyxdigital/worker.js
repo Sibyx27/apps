@@ -11,7 +11,7 @@ const PAGE = 200, MAX_ENVOI = 250, MAX_CORPS = 1500000, MAX_ATTENTE_TEL = 1500, 
 const SUR = {
   "strict-transport-security": "max-age=31536000", "x-content-type-options": "nosniff", "x-frame-options": "DENY",
   "referrer-policy": "no-referrer", "cross-origin-opener-policy": "same-origin", "cross-origin-resource-policy": "same-origin",
-  "permissions-policy": "geolocation=(), microphone=(), payment=(), usb=()", "x-robots-tag": "noindex"
+  "permissions-policy": "camera=(self), geolocation=(), microphone=(), payment=(), usb=()", "x-robots-tag": "noindex"
 };
 const hex = u => [...u].map(x => x.toString(16).padStart(2, "0")).join("");
 const empreinte = async t => hex(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t))));
@@ -38,6 +38,16 @@ async function porteOk(env, d) {
   const r = await env.DB.prepare("SELECT p.clef, p.b, p.exp, s.fin FROM portes p JOIN salons s ON s.salon = p.salon WHERE p.salon = ?1").bind(d.salon).first();
   if (!r || r.clef !== await empreinte(d.clef) || r.exp < Date.now() || (r.fin && r.fin < Date.now())) throw new Refus("Ce code n'est plus valable. Scanne celui affiché au salon aujourd'hui.", 403);
   return r;
+}
+
+// Seuls les services d'alerte officiels des téléphones sont permis
+const POUSSE = /^(?:fcm\.googleapis\.com|(?:[a-z0-9-]+\.)*push\.apple\.com|updates\.push\.services\.mozilla\.com|(?:[a-z0-9-]+\.)*notify\.windows\.com)$/;
+const u64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+async function badge(env, aud) {
+  const t = o => u64(new TextEncoder().encode(JSON.stringify(o)));
+  const tete = t({ typ: "JWT", alg: "ES256" }) + "." + t({ aud, exp: Math.floor(Date.now() / 1000) + 43200, sub: "mailto:contact@sibyxdigital.com" });
+  const k = await crypto.subtle.importKey("jwk", JSON.parse(env.VAPID_PRIV), { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  return tete + "." + u64(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, k, new TextEncoder().encode(tete)));
 }
 
 const API = {
@@ -77,11 +87,12 @@ const API = {
         env.DB.prepare("DELETE FROM demandes WHERE salon = ?1 AND t < ?2").bind(s, Date.now() - JOUR)); }
     for (const x of L(d.reponses, 60)) { if (!txt(x.id, 40) || !txt(x.b, 2000)) throw new Refus("Envoi incorrect"); q.push(env.DB.prepare("UPDATE demandes SET rep = ?3 WHERE salon = ?1 AND id = ?2").bind(s, x.id, x.b)); }
     if (q.length) await env.DB.batch(q);
-    const [b, t, dm] = await env.DB.batch([
+    const [b, t, dm, mx] = await env.DB.batch([
       env.DB.prepare("SELECT tel, id, b FROM boites WHERE salon = ?1 ORDER BY t LIMIT 200").bind(s),
       env.DB.prepare("SELECT tel, vu, jeton IS NOT NULL AS ok FROM tels WHERE salon = ?1").bind(s),
-      env.DB.prepare("SELECT id, b FROM demandes WHERE salon = ?1 AND rep IS NULL ORDER BY t LIMIT 30").bind(s)]);
-    return { boites: b.results, tels: t.results, demandes: dm.results };
+      env.DB.prepare("SELECT id, b FROM demandes WHERE salon = ?1 AND rep IS NULL ORDER BY t LIMIT 30").bind(s),
+      env.DB.prepare("SELECT COALESCE(MAX(n), 0) n FROM rangs WHERE salon = ?1").bind(s)]);
+    return { boites: b.results, tels: t.results, demandes: dm.results, n: mx.results[0].n };
   },
   // Première ouverture du lien par le coiffeur : le lien s'éteint, le téléphone reçoit sa propre clé
   async activer(d, env) {
@@ -118,6 +129,33 @@ const API = {
     await env.DB.batch(q);
     return { etat: r.etat };
   },
+  // Relier le téléphone du gérant : un colis fermé à clé, qui s'ouvre une seule fois, pendant 10 minutes
+  async colis(d, env) {
+    await salonOk(env, d);
+    if (!HEX.test(d.id || "") || !txt(d.b, 4000)) throw new Refus("Envoi incorrect");
+    await env.DB.batch([env.DB.prepare("DELETE FROM colis WHERE exp < ?1 OR salon = ?2").bind(Date.now(), d.salon),
+      env.DB.prepare("INSERT INTO colis (id, salon, b, exp) VALUES (?1, ?2, ?3, ?4)").bind(d.id, d.salon, d.b, Date.now() + 600000)]);
+    return { ok: true };
+  },
+  async ouvrir(d, env) {
+    if (!txt(d.c, 100)) throw new Refus("Demande incomplète");
+    const r = await env.DB.prepare("DELETE FROM colis WHERE id = ?1 AND exp > ?2 RETURNING b").bind(await empreinte(d.c), Date.now()).first();
+    if (!r) throw new Refus("Ce code a déjà servi ou il est trop vieux. Affiche un nouveau code sur la tablette.", 403);
+    return r;
+  },
+  // Alertes sur le téléphone du gérant. Le message arrive déjà fermé à clé pour SON téléphone : ce service le transmet sans pouvoir le lire.
+  async vapid(d, env) { return { k: env.VAPID_PUB }; },
+  async pousser(d, env) {
+    if (d.tel) await telOk(env, d); else await salonOk(env, d);
+    if (!Array.isArray(d.m) || d.m.length > 12) throw new Refus("Envoi incorrect");
+    const res = await Promise.all(d.m.map(async x => {
+      let u; try { u = new URL(x.e); } catch { return 0; }
+      if (u.protocol !== "https:" || u.port || !POUSSE.test(u.hostname) || !txt(x.b, 5600)) return 0;
+      const corps = Uint8Array.from(atob(x.b), c => c.charCodeAt(0));
+      try { return (await fetch(u, { method: "POST", redirect: "manual", body: corps, headers: { "content-type": "application/octet-stream", "content-encoding": "aes128gcm", ttl: "43200", urgency: "high", authorization: `vapid t=${await badge(env, u.origin)}, k=${env.VAPID_PUB}` } })).status; } catch { return 0; }
+    }));
+    return { res };
+  },
   async attente(d, env) {
     if (!txt(d.salon, 60)) throw new Refus("Demande incomplète");
     const r = await env.DB.prepare("SELECT a.d, a.t FROM attente a JOIN salons s ON s.salon = a.salon WHERE a.salon = ?1 AND (s.fin IS NULL OR s.fin > ?2)").bind(d.salon, Date.now()).first();
@@ -126,7 +164,7 @@ const API = {
   // Salon d'essai jetable pour les démonstrations : effacé après 3 jours
   async essai(d, env) {
     const now = Date.now(), vieux = "(SELECT salon FROM salons WHERE fin IS NOT NULL AND fin < ?1)";
-    await env.DB.batch(["rangs", "tels", "boites", "attente", "portes", "demandes"].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE salon IN ${vieux}`).bind(now)));
+    await env.DB.batch(["rangs", "tels", "boites", "attente", "portes", "demandes", "colis"].map(t => env.DB.prepare(`DELETE FROM ${t} WHERE salon IN ${vieux}`).bind(now)));
     await env.DB.prepare("DELETE FROM salons WHERE fin IS NOT NULL AND fin < ?1").bind(now).run();
     if (await env.DB.prepare("SELECT COUNT(*) n FROM salons WHERE fin IS NOT NULL").first("n") >= DEMOS) throw new Refus("Trop d'essais en cours. Réessaie demain.", 429);
     const salon = "demo-" + alea(5), jeton = alea(24);
@@ -140,7 +178,7 @@ async function api(nom, req, env) {
   const o = req.headers.get("origin");
   if (o !== (env.ORIGINE || SITE)) return rep({ erreur: "Origine refusée" }, 403);
   const ip = req.headers.get("cf-connecting-ip") || "local";
-  const lim = nom === "essai" ? env.LIM_ESSAI : nom === "activer" ? env.LIM_CLEF : env.LIM;
+  const lim = nom === "essai" ? env.LIM_ESSAI : nom === "activer" || nom === "ouvrir" ? env.LIM_CLEF : env.LIM;
   if (lim && !(await lim.limit({ key: nom + ip })).success) return rep({ erreur: "Trop de demandes. Attends une minute." }, 429);
   try {
     if (+(req.headers.get("content-length") || 0) > MAX_CORPS) throw new Refus("Envoi trop gros", 413);
