@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YaebPDDreCTbMdiBBVeNcKoclO1kQqpUKsdJzM3lkE8=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-vau9K4IDytc3fX2kOE+OGaISfsDY2TKQnb2EiDmFtcc=' 'sha256-wfstZ6IPrB6Z/H/tnuCcunPtJpBHZcF/cO1DVyTbA98=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YaebPDDreCTbMdiBBVeNcKoclO1kQqpUKsdJzM3lkE8=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-vau9K4IDytc3fX2kOE+OGaISfsDY2TKQnb2EiDmFtcc=' 'sha256-N9/2XDe3vWMnZY1EXwxAyBLhQzGW2CpK6TL5aj6j04k=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -284,7 +284,7 @@ th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
    Tout reste dans le navigateur de l'appareil (localStorage).
    Rien n'est envoyé à SIBYX ni ailleurs.
    ========================================================= */
-const PRESET={...(window.SALON||{}),old:null,api:1};
+const PRESET={...(window.SALON||{}),old:{"k": "bbs3:", "app": "bbs"},api:1};
 const K='sibyx-salon-'+(PRESET.slug||'2027'), BAK=K+'-bak-';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1683,11 +1683,13 @@ function accueilReel(){
   if(!S.demo||$('acc'))return;const z=document.createElement('section');z.id='acc';const ios=IOS&&!INSTALLE();
   z.innerHTML=`<div class="ac">${PRESET.theme?.logo?`<img class="logo" src="${esc(PRESET.theme.logo)}" alt="">`:''}<h1>${esc(PRESET.name)}</h1>
   <div class="card" id="acI"><h3>Mets l'appli sur ton écran d'accueil</h3><p class="mut">Elle s'ouvre ensuite comme une vraie appli, même sans internet.</p><button id="acB">Mettre sur l'écran d'accueil</button></div>
-  ${ios?'<p class="mut">Ouvre ensuite l\'appli avec sa nouvelle icône pour reprendre tes données.</p>':`<div class="card"><h3>Reprends tes données</h3><p class="mut">Choisis le fichier de sauvegarde de ton appli actuelle. Rien n'est effacé dans l'ancienne.</p><label for="acF">Fichier de sauvegarde</label><input type="file" id="acF" accept=".json,application/json,text/plain"><label for="acM">Mot de passe du fichier</label><input type="password" id="acM" autocomplete="off"><div class="err" id="acE" style="text-align:left"></div><button class="pri" id="acG">Reprendre mes données</button></div>`}
+  ${ios?'<p class="mut">Ouvre ensuite l\'appli avec sa nouvelle icône pour reprendre tes données.</p>':`<div class="card"><h3>Reprends tes données</h3><p class="mut">Choisis le fichier de sauvegarde de l'ancienne appli. Il peut venir d'une autre tablette. Rien n'est effacé dans l'ancienne.</p><label for="acF">Fichier de sauvegarde</label><input type="file" id="acF" accept=".json,application/json,text/plain"><label for="acM">Mot de passe du fichier</label><input type="password" id="acM" autocomplete="off"><div class="err" id="acE" style="text-align:left"></div><button class="pri" id="acG">Reprendre mes données</button></div>`}
   <p class="mut small">C'est le téléphone du gérant ? Scanne plutôt le code affiché sur la tablette : Réglages, puis « Relier mon téléphone ».</p>${document.querySelector('.sib').outerHTML}</div>`;
   document.body.appendChild(z);$('acB').onclick=installe;poseInstalle();if(ios)return;
   $('acG').onclick=async()=>{const f=$('acF').files[0],er=$('acE');if(!f){er.textContent='Choisis le fichier de sauvegarde';return}er.textContent='';$('acG').disabled=true;
-    let o;try{o=await ouvrirFichier(await f.text(),$('acM').value);if(o.S.demo)throw new Error('Ce fichier contient seulement des données d\'exemple')}catch(e){er.textContent=e.message;$('acG').disabled=false;return}
+    const txt=await f.text();
+    if(ancienFmt(txt)){try{await repriseFichier(txt,$('acM').value);applySimple();z.remove();lock();poseInstalle();bilanReel('Tes données sont là','Tape une seule fois ton ancien code gérant, puis choisis le nouveau. Les codes provisoires des coiffeurs sont dans « Équipe et pointage ».');ligneReel()}catch(e){er.textContent=e instanceof SyntaxError?'Fichier illisible':e.message;$('acG').disabled=false}return}
+    let o;try{o=await ouvrirFichier(txt,$('acM').value);if(o.S.demo)throw new Error('Ce fichier contient seulement des données d\'exemple')}catch(e){er.textContent=e.message;$('acG').disabled=false;return}
     $('acG').disabled=false;const n=o.S.ev.filter(e=>!e.cx),T=n.map(e=>e.t).filter(Number.isFinite),cl=Object.entries(o.S.doc||{}).filter(([i,d])=>i.startsWith('c-')&&!d.x).length,q=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
     const mx=T.reduce((a,b)=>Math.max(a,b),0),mn=T.reduce((a,b)=>Math.min(a,b),Infinity);
     dlg(`<h3>Voici ce que j'ai trouvé</h3><table><tbody><tr><td>Équipe</td><td class="n">${esc(o.S.staff.filter(s=>s.on).map(s=>s.n).join(', '))||'—'}</td></tr><tr><td>Opérations</td><td class="n">${o.S.ev.length.toLocaleString('fr-FR')}</td></tr><tr><td>Clients</td><td class="n">${cl}</td></tr><tr><td>Services</td><td class="n">${o.S.services.length}</td></tr><tr><td>Photos</td><td class="n">${(o.photos||[]).length}</td></tr>${T.length?`<tr><td>Première note</td><td class="n">${q(mn)}</td></tr><tr><td>Dernière note</td><td class="n">${q(mx)} à ${hm(mx)}</td></tr>`:''}</tbody></table><p class="mut small">Compare avec l'ancienne appli. S'il manque les notes d'aujourd'hui, refais une sauvegarde dans l'ancienne appli.</p><div class="row"><button class="pri" id="acO">C'est bon, tout reprendre</button><button class="ghost" id="acN">Annuler</button></div>`);
@@ -1707,6 +1709,36 @@ async function ligneReel(){
   const code={u:APIU(),s:a.s,j:a.j},kb=crypto.getRandomValues(new Uint8Array(32));KEY=await crypto.subtle.importKey('raw',kb,'AES-GCM',true,['encrypt','decrypt']);
   SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(kb),cur:0,d:[],all:true,cs:''};save();saveSY();syStart();renderLock();
 }
+/* ---------- Réunir les données d'une autre tablette ---------- */
+const ancienFmt=t=>{try{const o=JSON.parse(t);return o.app!=='sibyx-2027'&&!!(o.chiffre||o.data)}catch(e){return false}};
+function bilanReel(t,m){dlg(`<h3>${t}</h3><table><tbody><tr><td>Équipe</td><td class="n">${esc(actifs().map(s=>s.n).join(', '))||'—'}</td></tr><tr><td>Opérations</td><td class="n">${S.ev.length.toLocaleString('fr-FR')}</td></tr><tr><td>Clients</td><td class="n">${docs('cli').length}</td></tr></tbody></table><p class="mut">${m}</p><button class="pri" id="rpOk" style="width:100%">D'accord</button>`);$('rpOk').onclick=close}
+// Même prénom sur les deux tablettes : une seule personne
+function memesNoms(av){for(const s of S.staff.filter(x=>!av.has(x.id))){const m=S.staff.find(x=>av.has(x.id)&&x.n.trim().toLowerCase()===s.n.trim().toLowerCase());if(!m)continue;
+  for(const e of S.ev)if(e.by===s.id){e.by=m.id;e.u=Date.now();dirty(e.id)}S.staff=S.staff.filter(x=>x!==s);if(S.codes)delete S.codes[s.id]}save()}
+async function reunir(o){
+  const A=o.S;if(A.demo)throw new Error('Ce fichier contient seulement des données d\'exemple');
+  localStorage.setItem(BAK+'avant-reunion',JSON.stringify(S));
+  const now=Date.now(),av=S.ev.length,nrm=x=>String(x||'').trim().toLowerCase(),lien={},used=new Set(S.staff.map(s=>s.pin));S.codes=S.codes||{};S.doc=S.doc||{};
+  for(const s of A.staff){let m=S.staff.find(x=>x.id===s.id)||S.staff.find(x=>nrm(x.n)===nrm(s.n));
+    if(!m){m={...s};if(A.salt!==S.salt){let p;do{p=codeHasard();m.pin=await hash(p,S.salt)}while(used.has(m.pin)||m.pin===S.gPin);if(m.on)S.codes[m.id]=p}used.add(m.pin);S.staff.push(m)}lien[s.id]=m.id}
+  const ids=new Map(S.ev.map(e=>[e.id,e])),ouv=new Set(S.ev.filter(e=>e.type==='caisse_ouv'||e.type==='caisse_clo').map(e=>e.type+ymd(e.t)));
+  for(const e of A.ev){const x=ids.get(e.id);if(x){if((e.u||e.t)>(x.u||x.t)){Object.assign(x,e,{by:lien[e.by]||e.by});dirty(x.id)}continue}
+    if(ouv.has(e.type+ymd(e.t)))continue; // une seule ouverture et une seule clôture par jour
+    const n={...e,by:lien[e.by]||e.by,u:now};S.ev.push(n);dirty(n.id)}
+  A.doc=A.doc||{};for(const [t,v] of Object.entries(A.cli||{}))A.doc['c-'+t]=A.doc['c-'+t]||{...v,k:'cli',t,u:1};for(const {id,...v} of A.rdvs||[])A.doc['r-'+id]=A.doc['r-'+id]||{...v,k:'rdv',u:1};
+  for(const [id,d] of Object.entries(A.doc||{})){if(/^(t|j|n)-/.test(id))continue;const x=S.doc[id];if(!x||(d.u||0)>(x.u||0)){S.doc[id]={...d};dirty('D/'+id)}}
+  for(const v of A.services)if(!S.services.some(x=>nrm(x.n)===nrm(v.n)))S.services.push({...v});
+  for(const v of A.stock||[]){S.stock=S.stock||[];if(!S.stock.some(x=>nrm(x.n)===nrm(v.n)))S.stock.push({...v})}
+  S.cfgU=now;migre();await phPose(o.photos);save();if(SY.on)sync();return S.ev.length-av;
+}
+repriseCard=()=>`<div class="card" id="cReu"><h3>4. Ajouter les données d'une autre tablette</h3><p>Sur l'autre tablette, fais la sauvegarde et envoie le fichier ici. Ce qui est déjà noté reste. Rien n'est compté deux fois.</p>
+  <label for="rpF">Fichier de l'autre tablette</label><input type="file" id="rpF" accept=".json,.txt,application/json,text/plain"><label for="rpM">Mot de passe de ce fichier</label><input type="password" id="rpM" autocomplete="off"><div class="err" id="rpE" style="text-align:left"></div><button id="rpFi">Ajouter ces données</button></div>`;
+bindReprise=on=>{
+  on('rpFi',async()=>{const f=$('rpF').files[0],er=$('rpE');if(!f){er.textContent='Choisis le fichier';return}er.textContent='';$('rpFi').disabled=true;
+    try{const t=await f.text(),md=$('rpM').value;let n;if(ancienFmt(t)){const av=new Set(S.staff.map(x=>x.id));n=(await repriseFichier(t,md)).ev;memesNoms(av)}else n=await reunir(await ouvrirFichier(t,md));renderG();bilanReel('Données ajoutées',`${n} opération${n>1?'s':''} ajoutée${n>1?'s':''}. Voici le total du salon.`)}
+    catch(e){er.textContent=e instanceof SyntaxError?'Fichier illisible':e.message;$('rpFi').disabled=false}});
+  if($('cq')){drawClients();$('cq').oninput=drawClients}
+};
 
 /* ---------- Compléter la reprise de l'ancienne appli ---------- */
 function reprisePlus(d){
