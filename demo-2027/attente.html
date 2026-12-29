@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WdsXCh2ASpeIfF1WPgXNb0GmddK50YnEDxw/2o4NDTg='; style-src 'unsafe-inline'; img-src data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>L'attente au salon</title>
+<meta property="og:title" content="L'attente au salon">
+<meta property="og:description" content="Regardez combien de personnes attendent avant de venir.">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(/demo/polices/manrope-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:"Instrument Serif";font-display:swap;src:url(/demo/polices/instrument-serif-latin-400-normal.woff2) format('woff2')}
+:root{--bg:#fff;--ink:#141414;--acc:#141414;--ai:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:18px/1.5 Manrope,system-ui,sans-serif;padding:24px;text-align:center}
+main{width:min(460px,100%)}h1{font:400 clamp(32px,9vw,44px)/1.05 "Instrument Serif",Georgia,serif;margin:0 0 28px}
+.n{font-size:clamp(110px,38vw,170px);font-weight:800;line-height:.95;letter-spacing:-.04em}.l{font-size:22px;font-weight:700;margin:6px 0 0}.m{font-size:22px;margin:22px 0 0;padding:16px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:18px}
+.t{font-size:15px;opacity:.75;margin-top:22px}a{display:block;margin-top:18px;background:var(--acc);color:var(--ai);text-decoration:none;font-weight:700;padding:15px;border-radius:14px}
+</style>
+</head>
+<body><main id="a" aria-live="polite"><p>Un instant…</p></main>
+<script>
+(()=>{'use strict';
+const A=document.getElementById('a'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),salon=location.pathname.split('/').pop();
+const lum=h=>{const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(n>>16)+.7152*f(n>>8&255)+.0722*f(n&255)};
+const bko=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Bamako'});
+const duree=m=>m<60?`environ ${m} min`:`environ ${Math.floor(m/60)} h${m%60?' '+String(m%60).padStart(2,'0'):''}`;
+async function go(){
+  let d;try{const r=await fetch('/api/attente',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({salon})});if(!r.ok)throw 0;d=await r.json()}catch(e){if(!A.querySelector('.n'))A.innerHTML='<h1>Pas de connexion</h1><p>Vérifiez votre internet. La page réessaie toute seule.</p>';else{const t=A.querySelector('.t');if(t)t.textContent='Pas de connexion : ce chiffre n\'est peut-être plus juste.'}return}
+  if(d.vide){A.innerHTML='<h1>Attente non affichée</h1><p>Ce salon n\'affiche pas son attente en ce moment.</p>';return}
+  const s=document.documentElement.style;if(d.bg){s.setProperty('--bg',d.bg);const i=d.ink||(lum(d.bg)>.45?'#141414':'#ffffff'),c=d.acc||i;s.setProperty('--ink',i);s.setProperty('--acc',c);s.setProperty('--ai',lum(c)>.45?'#141414':'#ffffff')}
+  document.title='Attente · '+d.nom;const h=bko(d.h),ferme=d.o&&d.f&&(d.o<d.f?h<d.o||h>=d.f:h<d.o&&h>=d.f),vieux=d.h-d.t>9e5,tel=d.tel?`<a href="tel:+223${esc(d.tel)}">Appeler le salon</a>`:'';
+  A.innerHTML=`<h1>${esc(d.nom)}</h1>`+(ferme?`<p class="l">Le salon est fermé.</p><p>Ouverture à ${esc(d.o.replace(':',' h '))}.</p>${tel}`:vieux?`<p class="l">Attente inconnue pour le moment.</p><p>Le salon n'a pas donné de nouvelles depuis ${esc(bko(d.t))}. ${d.tel?'Appelez avant de venir.':''}</p>${tel}`:
+   `<div class="n">${d.n}</div><p class="l">${d.n===0?'Personne n\'attend':d.n===1?'personne attend':'personnes attendent'}</p><p class="m">${d.min?'Votre tour : <b>'+duree(d.min)+'</b>':'<b>Vous pouvez venir maintenant</b>'}</p><p class="t">Vu à ${esc(bko(d.t))}. C'est une estimation : elle ne réserve pas votre place.</p>${tel}`);
+}
+go();setInterval(()=>{if(document.visibilityState==='visible')go()},30000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')go()});
+})();
+</script></body></html>
