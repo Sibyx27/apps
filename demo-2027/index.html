@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-tmXxf3YobM6qlZCeUrIVNd4KENbS18P4mTA6FrnFjW8=' 'sha256-QpJBOMoE1bo0sSFwrZ5dlp8faL3bw/x980AjHye7LDQ=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RKUBky3SJttCHxci5MCOJFv0CSJKZ/Bfw5SDeAsmFYE=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-tmXxf3YobM6qlZCeUrIVNd4KENbS18P4mTA6FrnFjW8=' 'sha256-Ulg56WJa8udUfYFRPzxjIsLAW0dIxvU7Kirvddebje0=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -118,6 +118,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 summary{cursor:pointer;font-weight:700;padding:10px 0}
 .simple .chips button{min-height:68px;font-size:20px;padding:12px 20px}.simple .acts button{font-size:24px}
 </style>
+<style>.sib{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;padding:12px 0;color:inherit;text-decoration:none;text-align:left;font:14px/1.3 Manrope,Figtree,system-ui,sans-serif;background:none;width:fit-content}.sib b{display:block;font:600 16px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.06em}.sib svg{flex:none}</style>
 </head>
 <body>
 
@@ -131,7 +132,8 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
     <div class="who" id="who"></div>
     <div id="demoNote"></div>
   </div>
-  <p class="mut small" style="text-align:center;margin-top:22px"><span id="syLock">Les données restent sur cet appareil.</span> Sauvegarde automatique chaque jour. · Outil SIBYX</p>
+  <p class="mut small" style="text-align:center;margin-top:22px"><span id="syLock">Les données restent sur cet appareil.</span> Sauvegarde automatique chaque jour.</p>
+  <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
 </section>
 
 <!-- ESPACE EMPLOYÉ -->
@@ -153,6 +155,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
     <p class="mut small">Une erreur ? Touche la ligne puis « Signaler ». Tu peux aussi ajouter le client oublié.</p>
   </div>
   </div>
+  <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
 </section>
 
 <!-- ESPACE GÉRANT -->
@@ -161,6 +164,7 @@ summary{cursor:pointer;font-weight:700;padding:10px 0}
   <p class="small mut" id="syG" style="margin:6px 0 0"></p>
   <div class="tabs" id="tabs"></div>
   <div id="gBody"></div>
+  <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
 </section>
 
 <script>window.SALON={"slug": "demo", "hist": 60, "name": "Votre salon", "theme": {"bg": "#ffffff", "ink": "#12263a", "acc": "#c2571a", "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9Ijk2IiBmaWxsPSIjMTIyNjNhIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSI4NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjMDc4IiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIxMDAiIHk9Ijk0IiBmb250LWZhbWlseT0iTWFucm9wZSxBcmlhbCxzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iODAwIiBmb250LXNpemU9IjM0IiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5WT1RSRTwvdGV4dD48dGV4dCB4PSIxMDAiIHk9IjEzMiIgZm9udC1mYW1pbHk9Ik1hbnJvcGUsQXJpYWwsc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIzNCIgZmlsbD0iI2YyYzA3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TE9HTzwvdGV4dD48L3N2Zz4="}, "staff": ["Ali", "Bakary", "Cheick", "Issa", "Karim", "Modibo", "Oumar", "Sékou"], "services": [["Coupe simple", 1000], ["Dégradé", 2000], ["Coupe enfant", 500], ["Contours", 300], ["Barbe", 1000], ["Coupe + barbe", 2500], ["Tresses", 5000], ["Locks (entretien)", 7500], ["Soins du visage", 2000]]};</script>
@@ -1299,7 +1303,7 @@ Object.assign(X,{
     dlg(`<h3>Téléphone de ${esc(s.n)}</h3><p>Ouvre l'appareil photo du téléphone de ${esc(s.n)} et scanne ce code.</p>${qrSvg(l)}<p class="mut small">Ce lien marche une seule fois, pendant 24 heures. Ne le donne qu'à ${esc(s.n)}.</p><div class="row">${waB(waL('','Ton accès pour noter tes passages chez '+S.name+'. Il marche une seule fois, sur ton téléphone : '+l),'Envoyer par WhatsApp')}<button class="ghost" id="tlX">Fermer</button></div>`);$('tlX').onclick=close},
   telx(id){if(!isG())return;const d=telDe(id);if(d)ask('Couper le téléphone de '+esc(who(id))+' ? Ce qu\'il a déjà envoyé reste noté.',()=>{jette(d.id);SY.coupe=[...(SY.coupe||[]),d.id.slice(2)];saveSY();sync();renderG();toast('Téléphone coupé')},'Couper')},
   atton(){if(!isG())return;S.web=true;save();sync().then(rr)}, attoff(){if(!isG())return;S.web=false;save();sync().then(rr)},
-  attcop(){copy(lienAttente())}, attqr(){dlg(`<h3>Attente en ligne</h3><p>Le client scanne ce code et voit l'attente. Tu peux l'imprimer et le coller sur la porte.</p>${qrSvg(lienAttente())}<button class="ghost" id="tlX">Fermer</button>`);$('tlX').onclick=close},
+  attcop(){copy(lienAttente())}, attqr(){dlg(`<h3>Attente en ligne</h3><p>Le client scanne ce code et voit l'attente. Tu peux l'imprimer et le coller sur la porte.</p>${qrSvg(lienAttente())}${document.querySelector('.sib').outerHTML}<button class="ghost" id="tlX">Fermer</button>`);$('tlX').onclick=close},
   async essai(){if(!isG()||!S.demo||SY.on)return;dlg('<h3>Un instant…</h3>');
     try{const r=await fetch(APIU()+'/essai',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.erreur);
       const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();renderG();toast('Essai en ligne activé')}
