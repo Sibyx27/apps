@@ -1,6 +1,6 @@
 // Démo SIBYX — mode hors connexion. Changer le numéro à chaque mise à jour.
 const PREFIXE = "demo-2027-";
-const RESERVE = PREFIXE + "v15";
+const RESERVE = PREFIXE + "v16";
 const FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./coiffeur.html", "./balila.html", "./thiam.html", "./premium.html", "./coiffeur.webmanifest", "./icone-192.png", "./icone-512.png",
   "./polices/instrument-serif-latin-400-normal.woff2", "./polices/instrument-serif-latin-400-italic.woff2", "./polices/manrope-latin-wght-normal.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(RESERVE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oiw0g3x7S0kenOS6rIiYFCpCcXXBR9kY0FH8X7bOzLg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-ayYs5hQcJRXRbjD6hs8yveFXOuICzdtFFSrhh/JNHzo=' 'sha256-jra2KPQUvr+tuHNUrxfmH2rdOVnc6TmGLfF+qyqHG3g=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oiw0g3x7S0kenOS6rIiYFCpCcXXBR9kY0FH8X7bOzLg=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-ayYs5hQcJRXRbjD6hs8yveFXOuICzdtFFSrhh/JNHzo=' 'sha256-9lXgRfBZ++yNOEc94uKhCnWnyxLD++UfrHkqnBkY2Q8=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -233,6 +233,7 @@ th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
 .qrg>div{max-width:400px!important}.qrg svg{display:block;width:100%;height:auto}
 @media(max-width:760px){.qrl{grid-column:1/-1;margin-top:16px;border:1.5px solid color-mix(in srgb,var(--panInk) 35%,transparent);border-radius:14px;padding:10px 14px;min-height:56px}.qrl>div{width:62px;padding:4px!important;border-radius:8px!important}.qrl b{font-size:18px;margin:0}.pan.q .logo,.pan.q .mono{max-height:64px}.pan.q .clock{font-size:34px;margin:0}}
 .toast{width:max-content;max-width:88vw}
+.qrl .esq{display:block;width:100%;border:1.5px solid color-mix(in srgb,var(--panInk) 40%,transparent);border-radius:16px;padding:16px 18px}.pan:not(.q) .qrl{margin-top:18px}@media(max-width:760px){.qrl .esq{border:0;padding:0}}
 </style>
 </head>
 <body>
@@ -1428,11 +1429,18 @@ Object.assign(X,{
   telx(id){if(!isG())return;const d=telDe(id);if(d)ask('Couper le téléphone de '+esc(who(id))+' ? Ce qu\'il a déjà envoyé reste noté.',()=>{jette(d.id);SY.coupe=[...(SY.coupe||[]),d.id.slice(2)];saveSY();sync();renderG();toast('Téléphone coupé')},'Couper')},
   atton(){if(!isG())return;S.web=true;save();sync().then(rr)}, attoff(){if(!isG())return;S.web=false;save();sync().then(rr)},
   attcop(){copy(lienAttente())}, attqr(){dlg(`<h3>Attente en ligne</h3><p>Le client scanne ce code et voit l'attente. Tu peux l'imprimer et le coller sur la porte.</p>${qrSvg(lienAttente())}${document.querySelector('.sib').outerHTML}<button class="ghost" id="tlX">Fermer</button>`);$('tlX').onclick=close},
-  async essai(){if(!isG()||!S.demo||SY.on)return;dlg('<h3>Un instant…</h3>');
-    try{const r=await fetch(APIU()+'/essai',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.erreur);
-      const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();renderG();presse(12e4);toast('Essai en ligne activé')}
-    catch(e){dlg(`<h3>Pas de connexion</h3><p class="mut">${esc(e.message||'Réessaie')}</p><button class="pri" id="tlX">Fermer</button>`);$('tlX').onclick=close}}
+  async essai(){if(isG()&&await lanceEssai())toast('Essai en ligne activé')}
 });
+
+/* Démo : montre le code du jour en un geste, ou avec l'adresse …#code */
+async function lanceEssai(){if(!S.demo||SY.on)return false;dlg('<h3>Un instant…</h3>');
+    try{const r=await fetch(APIU()+'/essai',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}),d=await r.json();if(!r.ok)throw new Error(d.erreur);
+      const code={u:APIU(),s:d.salon,j:d.jeton},k=await deriveKey('demonstration',code.s);KEY=k;SY={on:true,mode:'tablette',code,raw:b64u(code),k:b64(await crypto.subtle.exportKey('raw',k)),cur:0,d:[],all:true,cs:''};S.web=true;save();saveSY();close();syStart();$('ger').classList.contains('hide')?renderLock():renderG();presse(12e4);return true}
+    catch(e){dlg(`<h3>Pas de connexion</h3><p class="mut">${esc(e.message||'Réessaie')}</p><button class="pri" id="tlX">Fermer</button>`);$('tlX').onclick=close;return false}}
+async function codeDirect(){
+  if(S.demo&&SY.on)try{await appelSalon(SY.code,{})}catch(e){if(/refusé/.test(e.message)){SY={on:false};saveSY()}} // essai de plus de 3 jours : on recommence
+  if(SY.on||await lanceEssai())montreJour();
+}
 
 /* ---------- Habillage premium : mêmes fonctions, nouveaux écrans ---------- */
 const PIC={jour:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',caisse:'M3 8h18v12H3zM6 8V4h12v4M8 13h8M8 16h4',att:'M8 11a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM2.5 20c0-3.5 2.4-5.5 5.5-5.5s5.500 2 5.500 5.500M16 11a2.800 2.800 0 100-5.600M17 14.600c2.700.300 4.500 2.300 4.500 5.400',rdv:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',clients:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7',off:'M3 12V4h8l10 10-8 7zM7.500 8.500h.01',msg:'M4 5h16v11H10l-5 4v-4H4z',bilan:'M4 20V10M10 20V4M16 20v-7M21 20H3',journal:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',stock:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',equipe:'M6 4h12v9a6 6 0 01-12 0zM9 21h6',tarifs:'M4 7h10M4 12h16M4 17h7M18 5v4M15 15v4',sauve:'M12 3v11M8 10l4 4 4-4M4 16v4h16v-4',regl:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM9 19.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',plus:'M5 12h.01M12 12h.01M19 12h.01',ciseaux:'M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.300 8L20 19M8.300 16L20 5'};
@@ -1445,10 +1453,10 @@ renderLock=function(){
   $('logoBox').innerHTML=t.logo?`<img class="logo" src="${esc(t.logo)}" alt="Logo ${esc(S.name)}">`:`<div class="mono">${esc((S.name||'S')[0])}</div>`;
   $('gLock').style.visibility='';$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
   $('who').innerHTML=A.map(s=>{const p=presence(s.id,today());return `<button data-u="${esc(s.id)}" class="${p.here?'on':''}">${miroir(s.n)}<span class="nm">${esc(s.n)}</span><span class="st">${p.here?'Là depuis '+hm(p.first):p.last?'Parti à '+hm(p.last):'Absent'}</span></button>`}).join('');
-  {const l=lienJour(),z=$('qrL');z.dataset.j=SY.on?today():'';z.classList.toggle('hide',!l);document.querySelector('.pan').classList.toggle('q',!!l);if(l&&z.dataset.l!==l){z.dataset.l=l;z.innerHTML=qrSvg(l)+'<span><b>Prends ton service</b>Scanne avec ton téléphone</span>'}}
+  {const l=lienJour(),z=$('qrL');z.dataset.j=SY.on?today():'';const es=!l&&S.demo&&PRESET.api;z.classList.toggle('hide',!l&&!es);if(es&&z.dataset.l!=='es'){z.dataset.l='es';z.innerHTML='<span class="esq"><b>Code du jour</b>Touche ici pour l\'afficher</span>'}document.querySelector('.pan').classList.toggle('q',!!l);if(l&&z.dataset.l!==l){z.dataset.l=l;z.innerHTML=qrSvg(l)+'<span><b>Prends ton service</b>Scanne avec ton téléphone</span>'}}
   $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${A.slice(0,8).filter((_,i)=>i===0||i===(A.length>3?3:2)).map(s=>esc(s.n)+' : '+String(S.staff.indexOf(s)+1).repeat(4)).join(', ')}.</div>`:'';
 };
-$('qrL').onclick=montreJour;
+$('qrL').onclick=()=>SY.on?montreJour():codeDirect();
 setInterval(()=>{if(S&&!$('lock').classList.contains('hide')&&$('qrL').dataset.j!==(SY.on?today():''))renderLock()},15000);
 $('gLock').onclick=()=>!S?0:S.gOld?oldCode():pin('G');
 const GR=[['Chaque jour',['jour','caisse','att','rdv']],['Clients',['clients','off','msg']],['Argent',['bilan','journal','stock']],['Salon',['equipe','tarifs','sauve','regl']]],BAS=['jour','caisse','att','clients'],nomT=k=>TABS.find(t=>t[0]===k)[1];
@@ -1518,7 +1526,7 @@ function reprisePlus(d){
   S=load();try{const b=await co('readonly',s=>s.get('etat'));if(b&&Array.isArray(b.ev)&&(b.sv||0)>(S?.sv||0))S=b}catch(e){}await listeCop();
   if(!S||!Array.isArray(S.ev)){S=await seed();save()}
   if(PRESET.theme&&!(S.theme&&S.theme.bg)){S.theme={...PRESET.theme,...(S.theme||{})};save()}
-  tick();renderLock();syStart();
+  tick();renderLock();syStart();if(location.hash==='#code'){history.replaceState(null,'',location.pathname);codeDirect()}
   // Premier démarrage sur la tablette du salon : les anciennes données arrivent toutes seules
   migre();applySimple();
   if(S.old&&!S.old.c2&&SY.mode!=='voir'){const d=oldLocal();if(d)try{reprisePlus(d);toast('Clients, offres et stock complétés')}catch(e){toast('Complément impossible : '+e.message)}}
