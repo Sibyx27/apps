@@ -5,7 +5,7 @@
 //  4. montre au public une seule chose : combien de personnes attendent.
 const SITE = "https://app.sibyxdigital.com";
 const SOURCE = "https://sibyx27.github.io/apps/";
-const SALONS = { demo: "demo-2027" };                 // adresse publique -> dossier
+const SALONS = { demo: "demo-2027", balila: "balila-app" };                 // adresse publique -> dossier
 const FICHIER = /^(?:polices\/)?[a-z0-9.-]{1,80}\.(?:html|js|png|woff2|webmanifest)$/;
 const PAGE = 200, MAX_ENVOI = 250, MAX_CORPS = 1500000, MAX_ATTENTE_TEL = 1500, DEMOS = 40, JOUR = 86400000;
 const SUR = {
