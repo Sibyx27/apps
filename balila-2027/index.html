@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-uv1f6AyTCYrAxSluuUeHGQ7i447Br1izeqgXlFuirSU=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-pjpnig0d76ZYZSpXr6qVrBttUFpyBLf5qTXbOmTFNoE=' 'sha256-zqEraP8jCLjTE+jJ5jiDkvaUc20KNcpeoH11ZTDoeYk=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src https://sibyx-distance.sibyx.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -231,6 +231,7 @@ async function seed(){
   E(130,'presta',c.id,{s:sv[4].n,m:5000,p:PAY[0],cl:''});
   E(150,'presta',a.id,{s:sv[2].n,m:1000,p:PAY[0],cl:''});
   E(160,'sortie','G',{m:2000,o:'Crédit téléphone salon'});
+  if(PRESET.hist){s.staff.forEach(x=>x.c=40);let g=11;const R=n=>(g=(g*16807)%2147483647)%n;for(let d=1;d<=PRESET.hist;d++)s.staff.forEach((x,i)=>{if(R(7)===0)return;E(-1440*d+R(25),'in',x.id,{});E(-1440*d+600+R(60),'out',x.id,{});for(let k=0,n=2+R(5);k<n;k++){const v=sv[R(sv.length)];E(-1440*d+30+R(540),'presta',x.id,{s:v.n,m:v.p,p:PAY[R(5)>2?1:0]})}if(i===0&&d%3===0)E(-1440*d+200,'depense','G',{o:['Électricité','Matériel : lames','Entretien'][R(3)],m:1500+500*R(5),p:PAY[0]})})}
   s.fid=10;s.par=500;s.stock=[{n:'Gel',p:1000,achat:750,q:6,seuil:2,at:at(0)},{n:'Peigne',p:250,achat:100,q:2,seuil:2,at:at(0)}];
   const am=new Date(Date.now()+2*864e5),D=(id,v)=>s.doc[id]={...v,u:1};s.doc={};
   D('c-76000001',{k:'cli',t:'76000001',nom:'Moussa (exemple)',v:9,dep:21000,der:at(-1500),ok:true,anniv:String(am.getMonth()+1).padStart(2,'0')+'-'+String(am.getDate()).padStart(2,'0')});
@@ -742,7 +743,7 @@ async function cleFichier(mdp,sel){const b=await crypto.subtle.importKey('raw',n
 async function phTout(){try{const db=await phOld();return await new Promise(ok=>{const r=db.transaction('p').objectStore('p').getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>ok([])})}catch(e){return []}}
 async function phPose(l){try{const db=await phOld(),st=db.transaction('p','readwrite').objectStore('p');for(const p of l||[])if(p&&p.id&&String(p.data).startsWith('data:image/jpeg;base64,'))st.put(p)}catch(e){}}
 async function fermer(mdp){const sel=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await cleFichier(mdp,sel);
-  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({S,photos:OLD?await phTout():[]})));
+  const c=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(JSON.stringify({S,photos:await phTout()})));
   return JSON.stringify({app:'sibyx-2027',salon:PRESET.slug||'',v:1,date:Date.now(),sel:b64(sel),iv:b64(iv),donnees:b64(c)})}
 async function ouvrirFichier(txt,mdp){
   let o;try{o=JSON.parse(txt)}catch(e){throw new Error('Fichier illisible')}
@@ -832,7 +833,7 @@ async function repriseData(d){
   save();
   return {ev:news.length,cli:docs('cli').length};
 }
-const phOld=()=>new Promise((ok,ko)=>{const r=indexedDB.open('bbs-photos',1);r.onupgradeneeded=()=>{r.result.createObjectStore('p',{keyPath:'id'}).createIndex('tel','tel')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const phOld=()=>new Promise((ok,ko)=>{const r=indexedDB.open(OLD?'bbs-photos':K+'-photos',1);r.onupgradeneeded=()=>{r.result.createObjectStore('p',{keyPath:'id'}).createIndex('tel','tel')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
 async function repriseFichier(txt,mdp){
   const o=JSON.parse(txt);let x=o;
   if(o.app&&o.app!==OLD.app)throw new Error('Ce fichier vient d\'un autre salon');
