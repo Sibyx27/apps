@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QtE3X1a0tJqa7Jh+RTwUV93Doj29DSgBf4VVH0gY70Q='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4xhyjJdcGb81xq7pjJxXRUzyJUtpvl1XIWDyZ+K1W+g='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -260,7 +260,7 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,[data-e]');if(!t||!$('app').contains(t))return;const d=t.dataset;
   if(d.v){vue=d.v;dessine();return}if(err==='coupe')return;
   if(d.a==='tk')ticket({});
-  if(d.a==='in'||d.a==='out'){if(note({k:d.a,...(d.a==='in'&&P.jp&&P.jp.j===ymd(Date.now())?{q:P.jp.p}:{})}))toast(d.a==='in'?'Arrivée notée à '+hm(Date.now()):'Départ noté. Bonne soirée !');dessine()}
+  if(d.a==='in'||d.a==='out'){if(note({k:d.a}))toast(d.a==='in'?'Arrivée notée à '+hm(Date.now()):'Départ noté. Bonne soirée !');dessine()}
   if(d.a==='dep')depense();
   if(d.a==='qadd'){const n=$('qn').value.trim().slice(0,60);if(!n){toast('Écris le prénom');return}$('qn').value='';note({k:'q',nom:n});dessine()}
   if(d.p){note({k:'qs',id:d.p});dessine()}
@@ -296,9 +296,9 @@ let porte=null;
 const hexd=u=>[...new Uint8Array(u)].map(x=>x.toString(16).padStart(2,'0')).join(''),dig=t=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)),alea=n=>hexd(crypto.getRandomValues(new Uint8Array(n)));
 const miroir=(n,on)=>`<span class="mir ${on?'on':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="60" cy="60" r="46"/><circle class="a" cx="60" cy="60" r="60" transform="rotate(-90 60 60)" pathLength="377"/></svg><b>${esc((n||'?')[0])}</b></span>`;
 async function scanne(h){
-  const [,sal,j,c]=h.match(/^#J\.([a-z0-9-]{1,60})\.(\d{4}-\d\d-\d\d)\.([0-9a-f]{32})$/)||[];if(!c)return;
+  const [,sal,j,c,q]=h.match(/^#J\.([a-z0-9-]{1,60})\.(\d{4}-\d\d-\d\d)\.([0-9a-f]{32})(?:\.(\d{6,12}\.[0-9a-f]{16}))?$/)||[];if(!c)return;
   if(j!==ymd(Date.now())){porte={err:'Ce code est celui d\'un autre jour. Scanne celui affiché au salon aujourd\'hui.'};return}
-  const jp={j,p:c.slice(0,16)};
+  const jp={j,p:q||''};
   if(P&&P.s===sal&&P.etat&&err!=='coupe'){
     // Téléphone déjà relié : un scan suffit, même sans internet
     P.jp=jp;garde();const L=jour().filter(e=>e.type==='in'||e.type==='out').sort((a,b)=>a.t-b.t),d=L[L.length-1];

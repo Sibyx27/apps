@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eFBeqADztRiuzLNe8lbD56FQ86HIQE/eNuZG1YcjPHo=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-0NLY62Oiy6DKque6P+3SEtDvc9/q+7wpCA4J8GxDrVQ=' 'sha256-9lXgRfBZ++yNOEc94uKhCnWnyxLD++UfrHkqnBkY2Q8=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eFBeqADztRiuzLNe8lbD56FQ86HIQE/eNuZG1YcjPHo=' 'sha256-NlIPViALwvNXrUbl8O/kOrXWVcQzqr8tRsN7x5eIDMk=' 'sha256-0NLY62Oiy6DKque6P+3SEtDvc9/q+7wpCA4J8GxDrVQ=' 'sha256-mgRpb8YH1rm3M/kICtNHSonLPpQKQN4yLvba+CcBLkE=' 'sha256-juTVtNFoJ8sLtVAD+4Q4mlF3i76+k+wx+A3+GfOeG5I='; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(./polices/instrument-serif-latin-400-italic.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url(./polices/manrope-latin-wght-normal.woff2) format('woff2')}</style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -234,6 +234,17 @@ th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
 @media(max-width:760px){.qrl{grid-column:1/-1;margin-top:16px;border:1.5px solid color-mix(in srgb,var(--panInk) 35%,transparent);border-radius:14px;padding:10px 14px;min-height:56px}.qrl>div{width:62px;padding:4px!important;border-radius:8px!important}.qrl b{font-size:18px;margin:0}.pan.q .logo,.pan.q .mono{max-height:64px}.pan.q .clock{font-size:34px;margin:0}}
 .toast{width:max-content;max-width:88vw}
 .qrl .esq{display:block;width:100%;border:1.5px solid color-mix(in srgb,var(--panInk) 40%,transparent);border-radius:16px;padding:16px 18px}.pan:not(.q) .qrl{margin-top:18px}@media(max-width:760px){.qrl .esq{border:0;padding:0}}
+
+/* Alertes en direct */
+.rt{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}#cloche{position:relative;background:none;color:inherit;width:46px;height:46px;min-height:46px;padding:0;display:grid;place-items:center;flex:none}#cloche .nb,.gg .nb{background:var(--amp);color:#1b1503;font-size:14px;font-weight:700;min-width:24px;padding:2px 7px;border-radius:99px}#cloche .nb{position:absolute;top:0;right:-4px;font-size:12px;min-width:20px;padding:1px 5px}
+@media(max-width:900px){.rt{flex:1;align-items:center}}
+#alr{position:fixed;z-index:40;top:max(16px,env(safe-area-inset-top));right:16px;width:min(420px,calc(100vw - 32px));display:grid;gap:10px}
+.al{display:flex;align-items:center;gap:16px;background:var(--surf);color:var(--ink);border-radius:20px;padding:14px 18px;box-shadow:0 14px 40px rgba(8,18,34,.34);--m:54px;animation:alr .28s ease-out;cursor:pointer}.al b,.ald b{display:block;font:700 19px/1.2 var(--tit);letter-spacing:-.01em}.al span:last-child{color:var(--mut);font-size:15px}.al b{color:var(--ink);margin-bottom:2px}.al .mir,.ald .mir{flex:none}
+.al.mal{background:var(--badBg)}.al.mal b,.al.mal span:last-child{color:var(--bad)}
+@keyframes alr{from{transform:translateX(40px);opacity:0}}
+.ald{display:flex;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);--m:46px}.ald small{display:block;color:var(--mut);font-size:15px;margin-top:2px}.ald .fl{color:var(--bad)}.ald b{font-size:17px}
+.tag.bad{background:var(--badBg);color:var(--bad)}
+@media(min-width:901px){.rail .rt{position:sticky;top:-24px;margin-top:-24px;padding-top:24px;background:var(--pan);z-index:1;flex:none}}
 </style>
 </head>
 <body>
@@ -254,7 +265,7 @@ th{font-size:14px}td{padding:13px 8px}tr:last-child td{border-bottom:0}
   <div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div>
 </section>
 <section id="ger" class="wrap hide">
-  <aside class="rail"><span class="brand bn"></span><nav class="tabs" id="tabs"></nav><button class="ghost" id="gOut">Fermer</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></aside>
+  <aside class="rail"><div class="rt"><span class="brand bn"></span><button id="cloche" aria-label="En direct : ce que fait l’équipe"></button></div><nav class="tabs" id="tabs"></nav><button class="ghost" id="gOut">Fermer</button><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></aside>
   <div class="corps"><p class="small mut" id="syG" style="margin:0 0 6px"></p><div id="gBody"></div><div class="sib"><svg viewBox="0 0 200 200" width="34" height="34" aria-hidden="true"><rect width="200" height="200" rx="26" fill="#0E2240"/><path d="M55 145V100Q55 60 100 60 145 60 145 100V145" stroke="#B8893C" stroke-width="5" fill="none" stroke-linecap="round"/><text x="100" y="130" text-anchor="middle" font-family="Lora,Garamond,Georgia,serif" font-size="82" font-weight="600" fill="#B8893C">S</text></svg><span><b>SIBYX</b>Intelligence Digitale · sibyxdigital.com</span></div></div>
   <nav class="barre" id="barre"></nav>
 </section>
@@ -758,7 +769,7 @@ async function sync(){
     const items=[];for(const r of rows){try{items.push({id:r.id,v:await unseal(r.b,k)})}catch(e){}}
     SY.cur=cur;
     const ch=merge(items);
-    await telTour(code);SY.last=Date.now();SY.err=null;save();saveSY();
+    await telTour(code);nouveautes();SY.last=Date.now();SY.err=null;save();saveSY();
     if(ch)refresh();
   }catch(e){SY.err=e.message||'Erreur';saveSY()}
   busy=false;syShow();
@@ -1321,12 +1332,26 @@ const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return `<div style="
    Il marche même si la tablette n'a pas internet : elle vérifie les arrivées quand elles lui parviennent. */
 const jourDoc=d=>S.doc&&S.doc['j-'+d];
 function codeJour(){
-  const d=today(),o=jourDoc(d);if(o&&o.c)return o;if(!SY.on||SY.mode!=='tablette')return null;
+  const d=today(),o=jourDoc(d);if(o&&o.c&&o.v)return o;if(!SY.on||SY.mode!=='tablette')return null;
   const lim=ymd(Date.now()-8*JOUR);for(const k of Object.keys(S.doc||{}))if(k.startsWith('j-')&&k.slice(2)<lim)delete S.doc[k];
-  return put('j-'+d,{k:'jour',c:hexA(16)});
+  return put('j-'+d,{k:'jour',c:o&&o.c||hexA(16),v:hexA(16)});
 }
-const lienJour=()=>{const o=codeJour();return o&&SY.on?new URL('./coiffeur.html',location.href).href.split(/[?#]/)[0]+'#J.'+SY.code.s+'.'+today()+'.'+o.c:''};
-const preuve=c=>c.slice(0,16); // la moitié du code suffit à prouver le passage, sans permettre d'ouvrir la porte
+/* Le code affiché porte un tampon qui change toutes les 2 minutes. Le secret du tampon (v) ne quitte jamais les appareils du salon :
+   une photo envoyée à un collègue ne vaut donc plus rien quelques minutes après. Tout se calcule sans internet. */
+const PAS=12e4,tampon=async(v,s)=>(await sha('vif:'+v+':'+s)).slice(0,16);
+let VIF=null;
+async function majVif(){
+  const o=SY.on&&codeJour();if(!o||!o.v){VIF=null;return}
+  const s=Math.floor(Date.now()/PAS);if(VIF&&VIF.s===s&&VIF.c===o.c)return;const g=await tampon(o.v,s);
+  VIF={s,c:o.c,l:new URL('./coiffeur.html',location.href).href.split(/[?#]/)[0]+'#J.'+SY.code.s+'.'+today()+'.'+o.c+'.'+s+'.'+g};
+  if(!$('lock').classList.contains('hide'))renderLock();if($('qjG'))$('qjG').innerHTML=qrSvg(VIF.l);
+}
+setInterval(()=>{if(S&&document.visibilityState!=='hidden')majVif()},5000);
+const lienJour=()=>{const o=SY.on&&codeJour();if(o&&VIF&&VIF.c===o.c)return VIF.l;if(o)majVif();return ''};
+async function vraiCode(m,t){ // 1 = scanné sur place, 2 = vieux code (photo ?), 0 = sans code
+  const o=jourDoc(ymd(t)),[s,g]=String(m.q||'').split('.');if(!o||!o.v||!/^\d{6,12}$/.test(s)||g!==await tampon(o.v,+s))return 0;
+  return Math.abs(t-(+s+.5)*PAS)<=6e5?1:2;
+}
 const porteDe=async c=>({clef:await sha('porte:'+c),cle:await crypto.subtle.importKey('raw',new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cle:'+c))),'AES-GCM',false,['encrypt','decrypt'])});
 let vite=0,viteT=null;
 function presse(ms){vite=Math.max(vite,Date.now()+ms);if(viteT)return;viteT=setInterval(()=>{if(Date.now()>vite||!SY.on){clearInterval(viteT);viteT=null;return}if(document.visibilityState!=='hidden')sync()},3000)}
@@ -1336,9 +1361,9 @@ async function accueille(x,cle){
   const dire=async o=>({id:x.id,b:await seal(o,await telKey({key:m.k}))}),s=S.staff.find(y=>y.id===m.s&&y.on);if(!s)return dire({e:'Le gérant doit d\'abord t\'ajouter dans l\'équipe.'});
   const cl=today()+':'+s.id;SY.ess=Object.fromEntries(Object.entries(SY.ess||{}).filter(([k])=>k.startsWith(today())));
   if((SY.ess[cl]||0)>=5)return dire({e:'Trop d\'essais aujourd\'hui. Vois avec le gérant.'});
-  const p=String(m.p||'').slice(0,8);if(await hash(p,S.salt)!==s.pin&&await hashAncien(p,S.salt)!==s.pin){SY.ess[cl]=(SY.ess[cl]||0)+1;return dire({e:'Code incorrect. C\'est ton code à 4 chiffres de la tablette.',re:1})}
+  const p=String(m.p||'').slice(0,8);if(await hash(p,S.salt)!==s.pin&&await hashAncien(p,S.salt)!==s.pin){SY.ess[cl]=(SY.ess[cl]||0)+1;if(SY.ess[cl]===3||SY.ess[cl]===5)alerte({t:SY.ess[cl]+' codes faux pour '+s.n,s:'Quelqu\'un essaie de relier un téléphone à son nom.',c:'mal',n:s.n,priv:1});return dire({e:'Code incorrect. C\'est ton code à 4 chiffres de la tablette.',re:1})}
   if(telDe(s.id))return dire({e:'Un autre téléphone est déjà relié à ton nom. Demande au gérant de toucher « Couper ».'});
-  const tel=hexA(8);put('t-'+tel,{k:'tel',staff:s.id,key:m.k});(SY.relie=SY.relie||[]).push({tel,jeton:m.h});toast('Téléphone de '+s.n+' relié');return dire({ok:1,t:tel});
+  const tel=hexA(8);put('t-'+tel,{k:'tel',staff:s.id,key:m.k});(SY.relie=SY.relie||[]).push({tel,jeton:m.h});alerte({t:'Nouveau téléphone relié : '+s.n,s:'Ce n\'est pas lui ? Réglages, puis Couper.',c:'info',n:s.n,priv:1});return dire({ok:1,t:tel});
 }
 
 function attenteMaintenant(){
@@ -1358,7 +1383,7 @@ function noteTel(d,id,m){
   const by=d.staff,base=d.id.slice(2)+'-'+id,now=Date.now(),t=Number.isFinite(m.t)&&m.t>now-60*JOUR&&m.t<now+3e5?Math.min(m.t,now):now,tx=(v,n)=>String(v??'').trim().slice(0,n),mt=v=>Number.isFinite(+v)?Math.max(0,Math.min(1e7,Math.round(+v))):0,pay=PAY.includes(m.p)?m.p:PAY[0];
   const pose=(suf,type,x)=>{const i=base+suf;if(S.ev.some(e=>e.id===i))return;S.ev.push({id:i,t,type,by,via:'tel',...x,u:now});dirty(i)};
   const miens=r=>S.ev.filter(e=>e.by===by&&(e.id===r||e.tk===r||e.id===d.id.slice(2)+'-'+r||e.tk===d.id.slice(2)+'-'+r)&&e.type!=='annul');
-  if(m.k==='in'){const o=jourDoc(ymd(t));pose('','in',{sq:o&&m.q===preuve(o.c)?1:0})}
+  if(m.k==='in')pose('','in',{sq:m.v})
   else if(m.k==='out')pose('','out',{});
   else if(m.k==='dep'&&tx(m.o,80)&&mt(m.m)>0)pose('','depense',{o:tx(m.o,80),m:mt(m.m),p:pay});
   else if(m.k==='tk'){
@@ -1401,7 +1426,7 @@ async function telTour(code){
   // Les notes sont effacées du serveur seulement au tour suivant, une fois bien rangées dans le cahier du salon.
   const deja=new Set([...(SY.fait||[]),...fait].map(x=>x.join('|')));let n=0;
   for(const x of r.boites){if(deja.has(x.tel+'|'+x.id))continue;const doc=S.doc['t-'+x.tel];if(!doc)continue;
-    try{noteTel({...doc,id:'t-'+x.tel},x.id,await unseal(x.b,await telKey(doc)))}catch(e){console.warn('note illisible')}
+    try{{const m=await unseal(x.b,await telKey(doc));m.v=m.k==='in'?await vraiCode(m,Number.isFinite(m.t)?m.t:Date.now()):0;noteTel({...doc,id:'t-'+x.tel},x.id,m)}}catch(e){console.warn('note illisible')}
     (SY.fait=SY.fait||[]).push([x.tel,x.id]);n++}
   if(n||nd){VER++;save();presse(6e4);setTimeout(sync,200)}
   if(n||nd||(av!==JSON.stringify(r.tels)&&tab&&!$('ger').classList.contains('hide')))refresh();
@@ -1413,10 +1438,10 @@ function telCard(){
   if(!PRESET.api)return '';
   if(!SY.on)return `<div class="card" id="cTel"><h3>Téléphones des coiffeurs et attente en ligne</h3>${S.demo?`<p>Essaie avec plusieurs téléphones : cet appareil devient la tablette du salon.</p><button class="pri" data-x="essai">Activer l'essai en ligne</button><p class="mut small">L'essai utilise seulement les données d'exemple. Il s'efface tout seul après 3 jours.</p>`:`<p class="mut">Connecte d'abord ce salon avec la carte « Voir le salon à distance ».</p>`}</div>`;
   const vu=d=>{const r=(SY.tels||[]).find(x=>x.tel===d.id.slice(2));return !r||!r.ok?'Lien envoyé, pas encore ouvert':r.vu?'Relié · vu '+(ymd(r.vu)===today()?'à '+hm(r.vu):'le '+dC(r.vu)):'Relié'};
-  const lj=lienJour();return `${lj?`<div class="card" id="cJour"><h3>Le code du jour</h3><p class="mut small">Affiché sur l'accueil de la tablette, il change tout seul chaque jour. Le coiffeur le scanne en arrivant : son arrivée est notée et sa journée s'ouvre sur son téléphone.</p><button class="pri" data-x="qrj">Montrer le code du jour</button></div>`:''}<div class="card" id="cTel"><h3>Téléphones des coiffeurs</h3><p class="mut small">Chacun note sur son téléphone, tout arrive ici. Il voit les prix, la file d'attente et ses propres passages. Il ne voit ni la caisse, ni les clients, ni les autres coiffeurs.</p>${actifs().map(s=>{const d=telDe(s.id);return `<div class="li"><span><b>${esc(s.n)}</b><br><span class="mut small">${d?vu(d):'Pas encore de téléphone'}</span></span>${d?`<button class="dang" data-x="telx:${esc(s.id)}">Couper</button>`:`<button class="ghost" data-x="tel:${esc(s.id)}">Relier à la main</button>`}</div>`}).join('')}<p class="mut small">Téléphone perdu ou coiffeur parti ? Touche « Couper » : son téléphone ne reçoit plus rien et n'envoie plus rien.</p></div>
+  const lj=SY.on&&codeJour();return `${lj?`<div class="card" id="cJour"><h3>Le code du jour</h3><p class="mut small">Affiché sur l'accueil de la tablette, il change tout seul : une photo envoyée à un collègue ne marche plus après quelques minutes. Le coiffeur le scanne en arrivant : son arrivée est notée et sa journée s'ouvre sur son téléphone.</p><button class="pri" data-x="qrj">Montrer le code du jour</button></div>`:''}<div class="card" id="cTel"><h3>Téléphones des coiffeurs</h3><p class="mut small">Chacun note sur son téléphone, tout arrive ici. Il voit les prix, la file d'attente et ses propres passages. Il ne voit ni la caisse, ni les clients, ni les autres coiffeurs.</p>${actifs().map(s=>{const d=telDe(s.id);return `<div class="li"><span><b>${esc(s.n)}</b><br><span class="mut small">${d?vu(d):'Pas encore de téléphone'}</span></span>${d?`<button class="dang" data-x="telx:${esc(s.id)}">Couper</button>`:`<button class="ghost" data-x="tel:${esc(s.id)}">Relier à la main</button>`}</div>`}).join('')}<p class="mut small">Téléphone perdu ou coiffeur parti ? Touche « Couper » : son téléphone ne reçoit plus rien et n'envoie plus rien.</p></div>
   <div class="card" id="cAtt"><h3>Attente en ligne</h3><p class="mut small">Tes clients voient de chez eux combien de personnes attendent. Ils ne voient aucun nom et aucun chiffre du salon.</p>${S.web?`<p style="overflow-wrap:anywhere"><b>${esc(lienAttente().replace('https://',''))}</b></p><div class="row"><button class="pri" data-x="attqr">Montrer le code à scanner</button><button data-x="attcop">Copier le lien</button>${waB(waL('','Voir l\'attente chez '+S.name+' avant de venir 💈 '+lienAttente()),'Partager')}<button class="ghost" data-x="attoff">Arrêter</button></div>`:`<button class="pri" data-x="atton">Activer</button>`}<p class="mut small">C'est juste seulement si la file d'attente est tenue à jour et si la tablette a internet.</p></div>`;
 }
-function montreJour(){const l=lienJour();if(!l)return;presse(18e4);dlg(`<h3 style="text-align:center">Prends ton service</h3><p style="text-align:center">Ouvre l'appareil photo de ton téléphone et scanne.</p><div class="qrg">${qrSvg(l)}</div><p class="mut small" style="text-align:center">Code du ${dL(today())}. La première fois, choisis ton prénom et tape ton code à 4 chiffres.</p><button class="ghost" id="tlX" style="width:100%">Fermer</button>`);$('tlX').onclick=close}
+async function montreJour(){await majVif();const l=lienJour();if(!l)return;presse(18e4);dlg(`<h3 style="text-align:center">Prends ton service</h3><p style="text-align:center">Ouvre l'appareil photo de ton téléphone et scanne.</p><div class="qrg" id="qjG">${qrSvg(l)}</div><p class="mut small" style="text-align:center">Code du ${dL(today())}. La première fois, choisis ton prénom et tape ton code à 4 chiffres.</p><button class="ghost" id="tlX" style="width:100%">Fermer</button>`);$('tlX').onclick=close}
 Object.assign(X,{
   qrj:montreJour,
   async tel(id){if(!isG()||!SY.on)return;const s=S.staff.find(x=>x.id===id);if(!s||telDe(id))return;
@@ -1442,8 +1467,42 @@ async function codeDirect(){
   if(SY.on||await lanceEssai())montreJour();
 }
 
+/* ---------- Alertes en direct ----------
+   Sur la tablette : ce qui vient des téléphones. Sur le téléphone du gérant : tout ce que fait l'équipe.
+   À l'accueil, tout le monde regarde : on n'y montre jamais un montant. */
+let VUS=null;const CVU=K+'-vu',CSON=K+'-son';
+const lis=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ecris=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let AC=null;addEventListener('pointerdown',()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.state==='suspended'&&AC.resume()}catch(e){}},{passive:true});
+function sonne(){if(lis(CSON)==='non'||!AC||AC.state!=='running')return;[[660,0],[880,.14]].forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+d;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.45)})}
+const suivi=e=>e.by!=='G'&&['in','out','presta','entree','depense'].includes(e.type)&&(SY.mode==='voir'||e.via==='tel');
+function direct(){ // les nouveautés du jour, un ticket = une ligne
+  const L=[],tk={};for(const e of dayEv(today())){if(!suivi(e))continue;if(e.tk){const k=tk[e.tk];if(k){k.m+=e.cx?0:+e.m||0;k.what+=', '+(e.s||String(e.o||'').replace(/^Produit : /,''));continue}}const x={id:e.tk||e.id,t:e.t,u:e.u||e.t,by:e.by,type:e.type,m:e.cx?0:+e.m||0,cx:e.cx,flag:e.flag,sq:e.sq,via:e.via,what:e.s||String(e.o||'').replace(/^Produit : /,'')};if(e.tk)tk[e.tk]=x;L.push(x)}
+  return L.sort((a,b)=>b.t-a.t);
+}
+const code3=x=>x.via!=='tel'?'':x.sq===1?', code scanné':x.sq===2?', avec un vieux code':', sans scanner le code';
+function phrase(x){const n=who(x.by);return x.type==='in'?{t:n+' vient d\'arriver',s:'À '+hm(x.t)+code3(x)+(late(x.t)?', en retard':''),c:x.sq===2?'mal':x.via==='tel'&&!x.sq?'att':'ok'}
+  :x.type==='out'?{t:n+' a fini sa journée',s:'À '+hm(x.t),c:'info'}
+  :x.type==='depense'?{t:n+' a noté une dépense : '+F(x.m),s:x.what,c:'att',priv:1}
+  :{t:x.cx?n+' a annulé un passage':n+' a encaissé '+F(x.m),s:x.what,c:x.cx?'att':'ok',priv:1}}
+const nonLus=()=>{const v=+lis(CVU)||0;return SY.on?direct().filter(x=>x.u>v).length:0};
+function alerte(a){
+  const ger=!$('ger').classList.contains('hide');if(a.priv&&!ger){pastille();return}
+  let z=$('alr');if(!z){z=document.createElement('div');z.id='alr';z.setAttribute('role','status');document.body.appendChild(z);z.onclick=e=>{const b=e.target.closest('.al');if(!b)return;b.remove();if(b.dataset.g&&isG())ouvreDirect()}}
+  while(z.children.length>=3)z.firstChild.remove();const d=document.createElement('div');d.className='al '+a.c;if(ger)d.dataset.g=1;d.innerHTML=miroir(a.n||'?',a.c==='ok')+`<span><b>${esc(a.t)}</b>${esc(a.s||'')}</span>`;z.appendChild(d);setTimeout(()=>d.remove(),9000);sonne();
+}
+function nouveautes(){
+  const L=direct(),clef=x=>x.id+(x.cx?'x':'')+(x.flag?'f':'');if(!VUS){VUS=new Set(L.map(clef));pastille();return}
+  const N=L.filter(x=>!VUS.has(clef(x))).reverse();for(const x of N){VUS.add(clef(x));const f=x.flag&&!x.cx;alerte(f?{t:who(x.by)+' signale une erreur',s:x.what+', '+F(x.m),c:'att',n:who(x.by),priv:1}:{...phrase(x),n:who(x.by)})}pastille();
+}
+function pastille(){const n=nonLus(),c=$('cloche'),g=$('gLock');if(c)c.innerHTML=ic('cloche')+(n?`<span class="nb">${n}</span>`:'');if(g)g.innerHTML='Espace gérant'+(n?`<span class="nb">${n}</span>`:'')}
+function ouvreDirect(){
+  if(!isG())return;$('alr')?.replaceChildren();const L=direct(),son=lis(CSON)!=='non',la=actifs().filter(s=>presence(s.id,today()).here);ecris(CVU,Date.now());pastille();
+  dlg(`<div class="row" style="justify-content:space-between"><h3>En direct</h3><button class="ghost" id="tlX">Fermer</button></div><p class="mut" style="margin:6px 0 12px">${la.length?la.length+' en service : '+esc(la.map(s=>s.n).join(', ')):'Personne en service pour l\'instant'}</p>${L.map(x=>{const p=phrase(x);return `<div class="ald">${miroir(who(x.by),p.c==='ok')}<span><b>${esc(p.t)}</b><small>${esc(p.s)}${x.type==='in'||x.type==='out'?'':', à '+hm(x.t)}</small>${x.flag?`<small class="fl">Erreur signalée : ${esc(x.flag)}</small>`:''}</span></div>`}).join('')||'<p class="mut">Les arrivées et les encaissements notés sur les téléphones s\'affichent ici.</p>'}<button class="ghost" id="tlS" style="width:100%;margin-top:14px">${son?'Couper le son des alertes':'Remettre le son des alertes'}</button>`);
+  $('tlX').onclick=close;$('tlS').onclick=()=>{ecris(CSON,son?'non':'oui');sonne();ouvreDirect()};
+}
+
 /* ---------- Habillage premium : mêmes fonctions, nouveaux écrans ---------- */
-const PIC={jour:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',caisse:'M3 8h18v12H3zM6 8V4h12v4M8 13h8M8 16h4',att:'M8 11a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM2.5 20c0-3.5 2.4-5.5 5.5-5.5s5.500 2 5.500 5.500M16 11a2.800 2.800 0 100-5.600M17 14.600c2.700.300 4.500 2.300 4.500 5.400',rdv:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',clients:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7',off:'M3 12V4h8l10 10-8 7zM7.500 8.500h.01',msg:'M4 5h16v11H10l-5 4v-4H4z',bilan:'M4 20V10M10 20V4M16 20v-7M21 20H3',journal:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',stock:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',equipe:'M6 4h12v9a6 6 0 01-12 0zM9 21h6',tarifs:'M4 7h10M4 12h16M4 17h7M18 5v4M15 15v4',sauve:'M12 3v11M8 10l4 4 4-4M4 16v4h16v-4',regl:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM9 19.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',plus:'M5 12h.01M12 12h.01M19 12h.01',ciseaux:'M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.300 8L20 19M8.300 16L20 5'};
+const PIC={cloche:'M6 9.500a6 6 0 0112 0c0 6 2.500 7.500 2.500 7.500h-17S6 15.500 6 9.500M10 20.500a2.200 2.200 0 004 0',jour:'M3 11l9-7 9 7v9h-6v-6H9v6H3z',caisse:'M3 8h18v12H3zM6 8V4h12v4M8 13h8M8 16h4',att:'M8 11a3.2 3.2 0 100-6.4 3.2 3.2 0 000 6.4zM2.5 20c0-3.5 2.4-5.5 5.5-5.5s5.500 2 5.500 5.500M16 11a2.800 2.800 0 100-5.600M17 14.600c2.700.300 4.500 2.300 4.500 5.400',rdv:'M4 6h16v15H4zM4 11h16M8 3v5M16 3v5',clients:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7',off:'M3 12V4h8l10 10-8 7zM7.500 8.500h.01',msg:'M4 5h16v11H10l-5 4v-4H4z',bilan:'M4 20V10M10 20V4M16 20v-7M21 20H3',journal:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h3',stock:'M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9',equipe:'M6 4h12v9a6 6 0 01-12 0zM9 21h6',tarifs:'M4 7h10M4 12h16M4 17h7M18 5v4M15 15v4',sauve:'M12 3v11M8 10l4 4 4-4M4 16v4h16v-4',regl:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5zM9 19.500a2.500 2.500 0 100-5 2.500 2.500 0 000 5z',plus:'M5 12h.01M12 12h.01M19 12h.01',ciseaux:'M6 9a3 3 0 100-6 3 3 0 000 6zM6 21a3 3 0 100-6 3 3 0 000 6zM8.300 8L20 19M8.300 16L20 5'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${k==='plus'?' style="stroke-width:3.500"':''}><path d="${PIC[k]}"/></svg>`;
 const miroir=(n,on)=>`<span class="mir${on===true?' on':''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g" cx="60" cy="60" r="46"/><circle class="a" cx="60" cy="60" r="60" transform="rotate(-90 60 60)" pathLength="377"/></svg><b>${esc((n||'?')[0])}</b></span>`;
 const theme0=applyTheme;
@@ -1451,7 +1510,7 @@ applyTheme=function(){theme0();const t=S.theme||{},bg=t.bg||'#ffffff',ink=t.ink|
 renderLock=function(){
   applyTheme();const t=S.theme||{},L=file().length,A=S.staff.filter(s=>s.on);
   $('logoBox').innerHTML=t.logo?`<img class="logo" src="${esc(t.logo)}" alt="Logo ${esc(S.name)}">`:`<div class="mono">${esc((S.name||'S')[0])}</div>`;
-  $('gLock').style.visibility='';$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
+  $('gLock').style.visibility='';if(!VUS&&SY.on&&SY.mode==='tablette')nouveautes();pastille();$('count').innerHTML=countdown();lastDay=dateTZ();$('salonName').textContent=S.name;$('attL').textContent=L?`${L} personne${L>1?'s attendent':' attend'}`:'Personne n\'attend';
   $('who').innerHTML=A.map(s=>{const p=presence(s.id,today());return `<button data-u="${esc(s.id)}" class="${p.here?'on':''}">${miroir(s.n)}<span class="nm">${esc(s.n)}</span><span class="st">${p.here?'Là depuis '+hm(p.first):p.last?'Parti à '+hm(p.last):'Absent'}</span></button>`}).join('');
   {const l=lienJour(),z=$('qrL');z.dataset.j=SY.on?today():'';const es=!l&&S.demo&&PRESET.api;z.classList.toggle('hide',!l&&!es);if(es&&z.dataset.l!=='es'){z.dataset.l='es';z.innerHTML='<span class="esq"><b>Code du jour</b>Touche ici pour l\'afficher</span>'}document.querySelector('.pan').classList.toggle('q',!!l);if(l&&z.dataset.l!==l){z.dataset.l=l;z.innerHTML=qrSvg(l)+'<span><b>Prends ton service</b>Scanne avec ton téléphone</span>'}}
   $('demoNote').innerHTML=S.demo?`<div class="demo"><b>Données d'exemple.</b> Gérant : 0000. ${A.slice(0,8).filter((_,i)=>i===0||i===(A.length>3?3:2)).map(s=>esc(s.n)+' : '+String(S.staff.indexOf(s)+1).repeat(4)).join(', ')}.</div>`:'';
@@ -1463,13 +1522,14 @@ const GR=[['Chaque jour',['jour','caisse','att','rdv']],['Clients',['clients','o
 const nbT=k=>{const n=k==='att'?file().length:k==='rdv'?docs('rdv').filter(r=>r.date===today()&&r.st==='prevu').length:k==='stock'?bas().length:0;return n?`<span class="nb">${n}</span>`:''};
 const rG0=renderG;
 renderG=function(){
-  rG0();document.querySelectorAll('.rail .brand .mut').forEach(x=>x.textContent='Espace gérant');const y=document.querySelector('.rail').scrollTop;
+  rG0();pastille();document.querySelectorAll('.rail .brand .mut').forEach(x=>x.textContent='Espace gérant');const y=document.querySelector('.rail').scrollTop;
   $('tabs').innerHTML=GR.map(([g,L])=>`<p>${g}</p>`+L.map(k=>`<button data-t="${k}" class="${k===tab?'sel':''}">${ic(k)}${nomT(k)}${nbT(k)}</button>`).join('')).join('');document.querySelector('.rail').scrollTop=y;
   $('barre').innerHTML=BAS.map(k=>`<button data-x="ong:${k}" class="${k===tab?'sel':''}">${ic(k)}${{jour:'Jour',att:'File'}[k]||nomT(k)}${nbT(k)}</button>`).join('')+`<button data-x="onplus" class="${BAS.includes(tab)?'':'sel'}">${ic('plus')}Plus</button>`;
 };
 X.ong=k=>{tab=k;close();renderG();scrollTo(0,0)};
 X.onplus=()=>dlg(`<h3>Tout le salon</h3><div class="plus">${GR.flatMap(g=>g[1]).filter(k=>!BAS.includes(k)).map(k=>`<button data-x="ong:${k}">${ic(k)}<span>${nomT(k)}</span>${nbT(k)}</button>`).join('')}</div><button class="ghost" data-x="onfin" style="width:100%;margin-top:14px">Fermer</button>`);
 X.onfin=close;
+$('cloche').onclick=ouvreDirect;
 $('tabs').addEventListener('click',()=>scrollTo(0,0));
 gJour=function(){
   const r=stats(day),E=dayEv(day).filter(e=>!e.cx),flags=dayEv(day).filter(e=>e.flag&&!e.cx),V=E.filter(e=>e.type==='presta'||/^Produit : /.test(e.o||''));
@@ -1480,7 +1540,7 @@ gJour=function(){
   <div class="rec"><div><p>Chiffre du jour</p><div class="som">${F(r.ca)}</div><p>${r.nb} passage${r.nb>1?'s':''}${r.ent?`, et ${F(r.ent)} d'autres entrées`:''}</p></div><div class="heu" role="img" aria-label="Argent encaissé heure par heure">${H.map(([h,m])=>`<div class="${m&&m===mh?'mx':''}"><i style="height:${Math.round(m/mh*78)}%"></i><span>${(h-a)%3===0?h+' h':''}</span></div>`).join('')}</div></div>
   <div class="card trois"><div><span class="mut small">Espèces en caisse</span><b class="big">${F(r.attendu)}</b></div><div><span class="mut small">Mobile money</span><b class="big">${F(r.caMob)}</b></div><div><span class="mut small">Dépenses et sorties</span><b class="big">${F(r.dep+r.sor)}</b></div></div>
   <div class="gestes"><button class="pri" id="gPresta">${ic('ciseaux')}Encaisser</button><button id="gProd">Vendre un produit</button><button id="gEnt">Entrée d'argent</button><button id="gSor">Sortie d'argent</button></div>
-  <div class="duo"><div class="card"><h3>L'équipe</h3>${per.map(x=>`<div class="eq">${miroir(x.s.n,x.p.here)}<div><b>${esc(x.s.n)}</b><small>${x.p.first?`Arrivé à ${hm(x.p.first)}${x.a&&x.a.via?(x.a.sq?' <span class="tag on">code scanné</span>':' <span class="tag warn">sans code</span>'):''}${late(x.p.first)?' <span class="tag warn">En retard</span>':''}${x.p.here?'':', parti à '+(x.p.last?hm(x.p.last):'')}`:'Pas pointé'}</small></div><div class="m">${F(x.m)}<small>${x.nb} passage${x.nb>1?'s':''}</small></div><div class="bar"><i style="width:${x.m/mx*100}%"></i></div></div>`).join('')}</div><div>${payCard()}<div class="card mt" style="margin-top:14px"><h3>Reste du jour</h3><div class="big" style="margin:6px 0 14px">${F(r.net)}</div><button class="ghost" id="gWa" style="width:100%">Envoyer le rapport sur WhatsApp</button></div></div></div>`;
+  <div class="duo"><div class="card"><h3>L'équipe</h3>${per.map(x=>`<div class="eq">${miroir(x.s.n,x.p.here)}<div><b>${esc(x.s.n)}</b><small>${x.p.first?`Arrivé à ${hm(x.p.first)}${x.a&&x.a.via?(x.a.sq===2?' <span class="tag bad">vieux code</span>':x.a.sq?' <span class="tag on">code scanné</span>':' <span class="tag warn">sans code</span>'):''}${late(x.p.first)?' <span class="tag warn">En retard</span>':''}${x.p.here?'':', parti à '+(x.p.last?hm(x.p.last):'')}`:'Pas pointé'}</small></div><div class="m">${F(x.m)}<small>${x.nb} passage${x.nb>1?'s':''}</small></div><div class="bar"><i style="width:${x.m/mx*100}%"></i></div></div>`).join('')}</div><div>${payCard()}<div class="card mt" style="margin-top:14px"><h3>Reste du jour</h3><div class="big" style="margin:6px 0 14px">${F(r.net)}</div><button class="ghost" id="gWa" style="width:100%">Envoyer le rapport sur WhatsApp</button></div></div></div>`;
 };
 const rE0=renderE;
 renderE=function(){
